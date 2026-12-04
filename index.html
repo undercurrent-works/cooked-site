@@ -157,7 +157,7 @@ input[type=range]{width:100%;accent-color:var(--pink)}
 .ack{display:flex;gap:10px;align-items:flex-start;font-size:13px;color:var(--muted);margin:6px 0 14px}
 .ack input{margin-top:3px;accent-color:var(--pink)}
 .msg{font-size:14px;margin-top:10px;min-height:1em}
-.msg.err{color:var(--bad)} .msg.ok{color:var(--mint)}
+.msg.err{color:var(--bad)} .msg.ok{color:var(--mint)} .hint.err{color:var(--bad)}
 .ticket{border-radius:18px;padding:20px;border:1px solid var(--line2);background:linear-gradient(160deg,rgba(255,61,139,.16),rgba(139,108,255,.12) 55%,rgba(62,240,193,.12));position:relative;overflow:hidden}
 .ticket::after{content:"";position:absolute;inset:auto -40px -60px auto;width:180px;height:180px;border-radius:50%;background:radial-gradient(circle,rgba(62,240,193,.22),transparent 70%)}
 .ticket .tk{font:400 34px/1.05 "Righteous",sans-serif;color:var(--mint);text-shadow:0 0 14px rgba(62,240,193,.45);overflow-wrap:anywhere}
@@ -181,6 +181,14 @@ ol.next li::before{content:counter(n);width:28px;height:28px;border-radius:50%;d
 ol.next b{display:block}
 ol.next span{font-size:14px;color:var(--muted)}
 .fresh{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
+/* Token logos (Dec 2026): stored at logos.reefdex.fyi, set by the wallet that made the token */
+.tlogo{width:44px;height:44px;border-radius:50%;object-fit:cover;border:1px solid var(--line2);background:#0d0b1f;flex:none}
+.ticket .tlogo{width:58px;height:58px;margin-bottom:8px}
+.tok .tlogo{float:right;margin:0 0 6px 8px}
+.logorow{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.logorow input[type=file]{flex:1 1 200px;min-width:0;font-size:13px}
+.logotool{display:grid;gap:10px;grid-template-columns:minmax(0,1fr)}
+.logotool select{width:100%;padding:10px 12px;border-radius:12px;border:1px solid var(--line2);background:transparent;color:inherit;font:inherit}
 .tok{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px}
 .tok .tk{font:400 20px "Righteous",sans-serif;color:var(--mint)}
 .tok .nm{font-weight:700;overflow-wrap:anywhere}
@@ -322,6 +330,7 @@ body[data-view="base"] .view[data-view="fresh"]{margin-top:10px}
         <div class="field"><label class="f" for="fName">Name <span>(up to 32 characters)</span></label><input type="text" id="fName" maxlength="40" placeholder="Midnight Pancake" autocomplete="off"><div class="hint" id="hName"></div></div>
         <div class="field"><label class="f" for="fSym">Ticker <span>(1 to 11 letters or numbers)</span></label><input type="text" id="fSym" maxlength="11" placeholder="PANCAKE" autocomplete="off" spellcheck="false"><div class="hint" id="hSym"></div></div>
         <div class="field"><label class="f" for="fSup">Total supply <span>(whole tokens)</span></label><input type="text" id="fSup" inputmode="numeric" placeholder="1,000,000,000" autocomplete="off"><div class="hint" id="hSup"></div></div>
+        <div class="field only-bdag"><label class="f" for="fLogo">Logo <span>(optional · PNG, JPG, WebP or GIF · shown on Reef and here)</span></label><div class="logorow"><img class="tlogo" id="logoPrev" alt="" hidden><input type="file" id="fLogo" accept="image/png,image/jpeg,image/webp,image/gif"><button class="small-btn" id="logoClear" type="button" hidden>Remove</button></div><div class="hint" id="hLogo">Squared and shrunk to 256 x 256 in your browser. Added after cooking with a signed message (no gas).</div></div>
         <div class="field"><div class="rangehead"><label class="f" for="fPct">Into the <span class="c-dex">Reef</span> pool <span>(the rest comes to you)</span></label><output id="oPct">50%</output></div><input type="range" id="fPct" min="10" max="100" step="5" value="50"><div class="hint" id="hPct"></div></div>
         <div class="field"><label class="f" for="fLiq">Starting liquidity <span>(<span class="c-coin">BDAG</span> paired with your tokens; at least <span id="minTxt">10,000</span>)</span></label><input type="text" id="fLiq" inputmode="decimal" value="10,000" autocomplete="off"><div class="hint" id="hLiq"></div></div>
         <label class="ack"><input type="checkbox" id="ack"> I understand the fee and the starting liquidity can't be taken back (the pool's LP is burned), the token is mine and nobody else's responsibility, and making a token doesn't give it any value. The contract is unaudited.</label>
@@ -333,6 +342,7 @@ body[data-view="base"] .view[data-view="fresh"]{margin-top:10px}
       <div>
         <div class="ticket" aria-live="polite">
           <div class="small" style="font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)">Order ticket</div>
+          <img class="tlogo" id="pLogo" alt="" hidden>
           <div class="tk" id="pSym">TICKER</div>
           <div class="nm" id="pName">Your token's name</div>
           <dl><dt>Supply</dt><dd id="pSup">–</dd><dt>Into the <span class="c-dex">Reef</span> pool</dt><dd id="pPool">–</dd><dt>To you</dt><dd id="pYou">–</dd><dt>Starting price</dt><dd id="pPrice">–</dd><dt>Starting value</dt><dd id="pCap">–</dd></dl>
@@ -356,6 +366,7 @@ body[data-view="base"] .view[data-view="fresh"]{margin-top:10px}
       <div class="addr"><code id="servedAddr"></code><button class="small-btn" id="copyAddr" type="button">Copy</button><button class="small-btn" id="watchBtn" type="button">Add to wallet</button></div>
       <ol class="next">
         <li><div><b>It's live on <span class="c-dex">Reef</span></b><span>Your pool is open for trading now. <a id="nTrade" href="#" target="_blank" rel="noopener">Trade it on <span class="c-dex">Reef</span></a> · <a id="nPair" href="#" target="_blank" rel="noopener">see the pool</a></span></div></li>
+        <li class="only-bdag hide" id="nLogoStep"><div><b>Add your logo</b><span>Sign a short message in your wallet (no gas) to show your logo on <span class="c-dex">Reef</span> and in Fresh tokens. <button class="small-btn" id="btnLogo" type="button">Sign and add logo</button> <span id="logoMsg"></span></span></div></li>
         <li><div><b>Liquidity locked forever</b><span>The pool's LP tokens went to the dead address in the same transaction, so nobody, including you, can pull that liquidity.</span></div></li>
         <li class="only-bdag"><div><b>Share your safety report</b><span>Proof it's a clean Kitchen token with locked liquidity. <a id="nReport" href="#" target="_blank" rel="noopener">See the report</a></span></div></li>
         <li class="only-base"><div><b>Show the proof</b><span>The token's code and the burned LP are public for anyone to check. <a id="nProof" href="#" target="_blank" rel="noopener">See it on Basescan</a></span></div></li>
@@ -368,6 +379,19 @@ body[data-view="base"] .view[data-view="fresh"]{margin-top:10px}
   <section class="tk only-bdag" id="ticker" aria-label="Reef pools: price in BDAG and 24-hour change" hidden>
     <div class="lead"><b>Cooking on Reef</b><span>Price in BDAG · 24h change</span><a href="https://reefdex.fyi/pairs/" target="_blank" rel="noopener">All pools →</a></div>
     <div class="rail" id="tkRail"><div class="track" id="tkTrack"></div></div>
+  </section>
+
+  <section class="only-bdag" id="logoTool">
+    <div class="card">
+      <h3 style="margin-top:0">Add or change a logo</h3>
+      <p class="sub" style="margin-top:4px">For tokens you made in the Kitchen. Connect the wallet that made it and sign a short message (no gas). Logos must be yours to use; copied or offensive ones are removed.</p>
+      <div class="logotool">
+        <select id="ltTok" aria-label="Your token"><option value="">Connect your wallet to see your tokens</option></select>
+        <div class="logorow"><img class="tlogo" id="ltPrev" alt="" hidden><input type="file" id="ltFile" accept="image/png,image/jpeg,image/webp,image/gif" aria-label="Logo image"></div>
+        <button class="btn" id="ltBtn" type="button">Connect wallet</button>
+      </div>
+      <div class="msg" id="ltMsg" role="status"></div>
+    </div>
   </section>
 
   <section id="fresh">
@@ -427,6 +451,7 @@ const CHAINS = {
   },
 };
 let CFG = CHAINS.bdag;
+const LOGO_API = "https://logos.reefdex.fyi"; // token logos for chain 1404 (benjiprojects1404-services/reef-logos)
 // Local testing only: ?factory=0x…&rpc=http://127.0.0.1:8545
 (function () {
   const q = new URLSearchParams(location.search);
@@ -549,7 +574,8 @@ let CFG = CHAINS.bdag;
       const t = new ethers.Contract(a, TOKEN_ABI, ro);
       try { const [n, s, ts] = await Promise.all([t.name(), t.symbol(), t.totalSupply()]); return { a, n, s, ts }; } catch (e) { return { a, n: "?", s: "?", ts: 0n }; }
     }));
-    box.innerHTML = rows.map((r) => `<div class="tok"><div class="tk">${esc(r.s)}</div><div class="nm">${esc(r.n)}</div>
+    const logos = CFG.key === "bdag" ? await logoIndex() : {};
+    box.innerHTML = rows.map((r) => `<div class="tok">${logos[r.a.toLowerCase()] ? `<img class="tlogo" src="${LOGO_API}/logo/1404/${r.a.toLowerCase()}?v=${logos[r.a.toLowerCase()]}" alt="" loading="lazy">` : ""}<div class="tk">${esc(r.s)}</div><div class="nm">${esc(r.n)}</div>
       <div class="meta">${fmtInt(r.ts / 10n ** 18n)} supply · <a href="${CFG.explorer}/token/${r.a}" target="_blank" rel="noopener">${short(r.a)}</a></div>
       <div class="links"><a href="${CFG.trade(r.a)}" target="_blank" rel="noopener">Trade on ${CFG.dex}</a>${CFG.key === "bdag" ? `<a href="${CFG.report(r.a)}" target="_blank" rel="noopener">Safety report</a>` : ""}</div></div>`).join("");
   }
@@ -633,9 +659,96 @@ let CFG = CHAINS.bdag;
     $("nProof").href = `${CFG.explorer}/token/${addr}`;
     $("copyAddr").onclick = () => navigator.clipboard && navigator.clipboard.writeText(addr).then(() => { $("copyAddr").textContent = "Copied"; setTimeout(() => ($("copyAddr").textContent = "Copy"), 1500); });
     $("watchBtn").onclick = () => window.ethereum && window.ethereum.request({ method: "wallet_watchAsset", params: { type: "ERC20", options: { address: addr, symbol: f.sym.slice(0, 11), decimals: 18 } } }).catch(() => {});
+    $("nLogoStep").classList.toggle("hide", !(CFG.key === "bdag" && logoPick));
+    $("logoMsg").textContent = "";
+    if (CFG.key === "bdag" && logoPick) { const pick = logoPick; $("btnLogo").disabled = false; $("btnLogo").onclick = async () => {
+      $("btnLogo").disabled = true; $("logoMsg").textContent = "Check your wallet…";
+      try { await uploadLogo(addr, pick); $("logoMsg").textContent = "Logo added ✓"; load(); }
+      catch (e) { $("logoMsg").textContent = logoErr(e); $("btnLogo").disabled = false; }
+    }; }
     $("servedBox").classList.remove("hide");
     $("servedBox").scrollIntoView({ behavior: "smooth", block: "start" });
   }
+  // ---------- token logos (chain 1404 only) ----------
+  let logoPick = null, ltPick = null, logoIdx = null, logoIdxAt = 0;
+  async function logoIndex() {
+    if (logoIdx && Date.now() - logoIdxAt < 60000) return logoIdx;
+    try { logoIdx = (await (await fetch(LOGO_API + "/logos/1404", { signal: AbortSignal.timeout(6000) })).json()).tokens || {}; logoIdxAt = Date.now(); } catch (e) { logoIdx = logoIdx || {}; }
+    return logoIdx;
+  }
+  // Square-crop and shrink to 256 x 256 in the browser; WebP where the browser can make it, PNG otherwise; under 95 KB.
+  async function makeLogo(file) {
+    if (!file || !/^image\/(png|jpeg|webp|gif)$/.test(file.type)) throw new Error("Pick a PNG, JPG, WebP or GIF image.");
+    if (file.size > 10 * 1024 * 1024) throw new Error("That image is over 10 MB.");
+    const url = URL.createObjectURL(file);
+    try {
+      const img = await new Promise((ok, bad) => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => bad(new Error("That image couldn't be opened.")); i.src = url; });
+      const c = document.createElement("canvas"); c.width = c.height = 256;
+      const side = Math.min(img.naturalWidth, img.naturalHeight), sx = (img.naturalWidth - side) / 2, sy = (img.naturalHeight - side) / 2;
+      c.getContext("2d").drawImage(img, sx, sy, side, side, 0, 0, 256, 256);
+      let blob = null;
+      for (const q of [0.9, 0.8, 0.65, 0.5]) { blob = await new Promise((ok) => c.toBlob(ok, "image/webp", q)); if (blob && blob.type === "image/webp" && blob.size <= 95 * 1024) break; }
+      if (!blob || blob.type !== "image/webp" || blob.size > 95 * 1024) blob = await new Promise((ok) => c.toBlob(ok, "image/png"));
+      if (!blob || blob.size > 95 * 1024) throw new Error("Couldn't make that image small enough. Try a simpler one.");
+      const bytes = new Uint8Array(await blob.arrayBuffer());
+      return { bytes, preview: URL.createObjectURL(blob) };
+    } finally { URL.revokeObjectURL(url); }
+  }
+  const b64 = (u8) => { let s = ""; for (let i = 0; i < u8.length; i += 0x8000) s += String.fromCharCode.apply(null, u8.subarray(i, i + 0x8000)); return btoa(s); };
+  async function uploadLogo(token, pick) {
+    if (!account || !window.ethereum) throw new Error("Connect your wallet first.");
+    const sha = [...new Uint8Array(await crypto.subtle.digest("SHA-256", pick.bytes))].map((x) => x.toString(16).padStart(2, "0")).join("");
+    const time = Math.floor(Date.now() / 1000);
+    const text = `Set token logo\nChain: 1404\nToken: ${token.toLowerCase()}\nImage: ${sha}\nTime: ${time}`;
+    const s = await new ethers.BrowserProvider(window.ethereum).getSigner(account);
+    const signature = await s.signMessage(text);
+    const r = await fetch(`${LOGO_API}/logo/1404/${token.toLowerCase()}`, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ image: b64(pick.bytes), time, signature }) });
+    const j = await r.json().catch(() => ({}));
+    if (!r.ok) throw new Error(j.error || "The logo service didn't accept it. Try again in a minute.");
+    logoIdx = null;
+    return j;
+  }
+  const logoErr = (e) => (e && (e.code === "ACTION_REJECTED" || e.code === 4001)) ? "Cancelled in your wallet." : ((e && (e.shortMessage || e.message)) || "Something went wrong.");
+  $("fLogo").addEventListener("change", async () => {
+    $("hLogo").className = "hint"; logoPick = null; $("logoPrev").hidden = $("pLogo").hidden = true; $("logoClear").hidden = true;
+    const f = $("fLogo").files[0]; if (!f) return;
+    try { logoPick = await makeLogo(f); $("logoPrev").src = $("pLogo").src = logoPick.preview; $("logoPrev").hidden = $("pLogo").hidden = false; $("logoClear").hidden = false;
+      $("hLogo").textContent = "Looks good. You'll sign for it after cooking (no gas)."; }
+    catch (e) { $("hLogo").className = "hint err"; $("hLogo").textContent = e.message; $("fLogo").value = ""; }
+  });
+  $("logoClear").onclick = () => { logoPick = null; $("fLogo").value = ""; $("logoPrev").hidden = $("pLogo").hidden = true; $("logoClear").hidden = true; $("hLogo").className = "hint"; $("hLogo").textContent = "Squared and shrunk to 256 x 256 in your browser. Added after cooking with a signed message (no gas)."; };
+  $("ltFile").addEventListener("change", async () => {
+    ltPick = null; $("ltPrev").hidden = true; $("ltMsg").className = "msg"; $("ltMsg").textContent = "";
+    const f = $("ltFile").files[0]; if (!f) return;
+    try { ltPick = await makeLogo(f); $("ltPrev").src = ltPick.preview; $("ltPrev").hidden = false; } catch (e) { $("ltMsg").className = "msg err"; $("ltMsg").textContent = e.message; $("ltFile").value = ""; }
+  });
+  async function myTokens() {
+    const KITCHENS = [CHAINS.bdag.factory, "0x0E331686ee029EfafFC3a5cFda0ee3c7006F8A98"];
+    const p = new ethers.JsonRpcProvider(CHAINS.bdag.rpcs[0], 1404, { staticNetwork: true });
+    const lists = await Promise.all(KITCHENS.map((k) => new ethers.Contract(k, ["function tokensByCreator(address) view returns (address[])"], p).tokensByCreator(account).catch(() => [])));
+    const all = [...new Set(lists.flat().map((a) => ethers.getAddress(a)))];
+    return Promise.all(all.map(async (a) => { try { return { a, s: await new ethers.Contract(a, TOKEN_ABI, p).symbol() }; } catch (e) { return { a, s: "?" }; } }));
+  }
+  $("ltBtn").onclick = async () => {
+    $("ltMsg").className = "msg"; $("ltMsg").textContent = "";
+    if (!account) { await connect(); if (!account) return; }
+    if (!$("ltTok").dataset.for || $("ltTok").dataset.for !== account) {
+      $("ltTok").innerHTML = '<option value="">Looking up your tokens…</option>';
+      const toks = await myTokens().catch(() => []);
+      $("ltTok").dataset.for = account;
+      $("ltTok").innerHTML = toks.length ? toks.map((t) => `<option value="${t.a}">${esc(t.s)} · ${short(t.a)}</option>`).join("") : '<option value="">This wallet hasn\'t made a token in the Kitchen</option>';
+      $("ltBtn").textContent = "Sign and add logo";
+      return;
+    }
+    const tok = $("ltTok").value;
+    if (!tok) { $("ltMsg").className = "msg err"; $("ltMsg").textContent = "Pick one of your tokens."; return; }
+    if (!ltPick) { $("ltMsg").className = "msg err"; $("ltMsg").textContent = "Choose an image first."; return; }
+    $("ltBtn").disabled = true; $("ltMsg").textContent = "Check your wallet…";
+    try { await uploadLogo(tok, ltPick); $("ltMsg").className = "msg ok"; $("ltMsg").textContent = "Logo added ✓ It shows on Reef within a minute."; load(); }
+    catch (e) { $("ltMsg").className = "msg err"; $("ltMsg").textContent = logoErr(e); }
+    $("ltBtn").disabled = false;
+  };
+
   ["fName", "fSym", "fSup", "fPct", "fLiq"].forEach((id) => $(id).addEventListener("input", render));
   $("fLiq").addEventListener("blur", () => { const s = $("fLiq").value.replace(/[,\s_]/g, ""); if (/^\d+$/.test(s)) { $("fLiq").value = fmtInt(BigInt(s)); render(); } });
   $("fSup").addEventListener("blur", () => { const [n] = parseSupply($("fSup").value); if (n !== null) { $("fSup").value = fmtInt(n); render(); } });
