@@ -188,6 +188,7 @@ ol.next span{font-size:14px;color:var(--muted)}
 .logorow{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 .logorow input[type=file]{flex:1 1 200px;min-width:0;font-size:13px}
 .logotool{display:grid;gap:10px;grid-template-columns:minmax(0,1fr)}
+.logotool input[type=text]{width:100%;padding:10px 12px;border-radius:12px;border:1px solid var(--line2);background:transparent;color:inherit;font:inherit}
 .logotool select{width:100%;padding:10px 12px;border-radius:12px;border:1px solid var(--line2);background:transparent;color:inherit;font:inherit}
 .tok{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px}
 .tok .tk{font:400 20px "Righteous",sans-serif;color:var(--mint)}
@@ -387,6 +388,7 @@ body[data-view="base"] .view[data-view="fresh"]{margin-top:10px}
       <p class="sub" style="margin-top:4px">For tokens you made in the Kitchen. Connect the wallet that made it and sign a short message (no gas). Logos must be yours to use; copied or offensive ones are removed.</p>
       <div class="logotool">
         <select id="ltTok" aria-label="Your token"><option value="">Connect your wallet to see your tokens</option></select>
+        <input type="text" id="ltOther" placeholder="Token address (0x…)" autocomplete="off" spellcheck="false" hidden aria-label="Token address">
         <div class="logorow"><img class="tlogo" id="ltPrev" alt="" hidden><input type="file" id="ltFile" accept="image/png,image/jpeg,image/webp,image/gif" aria-label="Logo image"></div>
         <button class="btn" id="ltBtn" type="button">Connect wallet</button>
       </div>
@@ -729,6 +731,7 @@ const LOGO_API = "https://logos.reefdex.fyi"; // token logos for chain 1404 (ben
     const all = [...new Set(lists.flat().map((a) => ethers.getAddress(a)))];
     return Promise.all(all.map(async (a) => { try { return { a, s: await new ethers.Contract(a, TOKEN_ABI, p).symbol() }; } catch (e) { return { a, s: "?" }; } }));
   }
+  $("ltTok").addEventListener("change", () => { $("ltOther").hidden = $("ltTok").value !== "other"; });
   $("ltBtn").onclick = async () => {
     $("ltMsg").className = "msg"; $("ltMsg").textContent = "";
     if (!account) { await connect(); if (!account) return; }
@@ -736,11 +739,14 @@ const LOGO_API = "https://logos.reefdex.fyi"; // token logos for chain 1404 (ben
       $("ltTok").innerHTML = '<option value="">Looking up your tokens…</option>';
       const toks = await myTokens().catch(() => []);
       $("ltTok").dataset.for = account;
-      $("ltTok").innerHTML = toks.length ? toks.map((t) => `<option value="${t.a}">${esc(t.s)} · ${short(t.a)}</option>`).join("") : '<option value="">This wallet hasn\'t made a token in the Kitchen</option>';
+      $("ltTok").innerHTML = (toks.length ? toks.map((t) => `<option value="${t.a}">${esc(t.s)} · ${short(t.a)}</option>`).join("") : '<option value="">This wallet hasn\'t made a token in the Kitchen</option>')
+        + '<option value="other">Another token I own (paste its address)</option>';
+      $("ltOther").hidden = $("ltTok").value !== "other";
       $("ltBtn").textContent = "Sign and add logo";
       return;
     }
-    const tok = $("ltTok").value;
+    let tok = $("ltTok").value;
+    if (tok === "other") { tok = $("ltOther").value.trim(); if (!ethers.isAddress(tok)) { $("ltMsg").className = "msg err"; $("ltMsg").textContent = "Paste the token's 0x address."; return; } }
     if (!tok) { $("ltMsg").className = "msg err"; $("ltMsg").textContent = "Pick one of your tokens."; return; }
     if (!ltPick) { $("ltMsg").className = "msg err"; $("ltMsg").textContent = "Choose an image first."; return; }
     $("ltBtn").disabled = true; $("ltMsg").textContent = "Check your wallet…";
