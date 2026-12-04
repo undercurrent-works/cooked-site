@@ -29,7 +29,7 @@ html{overflow-x:clip}
 body{margin:0;background:var(--bg);color:var(--text);font:400 16px/1.6 "Nunito",system-ui,-apple-system,"Segoe UI",sans-serif;
   background-image:radial-gradient(50% 35% at 85% -5%,rgba(255,61,139,.18),transparent 70%),radial-gradient(45% 30% at 0% 100%,rgba(62,240,193,.12),transparent 70%);background-attachment:fixed;background-repeat:no-repeat}
 /* the kitchen behind everything: black-and-white photo, tinted into the diner's purple night */
-body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+body::before{content:"";position:fixed;top:0;left:0;right:0;height:100vh;height:100lvh;z-index:-1;pointer-events:none;
   background:linear-gradient(180deg,rgba(13,11,31,.55),rgba(13,11,31,.72) 45%,rgba(13,11,31,.94) 85%),
     radial-gradient(70% 55% at 50% 30%,transparent,rgba(13,11,31,.6)),
     url("assets/kitchen-wide.webp") center 30%/cover no-repeat;filter:saturate(.9)}
