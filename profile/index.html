@@ -1,0 +1,285 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Token profile · The Kitchen</title>
+<meta name="description" content="Set the profile for a token made in the Kitchen, or take over the profile of a token whose creator has gone quiet. Signed messages only: no gas, no transaction.">
+<meta property="og:title" content="Token profile and community takeover · The Kitchen">
+<meta property="og:description" content="Creator gone quiet? Holders can take over a Kitchen token's Reef profile after 30 days, with a 7-day notice the creator can cancel.">
+<meta property="og:image" content="https://cookedmeme.fyi/assets/kitchen-og.jpg?v=1">
+<meta name="theme-color" content="#0d0b1f">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230d0b1f'/%3E%3Ccircle cx='32' cy='34' r='14' fill='%23ff3d8b'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Righteous&family=Nunito:wght@400;600;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/ethers/6.17.0/ethers.umd.min.js"></script>
+<style>
+:root{--bg:#0d0b1f;--card:#17142e;--raised:#211d40;--line:rgba(190,170,255,.14);--line2:rgba(190,170,255,.26);
+  --text:#d9d0f7;--muted:#9f95c9;--head:#c9bcf7;--pink:#ff3d8b;--pink-ink:#22051a;--mint:#3ef0c1;--violet:#8b6cff;--warn:#ffb15c;--bad:#ff6b6b;color-scheme:dark}
+*{box-sizing:border-box}
+html{overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--text);font:400 16px/1.6 "Nunito",system-ui,sans-serif;
+  background-image:radial-gradient(50% 35% at 85% -5%,rgba(255,61,139,.16),transparent 70%),radial-gradient(45% 30% at 0% 100%,rgba(62,240,193,.1),transparent 70%);background-attachment:fixed}
+a{color:var(--mint)}
+.wrap{max-width:760px;margin:0 auto;padding:0 16px}
+header{border-bottom:1px solid var(--line);background:rgba(13,11,31,.85)}
+header::before{content:"";display:block;height:3px;background:linear-gradient(90deg,transparent,var(--pink) 25%,var(--violet) 55%,var(--mint) 80%,transparent)}
+header .wrap{display:flex;align-items:center;gap:12px;padding-top:12px;padding-bottom:12px}
+.brand{font:400 24px "Righteous",sans-serif;color:#ffd6e7;text-decoration:none;letter-spacing:.08em}
+header nav{margin-left:auto;display:flex;gap:14px;font-weight:700;font-size:14px;white-space:nowrap}
+header nav a{color:var(--muted);text-decoration:none} header nav a:hover{color:var(--head)}
+h1{font:400 clamp(28px,7vw,38px)/1.15 "Righteous",sans-serif;color:var(--head);margin:28px 0 6px}
+h2{font:400 20px "Righteous",sans-serif;color:var(--mint);margin:0 0 6px}
+.sub{color:var(--muted);margin:0 0 16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px;margin:0 0 16px}
+label.f{display:block;font-weight:800;font-size:14px;margin:12px 0 6px}
+label.f span{font-weight:400;color:var(--muted)}
+input[type=text],textarea{width:100%;background:var(--raised);border:1px solid var(--line2);color:var(--text);border-radius:12px;padding:11px 13px;font:600 15px "Nunito",sans-serif}
+textarea{min-height:84px;resize:vertical;font-weight:400}
+input:focus,textarea:focus{outline:2px solid var(--pink);outline-offset:1px}
+.mono{font-family:"JetBrains Mono",monospace;font-size:13px;word-break:break-all}
+.row{display:flex;gap:10px;align-items:center}
+.row input{flex:1}
+.btn{border:0;border-radius:14px;padding:12px 18px;font:800 15px "Nunito",sans-serif;cursor:pointer;background:var(--pink);color:var(--pink-ink);white-space:nowrap}
+.btn.ghost{background:transparent;color:var(--text);border:1px solid var(--line2)}
+.btn.mint{background:var(--mint);color:#03251c}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.prof{display:grid;grid-template-columns:72px 1fr;gap:16px;align-items:start}
+.prof img{width:72px;height:72px;color:transparent;border-radius:50%;background:var(--raised);object-fit:cover;border:1px solid var(--line2)}
+.prof .nm{font:800 20px "Nunito",sans-serif;color:var(--head)}
+.prof .desc{margin:6px 0 0;white-space:pre-line}
+.links{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.links a{border:1px solid var(--line2);border-radius:999px;padding:3px 12px;font-size:13px;text-decoration:none;color:var(--text)}
+.badge{display:inline-block;border-radius:999px;padding:2px 10px;font-size:12px;font-weight:800;margin-left:8px;vertical-align:middle}
+.badge.cto{background:rgba(62,240,193,.14);color:var(--mint);border:1px solid rgba(62,240,193,.4)}
+.badge.pend{background:rgba(255,177,92,.12);color:var(--warn);border:1px solid rgba(255,177,92,.4)}
+.state{border-left:3px solid var(--violet);padding:4px 0 4px 12px;margin:0}
+.state.ok{border-color:var(--mint)} .state.warn{border-color:var(--warn)}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.msg{min-height:1.4em;margin-top:10px;font-size:14px}
+.msg.err{color:var(--bad)} .msg.ok{color:var(--mint)}
+.rules{margin:0;padding-left:20px;color:var(--muted)} .rules li{margin:4px 0} .rules b{color:var(--text)}
+.log{list-style:none;margin:0;padding:0;font-size:13px;color:var(--muted)} .log li{padding:6px 0;border-top:1px solid var(--line)}
+.signbox{background:#0f0d22;border:1px dashed var(--line2);border-radius:12px;padding:10px 12px;font:12px/1.5 "JetBrains Mono",monospace;white-space:pre-wrap;color:var(--muted);margin-top:10px}
+details summary{cursor:pointer;font-weight:800}
+footer{color:var(--muted);font-size:13px;padding:24px 0 40px}
+[hidden]{display:none!important}
+@media (max-width:520px){.row{flex-direction:column;align-items:stretch}.prof{grid-template-columns:56px 1fr}.prof img{width:56px;height:56px}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><a class="brand" href="/">THE KITCHEN</a><nav><a href="/">Cook a token</a><a href="https://reefdex.fyi/token/" target="_blank" rel="noopener">Safety reports</a></nav></div></header>
+<main class="wrap">
+  <h1>Token profile</h1>
+  <p class="sub">The description, links and logo people see for a token on the Kitchen and Reef. The token's creator manages it, and if they go quiet, holders can take it over. Every change is a signed message: no gas, no transaction.</p>
+
+  <div class="card">
+    <label class="f" for="tok">Token address <span>(BlockDAG, chain 1404)</span></label>
+    <div class="row"><input type="text" id="tok" placeholder="0x…" autocomplete="off" spellcheck="false"><button class="btn ghost" id="load" type="button">Look up</button></div>
+    <div class="msg" id="loadMsg" role="status"></div>
+  </div>
+
+  <div id="view" hidden>
+    <div class="card">
+      <div class="prof"><img id="pLogo" alt=""><div>
+        <div class="nm"><span id="pName">Token</span><span id="pBadge"></span></div>
+        <div class="mono" id="pAddr"></div>
+        <p class="desc" id="pDesc"></p>
+        <div class="links" id="pLinks"></div>
+      </div></div>
+    </div>
+
+    <div class="card">
+      <h2>Community takeover</h2>
+      <p class="state" id="cState"></p>
+      <div class="acts">
+        <button class="btn" id="wallet" type="button">Connect wallet</button>
+        <button class="btn mint" id="claim" type="button" hidden>Claim this token</button>
+        <button class="btn ghost" id="cancel" type="button" hidden>Cancel takeover</button>
+      </div>
+      <div class="msg" id="cMsg" role="status"></div>
+    </div>
+
+    <div class="card">
+      <details id="editBox">
+        <summary>Edit the profile</summary>
+        <p class="sub" style="margin-top:8px">For the token's creator, its owner, or the holder managing it after a takeover. A change by the creator ends any takeover.</p>
+        <label class="f" for="fDesc">Description <span>(up to 280 characters)</span></label>
+        <textarea id="fDesc" maxlength="280"></textarea>
+        <label class="f" for="fWeb">Website <span>(https:// only)</span></label>
+        <input type="text" id="fWeb" placeholder="https://…" autocomplete="off">
+        <label class="f" for="fX">X <span>(handle)</span></label>
+        <input type="text" id="fX" placeholder="@handle" autocomplete="off">
+        <label class="f" for="fTg">Telegram <span>(public username or group)</span></label>
+        <input type="text" id="fTg" placeholder="@group" autocomplete="off">
+        <div class="acts"><button class="btn" id="save" type="button">Sign and save</button></div>
+        <div class="signbox" id="sPrev" hidden></div>
+        <div class="msg" id="sMsg" role="status"></div>
+        <p class="sub" style="margin:12px 0 0;font-size:13px">To change the logo, use <a href="/#logoTool">Add or change a logo</a> on the Kitchen's front page with the same wallet.</p>
+      </details>
+    </div>
+
+    <div class="card" id="logCard" hidden>
+      <h2>Recent changes</h2>
+      <ul class="log" id="log"></ul>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>How a community takeover works</h2>
+    <ol class="rules">
+      <li><b>For Kitchen tokens with a Reef pool</b> whose creator hasn't changed the logo or profile for <b>30 days</b> (if never, counted from when the pool opened).</li>
+      <li><b>The claiming wallet holds at least 2%</b> of the supply. The Reef pool and burned tokens don't count towards the supply.</li>
+      <li><b>7 days' notice.</b> The token's page shows "Takeover pending", and the creator or an admin can cancel it.</li>
+      <li><b>Then the claimant manages the profile and logo</b>, if they still hold 2%. The page shows a "Community takeover" badge with the date.</li>
+      <li><b>The creator can take it back at any time</b> by signing. Admins remove anything misleading, such as copied logos or scam links.</li>
+    </ol>
+    <p class="sub" style="margin:12px 0 0;font-size:13px">A takeover only changes what people see about a token. It can't change the token itself: Kitchen tokens have no owner, no tax and no mint.</p>
+  </div>
+</main>
+<footer><div class="wrap">Built by <a href="https://undercurrent-works.pages.dev" target="_blank" rel="noopener">Undercurrent Works</a>. Profiles are stored by the same service as token logos and shown on <a href="https://reefdex.fyi" target="_blank" rel="noopener">Reef</a>.</div></footer>
+
+<script>
+"use strict";
+(function () {
+  const API = "https://logos.reefdex.fyi", RPC = "https://rpc.community.bdag-us.org";
+  const $ = (id) => document.getElementById(id);
+  const esc = (v) => String(v ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const day = (t) => new Date(t * 1000).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" });
+  const short = (a) => a.slice(0, 6) + "…" + a.slice(-4);
+  let token = "", info = null, account = null;
+
+  // Same cleaning and message text as the service (reef-logos/src/profile.js), so the signature matches.
+  function cleanProfile(p) {
+    const str = (v) => (v == null ? "" : String(v)).replace(/[\u0000-\u0008\u000b-\u001f\u007f​-‏‪-‮⁦-⁩]/g, "").trim();
+    const description = str(p.description).replace(/\s+\n/g, "\n").replace(/\n{3,}/g, "\n\n");
+    if (description.length > 280) throw new Error("The description is over 280 characters.");
+    let website = str(p.website);
+    if (website) {
+      let u; try { u = new URL(website); } catch { throw new Error("Website must be a full https:// link."); }
+      if (u.protocol !== "https:" || u.username || u.password || !u.hostname.includes(".") || website.length > 120) throw new Error("Website must be a plain https:// link of up to 120 characters.");
+      website = u.origin + (u.pathname === "/" ? "" : u.pathname);
+    }
+    const x = str(p.x).replace(/^@/, "").replace(/^https?:\/\/(www\.)?(x|twitter)\.com\//i, "").replace(/\/.*$/, "");
+    if (x && !/^[A-Za-z0-9_]{1,15}$/.test(x)) throw new Error("X handle should be letters, numbers or _ (up to 15).");
+    const telegram = str(p.telegram).replace(/^@/, "").replace(/^https?:\/\/(t\.me|telegram\.me)\//i, "").replace(/\/.*$/, "");
+    if (telegram && !/^[A-Za-z0-9_]{5,32}$/.test(telegram)) throw new Error("Telegram should be a public username or group name (5 to 32 letters, numbers or _).");
+    return { description, website, x, telegram };
+  }
+  const profileText = (p) => `Description: ${p.description.replace(/\n/g, " / ") || "-"}\nWebsite: ${p.website || "-"}\nX: ${p.x ? "@" + p.x : "-"}\nTelegram: ${p.telegram ? "@" + p.telegram : "-"}`;
+  const MSG = {
+    profile: (t, p, time) => `Set token profile\nChain: 1404\nToken: ${t}\n${profileText(p)}\nTime: ${time}`,
+    claim: (t, time) => `Community takeover claim\nChain: 1404\nToken: ${t}\nI hold at least 2% of this token and want to manage its Reef profile and logo.\nTime: ${time}`,
+    cancel: (t, time) => `Cancel community takeover\nChain: 1404\nToken: ${t}\nTime: ${time}`,
+  };
+  const walletErr = (e) => (e && (e.code === "ACTION_REJECTED" || e.code === 4001)) ? "Cancelled in your wallet." : ((e && (e.shortMessage || e.message)) || "Something went wrong.");
+
+  async function connect() {
+    if (!window.ethereum) throw new Error("No wallet found in this browser.");
+    const accs = await window.ethereum.request({ method: "eth_requestAccounts" });
+    account = accs && accs[0] ? accs[0].toLowerCase() : null;
+    $("wallet").textContent = account ? short(ethers.getAddress(account)) : "Connect wallet";
+    render();
+  }
+  async function signPost(path, message, extra) {
+    if (!account) await connect();
+    const s = await new ethers.BrowserProvider(window.ethereum).getSigner(account);
+    const time = Math.floor(Date.now() / 1000);
+    const signature = await s.signMessage(message(time));
+    const r = await fetch(API + path, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ ...extra, time, signature }) });
+    const j = await r.json().catch(() => ({}));
+    if (!r.ok) throw new Error(j.error || "The profile service didn't accept it. Try again in a minute.");
+    return j;
+  }
+
+  async function load() {
+    const v = $("tok").value.trim();
+    $("loadMsg").className = "msg"; $("loadMsg").textContent = "";
+    if (!ethers.isAddress(v)) { $("loadMsg").className = "msg err"; $("loadMsg").textContent = "That isn't a token address."; return; }
+    token = v.toLowerCase();
+    history.replaceState(null, "", "?a=" + ethers.getAddress(token));
+    $("loadMsg").textContent = "Loading…";
+    try {
+      const [p, meta] = await Promise.all([fetch(`${API}/profile/1404/${token}`).then((r) => r.json()), tokenMeta(token)]);
+      info = { ...p, meta };
+      $("loadMsg").textContent = "";
+      render();
+    } catch (e) { $("loadMsg").className = "msg err"; $("loadMsg").textContent = "Couldn't load that token right now. Try again shortly."; }
+  }
+  async function tokenMeta(t) {
+    try {
+      const c = new ethers.Contract(t, ["function symbol() view returns (string)", "function name() view returns (string)"], new ethers.JsonRpcProvider(RPC, 1404, { staticNetwork: true }));
+      const [symbol, name] = await Promise.all([c.symbol(), c.name()]); return { symbol, name };
+    } catch { return { symbol: "", name: "" }; }
+  }
+
+  function render() {
+    if (!info) return;
+    $("view").hidden = false;
+    const p = info.profile, t = info.takeover, now = Date.now() / 1000;
+    $("pName").textContent = info.meta.symbol ? `${info.meta.symbol}${info.meta.name ? " · " + info.meta.name : ""}` : "Token";
+    $("pAddr").textContent = ethers.getAddress(token);
+    $("pLogo").style.visibility = "hidden"; $("pLogo").onload = () => { $("pLogo").style.visibility = ""; };
+    $("pLogo").onerror = () => { $("pLogo").removeAttribute("src"); }; $("pLogo").src = `${API}/logo/1404/${token}`;
+    $("pBadge").innerHTML = t && t.state === "active" ? `<span class="badge cto">Community takeover · ${esc(day(t.activeFrom))}</span>` : t ? `<span class="badge pend">Takeover pending</span>` : "";
+    $("pDesc").textContent = p && p.description ? p.description : "No description yet.";
+    $("pLinks").innerHTML = p ? [p.website && `<a href="${esc(p.website)}" target="_blank" rel="noopener nofollow ugc">${esc(new URL(p.website).hostname)}</a>`,
+      p.x && `<a href="https://x.com/${esc(p.x)}" target="_blank" rel="noopener nofollow ugc">X @${esc(p.x)}</a>`,
+      p.telegram && `<a href="https://t.me/${esc(p.telegram)}" target="_blank" rel="noopener nofollow ugc">Telegram @${esc(p.telegram)}</a>`].filter(Boolean).join("") : "";
+    if (p) { $("fDesc").value = p.description || ""; $("fWeb").value = p.website || ""; $("fX").value = p.x ? "@" + p.x : ""; $("fTg").value = p.telegram ? "@" + p.telegram : ""; }
+
+    let state = "", cls = "", canClaim = false;
+    if (t && t.state === "active") { state = `Managed by holder <span class="mono">${esc(short(t.claimant))}</span> since ${esc(day(t.activeFrom))} after a community takeover. Community-run, not verified by the Kitchen. The creator can take it back at any time.`; cls = "ok"; }
+    else if (t) { state = `Takeover claimed by <span class="mono">${esc(short(t.claimant))}</span> on ${esc(day(t.claimedAt))}. It takes effect on ${esc(day(t.activeFrom))} if they still hold 2%, unless the creator or an admin cancels it.`; cls = "warn"; }
+    else if (!info.claimableFrom) state = "This token can't be claimed: community takeovers are for Kitchen tokens with a Reef pool.";
+    else if (now < info.claimableFrom) state = `The creator has been active recently. Holders can claim it from ${esc(day(info.claimableFrom))} if the creator stays quiet.`;
+    else { state = "The creator has been quiet for 30 days or more. A wallet holding at least 2% of the supply can claim it."; canClaim = true; }
+    $("cState").className = "state " + cls; $("cState").innerHTML = state;
+    $("claim").hidden = !canClaim; $("cancel").hidden = !t;
+    $("cancel").textContent = t && t.state === "active" ? "End takeover (creator or admin)" : "Cancel claim";
+    $("wallet").hidden = !!account;
+
+    const log = info.log || [];
+    $("logCard").hidden = !log.length;
+    $("log").innerHTML = log.map((e) => `<li>${esc(day(e.at))} · ${esc(e.what)} · <span class="mono">${esc(short(e.by))}</span></li>`).join("");
+  }
+
+  // live preview of what the wallet will be asked to sign
+  ["fDesc", "fWeb", "fX", "fTg"].forEach((id) => $(id).addEventListener("input", () => {
+    try { $("sPrev").hidden = false; $("sPrev").textContent = "You'll sign:\n" + MSG.profile(token, readForm(), "(now)"); $("sMsg").textContent = ""; }
+    catch (e) { $("sMsg").className = "msg err"; $("sMsg").textContent = e.message; }
+  }));
+  const readForm = () => cleanProfile({ description: $("fDesc").value, website: $("fWeb").value, x: $("fX").value, telegram: $("fTg").value });
+
+  $("load").onclick = load;
+  $("tok").addEventListener("keydown", (e) => { if (e.key === "Enter") load(); });
+  $("wallet").onclick = () => connect().catch((e) => { $("cMsg").className = "msg err"; $("cMsg").textContent = walletErr(e); });
+  $("save").onclick = async () => {
+    $("sMsg").className = "msg"; $("sMsg").textContent = "Check your wallet…";
+    try {
+      const prof = readForm();
+      await signPost(`/profile/1404/${token}`, (time) => MSG.profile(token, prof, time), { profile: prof });
+      $("sMsg").className = "msg ok"; $("sMsg").textContent = "Saved. It shows on Reef within a minute."; await load();
+    } catch (e) { $("sMsg").className = "msg err"; $("sMsg").textContent = walletErr(e); }
+  };
+  $("claim").onclick = async () => {
+    $("cMsg").className = "msg"; $("cMsg").textContent = "Check your wallet…";
+    try {
+      const j = await signPost(`/cto/1404/${token}/claim`, (time) => MSG.claim(token, time), {});
+      $("cMsg").className = "msg ok"; $("cMsg").textContent = `Claimed. It takes effect on ${day(j.takeover.activeFrom)} if you still hold 2%.`; await load();
+    } catch (e) { $("cMsg").className = "msg err"; $("cMsg").textContent = walletErr(e); }
+  };
+  $("cancel").onclick = async () => {
+    $("cMsg").className = "msg"; $("cMsg").textContent = "Check your wallet…";
+    try {
+      await signPost(`/cto/1404/${token}/cancel`, (time) => MSG.cancel(token, time), {});
+      $("cMsg").className = "msg ok"; $("cMsg").textContent = "Done."; await load();
+    } catch (e) { $("cMsg").className = "msg err"; $("cMsg").textContent = walletErr(e); }
+  };
+
+  const a = new URLSearchParams(location.search).get("a");
+  if (a) { $("tok").value = a; load(); }
+})();
+</script>
+</body>
+</html>
