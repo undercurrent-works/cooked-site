@@ -178,7 +178,7 @@ footer{color:var(--muted);font-size:13px;padding:24px 0 40px}
     if (!window.ethereum) throw new Error("No wallet found in this browser.");
     const accs = await window.ethereum.request({ method: "eth_requestAccounts" });
     account = accs && accs[0] ? accs[0].toLowerCase() : null;
-    $("wallet").textContent = account ? short(ethers.getAddress(account)) : "Connect wallet";
+    $("wallet").textContent = account ? "Connected: " + short(ethers.getAddress(account)) : "Connect wallet";
     render();
   }
   async function signPost(path, message, extra) {
@@ -237,7 +237,7 @@ footer{color:var(--muted);font-size:13px;padding:24px 0 40px}
     $("cState").className = "state " + cls; $("cState").innerHTML = state;
     $("claim").hidden = !canClaim; $("cancel").hidden = !t;
     $("cancel").textContent = t && t.state === "active" ? "End takeover (creator or admin)" : "Cancel claim";
-    $("wallet").hidden = !!account;
+    $("wallet").disabled = !!account; $("wallet").className = account ? "btn ghost" : "btn";
 
     const log = info.log || [];
     $("logCard").hidden = !log.length;
