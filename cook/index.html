@@ -390,7 +390,7 @@ body[data-view="base"] .view[data-view="fresh"]{margin-top:10px}
   <section class="only-bdag" id="logoTool">
     <div class="card">
       <h3 style="margin-top:0">Add or change a logo</h3>
-      <p class="sub" style="margin-top:4px">For tokens you made in the Kitchen. Connect the wallet that made it and sign a short message (no gas). Logos must be yours to use; copied or offensive ones are removed.</p>
+      <p class="sub" style="margin-top:4px">For tokens you made in the Kitchen, or any BlockDAG token you deployed or own (pick "Another token" and paste its address). Connect that wallet and sign a short message (no gas). Logos must be yours to use; copied or offensive ones are removed.</p>
       <div class="logotool">
         <select id="ltTok" aria-label="Your token"><option value="">Connect your wallet to see your tokens</option></select>
         <input type="text" id="ltOther" placeholder="Token address (0x…)" autocomplete="off" spellcheck="false" hidden aria-label="Token address">
@@ -762,7 +762,7 @@ const LOGO_API = "https://logos.reefdex.fyi"; // token logos for chain 1404 (ben
       const toks = await myTokens().catch(() => []);
       $("ltTok").dataset.for = account;
       $("ltTok").innerHTML = (toks.length ? toks.map((t) => `<option value="${t.a}">${esc(t.s)} · ${short(t.a)}</option>`).join("") : '<option value="">This wallet hasn\'t made a token in the Kitchen</option>')
-        + '<option value="other">Another token I own (paste its address)</option>';
+        + '<option value="other">Another token I deployed or own (paste its address)</option>';
       $("ltOther").hidden = $("ltTok").value !== "other";
       $("ltBtn").textContent = "Sign and add logo";
       return;
