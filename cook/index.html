@@ -17,7 +17,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://cookedmeme.fyi/assets/kitchen-og.jpg?v=1">
 <meta name="theme-color" content="#0d0b1f">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230d0b1f'/%3E%3Cpath d='M32 9c4 10 13 14 13 27a13 13 0 0 1-26 0c0-7 4-11 7-15 1 5 3 7 6 8-2-8 0-14 0-20z' fill='none' stroke='%23ff3d8b' stroke-width='4' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="icon" href="/assets/kitchen-mark.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Righteous&family=Yellowtail&family=Nunito:wght@400;600;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/ethers/6.17.0/ethers.umd.min.js"></script>
@@ -73,6 +73,7 @@ header.top::before{content:"";display:block;height:3px;background:linear-gradien
 .logo{display:flex;align-items:center;gap:12px;text-decoration:none;flex:1 1 auto;min-width:0}
 .logo>div{flex:1;min-width:0}
 .logo svg{width:42px;height:42px;flex:none;filter:drop-shadow(0 0 6px rgba(255,61,139,.55))}
+.logo .kmark{width:46px;height:46px;flex:none;filter:drop-shadow(0 0 8px rgba(255,61,139,.55))}
 .logo b{display:flex;align-items:baseline;gap:8px;font:400 clamp(34px,9.5vw,40px)/1 "Righteous",sans-serif;color:#ffd6e7;letter-spacing:.12em;
   text-shadow:0 0 2px #fff,0 0 7px var(--pink),0 0 16px var(--pink),0 0 30px rgba(255,61,139,.55)}
 .logo b i{font:400 26px/1 "Yellowtail",cursive;letter-spacing:0;color:#d9fff4;transform:translateY(-2px) rotate(-6deg);
@@ -290,7 +291,7 @@ body[data-view="base"] .view[data-view="fresh"]{margin-top:10px}
 <body>
 <header class="top"><div class="wrap bar">
   <div class="kbrand">
-  <button type="button" class="logo" id="brandBtn" aria-expanded="false" aria-haspopup="menu" aria-controls="appMenu" aria-label="The Kitchen menu"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 7c4 10 14 15 14 29a14 14 0 0 1-28 0c0-7 4-11 7-15 1 5 3 7 6 8-2-8 0-15 1-22z" fill="none" stroke="#ff3d8b" stroke-width="4" stroke-linejoin="round"/><path d="M32 38c2 3 6 5 6 10a6 6 0 0 1-12 0c0-3 2-5 3-7 1 2 2 3 3 3z" fill="none" stroke="#3ef0c1" stroke-width="3" stroke-linejoin="round"/></svg><div><b><i>The</i>Kitchen</b><small>Cook up your own token</small></div><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+  <button type="button" class="logo" id="brandBtn" aria-expanded="false" aria-haspopup="menu" aria-controls="appMenu" aria-label="The Kitchen menu"><img src="/assets/kitchen-mark.svg" alt="" class="kmark"><div><b><i>The</i>Kitchen</b><small>Cook up your own token</small></div><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
   <div class="appmenu" id="appMenu" role="menu" hidden>
     <div class="mgrp"><b>The Kitchen</b><a href="/">Home</a><a href="#cook">Cook a token</a><a href="#fresh">Fresh tokens</a><a class="only-bdag" href="/promo/">Holiday promo: up to 30 REEF</a><a href="#how">How it works</a><a href="#base">Cook on Base (Uniswap, ETH)</a><a href="https://github.com/undercurrent-works/reef-dex-site/tree/main/contracts/contracts/kitchen" target="_blank" rel="noopener">Contract source</a></div>
     <div class="mgrp"><b>Tokens</b><a href="/cooked/">The original COOKED</a><a href="/profile/">Token profiles &amp; takeovers</a><a href="https://reefdex.fyi/token/" target="_blank" rel="noopener">Token safety reports</a><a href="https://reefdex.fyi/reefguard/" target="_blank" rel="noopener">ReefGuard: bug bounties in SHARK</a></div>
