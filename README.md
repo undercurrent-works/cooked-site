@@ -3,8 +3,8 @@
 https://cookedmeme.fyi is **The Kitchen**: a no-code token maker for BlockDAG (chain 1404). Name, ticker and
 supply, one transaction, and a plain fixed-supply token (no owner, no tax, no mint) lands in the creator's
 wallet for 5,000 BDAG, ready to go onto Reef. The contract is `KitchenFactory` in the Reef repo
-(`contracts/contracts/kitchen/`). Front page: `index.html`; its factory address goes in `CFG.factory` once
-deployed. Local testing: `?factory=0x…&rpc=http://127.0.0.1:8545` (localhost only).
+(`contracts/contracts/kitchen/`). The maker: `cook/index.html`; its factory address goes in `CFG.factory` once
+deployed. Front page: `index.html`. Token pages: `t/` (`/t/?a=0x…`). Profiles and community takeovers: `profile/`. Local testing: `?factory=0x…&rpc=http://127.0.0.1:8545` (localhost only).
 
 ## The original $COOKED (`/cooked/`)
 
