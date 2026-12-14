@@ -61,7 +61,7 @@ td.n{font-family:"JetBrains Mono",monospace;font-size:13px;white-space:nowrap}
 </head>
 <body>
 <div class="wrap">
-  <header><a class="home" href="/">The Kitchen</a><a class="cta" href="/#cook">Cook a token</a></header>
+  <header><a class="home" href="/">The Kitchen</a><a class="cta" href="/cook/#cook">Cook a token</a></header>
 
   <h1>Holiday promo: up to <em>30 REEF</em> per launch</h1>
   <p class="lead">Cook a token on BlockDAG between <b>20 November and 31 December 2026</b>. If people actually pick it up, you earn REEF back: 15 after a week, and 15 more after two weeks. Until 31 December or until the 5,000 REEF pot runs out.</p>
@@ -228,7 +228,7 @@ async function run() {
   $("nLaunchS").textContent = launches.length === 1 ? "token cooked so far" : "tokens cooked so far";
   if (!launches.length) {
     $("status").textContent = "No launches in the promo yet. Be the first.";
-    $("rows").innerHTML = `<tr><td colspan="6" class="status">Nothing cooked since 20 Nov yet. <a href="/#cook">Cook the first one</a>.</td></tr>`;
+    $("rows").innerHTML = `<tr><td colspan="6" class="status">Nothing cooked since 20 Nov yet. <a href="/cook/#cook">Cook the first one</a>.</td></tr>`;
     return;
   }
   $("status").textContent = `Checking ${launches.length} launch${launches.length === 1 ? "" : "es"}…`;
