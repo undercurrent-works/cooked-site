@@ -60,6 +60,11 @@ header nav a.cta{border:1px solid var(--pink);color:var(--pink)}
 .find input{flex:1;background:var(--raised);border:1px solid var(--line2);color:var(--text);border-radius:12px;padding:11px 13px;font:600 15px "Nunito",sans-serif}
 .note{font-size:13px;color:var(--muted);text-align:center}
 footer{color:var(--muted);font-size:13px;padding:24px 0 40px}
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 18px;margin:0}
+.facts div{display:flex;justify-content:space-between;gap:10px;border-bottom:1px solid var(--line);padding:8px 0;font-size:14px}
+.facts dt{color:var(--muted)}.facts dd{margin:0;font-weight:800;color:var(--head);text-align:right}
+.facts dd.ok{color:var(--mint)}.facts dd.warn{color:#ffcc66}
+@media (max-width:520px){.facts{grid-template-columns:1fr}}
 [hidden]{display:none!important}
 @media (max-width:480px){.acts{grid-template-columns:1fr}}
 
@@ -89,7 +94,7 @@ header.kh nav a.cta:hover{background:var(--pink);color:var(--pink-ink)}
 <body>
 <header class="kh"><div class="wrap">
   <a class="kbrand2" href="/" aria-label="The Kitchen home"><img src="/assets/kitchen-mark.svg?v=2" alt="" width="46" height="46"><div><b><i>The</i>Kitchen</b><small>Cook up your own token</small></div></a>
-  <nav><a href="/#menu">Menu</a><a href="/#oven">Fresh</a><a href="/profile/">Profiles</a><a href="/promo/">Promo</a><a class="cta" href="/cook/">Start cooking</a></nav>
+  <nav><a href="/#menu">Menu</a><a href="/#oven">Fresh</a><a href="/#hot">Hot</a><a href="/profile/">Profiles</a><a href="/promo/">Promo</a><a class="cta" href="/cook/">Start cooking</a></nav>
 </div></header>
 <main class="wrap">
   <form class="find" id="find"><input id="q" placeholder="Token address (0x…)" autocomplete="off" spellcheck="false" aria-label="Token address"><button class="btn ghost" type="submit">Open</button></form>
@@ -124,10 +129,11 @@ header.kh nav a.cta:hover{background:var(--pink);color:var(--pink-ink)}
     const token = ethers.getAddress(a), lc = token.toLowerCase();
     history.replaceState(null, "", "?a=" + token);
     out.innerHTML = '<p class="muted" style="text-align:center;margin-top:24px">Reading the chain…</p>';
-    const [ro, prof, logos, sonar] = await Promise.all([provider(),
+    const [ro, prof, logos, sonar, race] = await Promise.all([provider(),
       fetch(`${API}/profile/1404/${lc}`).then((r) => r.json()).catch(() => null),
       fetch(`${API}/logos/1404`).then((r) => r.json()).then((j) => j.tokens || {}).catch(() => ({})),
-      fetch(SONAR).then((r) => r.json()).catch(() => null)]);
+      fetch(SONAR).then((r) => r.json()).catch(() => null),
+      fetch("https://data.reefdex.fyi/api/race?limit=100").then((r) => r.json()).catch(() => null)]);
     let meta = null, kitchen = false;
     if (ro) {
       try { const t = new ethers.Contract(token, TOK, ro); const [n, s, ts] = await Promise.all([t.name(), t.symbol(), t.totalSupply()]); meta = { n, s, ts }; } catch (e) { /* not a token */ }
@@ -151,6 +157,20 @@ header.kh nav a.cta:hover{background:var(--pink);color:var(--pink-ink)}
         <div><b>${row.liquidityBDAG ? num(Number(row.liquidityBDAG)) : "–"}</b><span>liquidity (BDAG)</span></div>
         <div><b>${row.vol && row.vol.d1 != null ? num(Number(row.vol.d1)) : "–"}</b><span>24h volume (BDAG)</span></div>
       </div></div>` : `<div class="card"><p class="muted" style="margin:0;text-align:center">No Reef pool data for this token yet.</p></div>`;
+    // "Know what you buy": the plain facts a buyer should see first, all read from the chain or Reef Sonar.
+    const ago = (t) => { const m = Math.max(0, (Date.now() / 1000 - t) / 60); return m < 60 ? Math.round(m) + " min ago" : m < 1440 ? Math.round(m / 60) + " h ago" : Math.round(m / 1440) + " days ago"; };
+    const rr = race && race.week ? race.week.rows.find((x) => String(x.token || "").toLowerCase() === lc) : null;
+    const lp = row && row.lpLockedPct != null && isFinite(Number(row.lpLockedPct)) ? Number(row.lpLockedPct) : null;
+    const F = [
+      ["Made in", kitchen ? "the Kitchen" : "outside the Kitchen", kitchen ? "ok" : "warn"],
+      ["Contract", kitchen ? "no owner, no tax, no mint" : "not a Kitchen contract: check the safety report", kitchen ? "ok" : "warn"],
+      ["Reef pool since", row && row.created ? day(row.created) : row ? "–" : "no Reef pool yet", ""],
+      ["Pool liquidity locked or burned", lp == null ? "–" : lp.toFixed(lp >= 99.95 || lp < 0.05 ? 0 : 1) + "%", lp == null ? "" : lp >= 90 ? "ok" : "warn"],
+      ["Different buyers this week", rr ? rr.buyers.toLocaleString("en-US") + (rr.buyers === 1 ? " wallet" : " wallets") : "none yet", ""],
+      ["Last trade", row && row.lastTrade ? ago(row.lastTrade) : "–", ""],
+      ["Who runs the profile", t && t.state === "active" ? "the community" : "the creator", ""],
+    ];
+    const facts = `<div class="card"><h2 style="margin:0 0 6px;font-size:18px">Know what you buy</h2><dl class="facts">${F.map(([k, v, c]) => `<div><dt>${k}</dt><dd class="${c}">${esc(v)}</dd></div>`).join("")}</dl></div>`;
     const share = `${meta.s} on BlockDAG, cooked in the Kitchen 🍳`;
     out.innerHTML = `<div class="card hero">${logo}<h1>${esc(meta.s)}</h1><div class="nm">${esc(meta.n)}</div>
         ${badges ? `<div class="badges">${badges}</div>` : ""}
@@ -158,6 +178,7 @@ header.kh nav a.cta:hover{background:var(--pink);color:var(--pink-ink)}
         ${links ? `<div class="links">${links}</div>` : ""}
         <div class="addr">${token}</div></div>
       ${stats}
+      ${facts}
       <div class="card"><div class="acts">
         <a class="btn" href="https://reefdex.fyi/app/?from=BDAG&to=${token}" target="_blank" rel="noopener">Trade on Reef</a>
         <a class="btn ghost" href="https://reefdex.fyi/token/?a=${token}" target="_blank" rel="noopener">Safety report</a>
