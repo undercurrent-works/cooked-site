@@ -146,12 +146,22 @@ header.kh nav a.cta:hover{background:var(--pink);color:var(--pink-ink)}
 @media (max-width:760px){header.kh nav a:not(.cta){display:none}}
 @media (max-width:460px){.kbrand2 img{width:38px;height:38px}.kbrand2 b{font-size:26px;letter-spacing:.08em}.kbrand2 b i{font-size:20px}.kbrand2 small{font-size:8.5px;letter-spacing:.16em}}
 @media (max-width:400px){.kbrand2 small::after{display:none}.kbrand2 small{font-size:7.5px;letter-spacing:.12em}header.kh nav a.cta{padding:6px 8px;font-size:13px}.kbrand2 b{font-size:23px}}
+/* Network status (Dec 2026) */
+.rpcpill{display:inline-flex!important;align-items:center;gap:6px;border:1px solid var(--line2);border-radius:999px;padding:5px 10px!important;font-size:12px!important}
+.rpcdot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--muted)}
+.rpcpill.ok .rpcdot,.netline.ok .rpcdot{background:var(--mint);box-shadow:0 0 8px var(--mint)}
+.rpcpill.bad .rpcdot,.netline.bad .rpcdot{background:var(--pink)}
+.netline{margin:16px 0 0;font-size:14px;line-height:1.6;color:var(--muted)}
+.netline .rpcdot{margin-right:8px;vertical-align:1px}
+.netline a{margin-left:6px;white-space:nowrap;color:var(--mint);font-weight:700;text-decoration:none}
+@media (max-width:760px){header.kh nav a.rpcpill{display:inline-flex!important}}
+@media (max-width:520px){.rpcpill #rpcTxt{display:none}.rpcpill{padding:9px!important}}
 </style>
 </head>
 <body>
 <header class="kh"><div class="wrap">
   <a class="kbrand2" href="/" aria-label="The Kitchen home"><img src="/assets/kitchen-mark.svg?v=2" alt="" width="46" height="46"><div><b><i>The</i>Kitchen</b><small>Cook up your own token</small></div></a>
-  <nav><a href="/#menu">Menu</a><a href="/#oven">Fresh</a><a href="/profile/">Profiles</a><a href="/promo/">Promo</a><a class="cta" href="/cook/">Start cooking</a></nav>
+  <nav><a href="/#menu">Menu</a><a href="/#oven">Fresh</a><a href="/profile/">Profiles</a><a href="/promo/">Promo</a><a class="rpcpill" id="rpcBadge" href="https://reefdex.fyi/app/?rpcs=1" target="_blank" rel="noopener" title="BlockDAG network status: tap to see every public RPC"><span class="rpcdot"></span><span id="rpcTxt">RPC</span></a><a class="cta" href="/cook/">Start cooking</a></nav>
 </div></header>
 
 <main class="wrap">
@@ -160,6 +170,7 @@ header.kh nav a.cta:hover{background:var(--pink);color:var(--pink-ink)}
       <h1>Cook up your<br><span class="glow">own token.</span></h1>
       <p>Name it, set the supply, press Cook. Your token and its own Reef pool on BlockDAG, made in one transaction, with the starting liquidity locked forever. No code.</p>
       <div class="ctas"><a class="btn" href="/cook/">Start cooking &rarr;</a><a class="btn ghost" href="#oven">See what's fresh</a></div>
+      <p class="netline" id="netLine"><span class="rpcdot"></span><span id="netTxt">Checking the BlockDAG network…</span> <a href="https://reefdex.fyi/app/?rpcs=1" target="_blank" rel="noopener">See RPC status</a></p>
       <div class="chips"><span class="chip">No owner</span><span class="chip">No tax</span><span class="chip">No mint</span><span class="chip">Liquidity locked forever</span></div>
     </div>
     <div class="sign off" id="sign" role="img" aria-label="Checking the kitchen">
@@ -282,6 +293,40 @@ header.kh nav a.cta:hover{background:var(--pink);color:var(--pink-ink)}
     }).join("");
   }
   main();
+})();
+</script>
+<script>
+/* Network status (Dec 2026): the public RPC list (checked by Nodal) plus the latest block from the first endpoint
+   that answers. Shown in the header pill and under the hero; tap through to the full RPC panel. */
+(function () {
+  var badge = document.getElementById("rpcBadge"), txt = document.getElementById("rpcTxt"), line = document.getElementById("netLine"), ntxt = document.getElementById("netTxt");
+  var OK = "ok", BAD = "bad";
+  var FALLBACK = ["https://rpc.community.bdag-us.org", "https://rpc.capedag.com", "https://rpc.bdagexplorer.com"];
+  function block(url) {
+    var c = new AbortController(); setTimeout(function () { c.abort(); }, 5000);
+    return fetch(url, { method: "POST", headers: { "content-type": "application/json" }, signal: c.signal,
+      body: JSON.stringify({ jsonrpc: "2.0", id: 1, method: "eth_blockNumber", params: [] }) })
+      .then(function (r) { return r.json(); }).then(function (j) { var n = parseInt(j.result, 16); if (!(n > 0)) throw 0; return n; });
+  }
+  function show(ok, usable, total, n) {
+    [badge, line].forEach(function (el) { el.classList.toggle(OK, ok); el.classList.toggle(BAD, !ok); });
+    var count = total ? usable + " of " + total + " public RPCs answering" : "";
+    txt.textContent = ok ? (total ? usable + "/" + total + " RPCs" : "RPC live") : "RPC slow";
+    ntxt.textContent = ok ? "BlockDAG is live" + (n ? " · block " + n.toLocaleString("en-US") : "") + (count ? " · " + count : "")
+      : "BlockDAG RPCs aren't answering right now, so pages may be slow to load." + (count ? " (" + count + ")" : "");
+  }
+  var c = new AbortController(); setTimeout(function () { c.abort(); }, 5000);
+  fetch("https://www.nodaldex.fyi/api/rpcs", { headers: { accept: "application/json" }, signal: c.signal })
+    .then(function (r) { return r.json(); })
+    .then(function (j) { var list = (j && j.rpcs) || []; return { use: list.filter(function (r) { return r && r.usable; }).map(function (r) { return r.url; }), total: list.length }; })
+    .catch(function () { return { use: FALLBACK, total: 0 }; })
+    .then(function (f) {
+      var urls = f.use.length ? f.use : FALLBACK, i = 0;
+      (function next() {
+        if (i >= urls.length) return show(false, f.use.length, f.total, 0);
+        block(urls[i++]).then(function (n) { show(true, f.use.length, f.total, n); }, next);
+      })();
+    });
 })();
 </script>
 </body>
