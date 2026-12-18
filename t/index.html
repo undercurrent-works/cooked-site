@@ -185,6 +185,23 @@ header.kh nav a.cta:hover{background:var(--pink);color:var(--pink-ink)}
     };
   }
 
+  // First buyers, from Reef Sonar: wallets that bought in the pool's first 10 blocks (about 5 seconds). Block 0 is
+  // the block the pool was made in, so a buy there was bundled with the launch or made by a bot.
+  async function earlyBuyers(pair, supply) {
+    const dd = $("fEarly"); if (!dd) return;
+    const j = await fetch(`https://data.reefdex.fyi/api/early?pair=${pair}&blocks=10`).then((r) => r.json()).catch(() => null);
+    if (!j || !Array.isArray(j.buyers) || !j.pool) { dd.textContent = "–"; return; }
+    const b = j.buyers, pct = (tok) => supply > 0 ? (tok / supply) * 100 : 0, total = b.reduce((x, y) => x + pct(y.tok), 0);
+    if (!b.length) { dd.textContent = "nobody: a slow, open start"; dd.className = "ok"; return; }
+    const f = (v) => v >= 10 ? v.toFixed(0) + "%" : v >= 0.1 ? v.toFixed(1) + "%" : "<0.1%";
+    dd.textContent = `${b.length} ${b.length === 1 ? "wallet" : "wallets"}${j.sameBlock ? ` (${j.sameBlock} in the launch block)` : ""}, ${f(total)} of supply`;
+    dd.className = total >= 10 || j.sameBlock ? "warn" : "";
+    $("earlyList").innerHTML = `<details style="margin-top:10px;font-size:13px"><summary class="muted" style="cursor:pointer">Who bought first</summary>
+      <ul style="margin:8px 0 0;padding-left:18px">${b.map((x) => `<li><a href="${EXP}/address/${esc(x.trader)}" target="_blank" rel="noopener">${esc(x.trader.slice(0, 6) + "…" + x.trader.slice(-4))}</a>
+        · ${x.block === 0 ? "launch block" : "block +" + x.block} · ${f(pct(x.tok))} of supply for ${x.bdag.toLocaleString("en-US")} BDAG</li>`).join("")}</ul>
+      <p class="muted" style="margin:6px 0 0">Block 0 is the block the pool was made in: a buy there was bundled with the launch or made by a bot. Big early buys can be sold later.</p></details>`;
+  }
+
   async function open(a) {
     const out = $("out");
     if (!ethers.isAddress(a)) { out.innerHTML = '<p class="err" style="text-align:center">That isn\'t a token address.</p>'; return; }
@@ -231,8 +248,9 @@ header.kh nav a.cta:hover{background:var(--pink);color:var(--pink-ink)}
       ["Different buyers this week", rr ? rr.buyers.toLocaleString("en-US") + (rr.buyers === 1 ? " wallet" : " wallets") : "none yet", ""],
       ["Last trade", row && row.lastTrade ? ago(row.lastTrade) : "–", ""],
       ["Who runs the profile", t && t.state === "active" ? "the community" : "the creator", ""],
+      ["First buyers (first 5 seconds)", row && row.pair ? "checking…" : "–", "", "fEarly"],
     ];
-    const facts = `<div class="card"><h2 style="margin:0 0 6px;font-size:18px">Know what you buy</h2><dl class="facts">${F.map(([k, v, c]) => `<div><dt>${k}</dt><dd class="${c}">${esc(v)}</dd></div>`).join("")}</dl></div>`;
+    const facts = `<div class="card"><h2 style="margin:0 0 6px;font-size:18px">Know what you buy</h2><dl class="facts">${F.map(([k, v, c, id]) => `<div><dt>${k}</dt><dd class="${c}"${id ? ` id="${id}"` : ""}>${esc(v)}</dd></div>`).join("")}</dl><div id="earlyList"></div></div>`;
     const share = `${meta.s} on BlockDAG, cooked in the Kitchen 🍳`;
     out.innerHTML = `<div class="card hero">${logo}<h1>${esc(meta.s)}</h1><div class="nm">${esc(meta.n)}</div>
         ${badges ? `<div class="badges">${badges}</div>` : ""}
@@ -249,6 +267,7 @@ header.kh nav a.cta:hover{background:var(--pink);color:var(--pink-ink)}
         <a class="btn ghost" href="https://x.com/intent/post?text=${encodeURIComponent(share)}&url=${encodeURIComponent(location.origin + "/t/?a=" + token)}" target="_blank" rel="noopener">Share on X</a>
       </div>
       <p class="note" style="margin:14px 0 0"><a href="${EXP}/token/${token}" target="_blank" rel="noopener">Explorer</a> · <a href="/profile/?a=${token}">Edit profile or community takeover</a></p></div>`;
+    if (row && row.pair) earlyBuyers(row.pair, Number(ethers.formatUnits(meta.ts, 18)));
     // The tip jar loads after the page: it needs one explorer call and two chain reads.
     if (kitchen && ro) creatorOf(ro, token).then((c) => { if (c && $("tipBox")) tipJar(token, meta.s, c, t && t.state === "active" ? "" : p && p.x); });
     $("copy").onclick = async () => { try { await navigator.clipboard.writeText(location.origin + "/t/?a=" + token); $("copy").textContent = "Link copied ✓"; } catch (e) { $("copy").textContent = "Copy failed"; } };
