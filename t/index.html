@@ -66,6 +66,13 @@ footer{color:var(--muted);font-size:13px;padding:24px 0 40px}
 .facts dd.ok{color:var(--mint)}.facts dd.warn{color:#ffcc66}
 @media (max-width:520px){.facts{grid-template-columns:1fr}}
 [hidden]{display:none!important}
+/* Tip the cook (Dec 2026): a plain BDAG transfer from the visitor's wallet straight to the creator. No contract, no cut. */
+.tip .row{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 8px}
+.tip .row button{border:1px solid var(--line2);background:transparent;color:var(--text);border-radius:999px;padding:7px 14px;font:800 14px "Nunito",sans-serif;cursor:pointer}
+.tip .row button.on{background:var(--pink);border-color:var(--pink);color:var(--pink-ink)}
+.tip .row input{width:110px;background:var(--raised);border:1px solid var(--line2);color:var(--text);border-radius:999px;padding:7px 12px;font:700 14px "Nunito",sans-serif}
+.tip .who{font-size:13px;color:var(--muted);overflow-wrap:anywhere}
+.tip .tmsg{font-size:13px;margin-top:8px;min-height:1.2em;color:var(--muted)}.tip .tmsg.ok{color:var(--mint)}.tip .tmsg.err{color:var(--bad)}
 @media (max-width:480px){.acts{grid-template-columns:1fr}}
 
 /* Kitchen header and neon mark (Dec 2026), shared by the front page, token pages and profiles */
@@ -121,6 +128,61 @@ header.kh nav a.cta:hover{background:var(--pink);color:var(--pink-ink)}
       try { await Promise.race([p.getBlockNumber(), new Promise((_, no) => setTimeout(() => no(new Error("slow")), 6000))]); return p; } catch (e) { /* next */ }
     }
     return null;
+  }
+
+  // A Kitchen token's creator is whoever sent the transaction that made it. Read that from the explorer, then
+  // double-check it on chain with tokensByCreator, so a tip can never go to the wrong wallet.
+  async function creatorOf(ro, token) {
+    try {
+      const j = await fetch(`${EXP}/api/v2/addresses/${token}`).then((r) => r.json());
+      const h = j.creation_transaction_hash || j.creation_tx_hash;
+      if (!h) return null;
+      const tx = await ro.getTransaction(h);
+      if (!tx || !tx.from) return null;
+      for (const k of KITCHENS) {
+        const list = await new ethers.Contract(k, ["function tokensByCreator(address) view returns (address[])"], ro).tokensByCreator(tx.from).catch(() => []);
+        if (list.some((x) => x.toLowerCase() === token.toLowerCase())) return ethers.getAddress(tx.from);
+      }
+    } catch (e) { /* explorer or RPC slow: no tip jar this time */ }
+    return null;
+  }
+
+  function tipJar(token, sym, creator, xHandle) {
+    const box = $("tipBox"); if (!box) return;
+    const short = creator.slice(0, 6) + "…" + creator.slice(-4);
+    box.hidden = false;
+    box.innerHTML = `<h2 style="margin:0 0 4px;font-size:18px">Tip the cook</h2>
+      <p class="muted" style="margin:0">Like ${esc(sym)}? Send its creator a few BDAG. It goes straight from your wallet to theirs. The Kitchen takes nothing.</p>
+      <div class="row" role="group" aria-label="Tip amount in BDAG"><button type="button" data-v="10">10 BDAG</button><button type="button" data-v="50" class="on">50 BDAG</button><button type="button" data-v="100">100 BDAG</button><input id="tipAmt" inputmode="decimal" value="50" aria-label="Tip amount in BDAG"></div>
+      <button class="btn" type="button" id="tipGo">Send tip</button>
+      <p class="who" style="margin:10px 0 0">Creator: <a href="${EXP}/address/${creator}" target="_blank" rel="noopener">${short}</a>${xHandle ? ` · <a href="https://x.com/${esc(xHandle)}" target="_blank" rel="noopener nofollow ugc">@${esc(xHandle)}</a> (from the token's profile, not checked)` : ""}<br>A tip is a gift: it doesn't buy tokens or anything else, and it can't be undone.</p>
+      <div class="tmsg" id="tipMsg"></div>`;
+    const amt = $("tipAmt"), say = (t, c) => { $("tipMsg").textContent = t; $("tipMsg").className = "tmsg " + (c || ""); };
+    box.querySelectorAll(".row button").forEach((b) => b.onclick = () => { amt.value = b.dataset.v; box.querySelectorAll(".row button").forEach((x) => x.classList.toggle("on", x === b)); });
+    amt.oninput = () => box.querySelectorAll(".row button").forEach((x) => x.classList.toggle("on", x.dataset.v === amt.value.trim()));
+    $("tipGo").onclick = async () => {
+      let v; try { v = ethers.parseEther(amt.value.trim().replace(/,/g, "")); } catch (e) { v = 0n; }
+      if (v <= 0n) return say("Enter how many BDAG to send.", "err");
+      if (!window.ethereum) return say("Open this page in a wallet browser, or install a wallet like MetaMask, to send a tip.", "err");
+      try {
+        const [acc] = await window.ethereum.request({ method: "eth_requestAccounts" });
+        if (acc && acc.toLowerCase() === creator.toLowerCase()) return say("That's your own token, so there's no tip to send.", "");
+        try { await window.ethereum.request({ method: "wallet_switchEthereumChain", params: [{ chainId: "0x57c" }] }); }
+        catch (e) {
+          if ((e && e.code) !== 4902) throw e;
+          await window.ethereum.request({ method: "wallet_addEthereumChain", params: [{ chainId: "0x57c", chainName: "BlockDAG", nativeCurrency: { name: "BlockDAG", symbol: "BDAG", decimals: 18 }, rpcUrls: RPCS, blockExplorerUrls: [EXP] }] });
+        }
+        const signer = await new ethers.BrowserProvider(window.ethereum).getSigner();
+        say("Confirm the tip in your wallet…");
+        const tx = await signer.sendTransaction({ to: creator, value: v });
+        say("Sending…");
+        await tx.wait();
+        say(`Thanks! ${ethers.formatEther(v)} BDAG sent to the creator.`, "ok");
+      } catch (e) {
+        const m = (e && (e.shortMessage || e.message)) || "";
+        say(/reject|denied|cancel/i.test(m) ? "Tip cancelled." : /insufficient/i.test(m) ? "Not enough BDAG in this wallet for the tip and gas." : "The tip didn't go through. Try again in a minute.", "err");
+      }
+    };
   }
 
   async function open(a) {
@@ -179,6 +241,7 @@ header.kh nav a.cta:hover{background:var(--pink);color:var(--pink-ink)}
         <div class="addr">${token}</div></div>
       ${stats}
       ${facts}
+      <div class="card tip" id="tipBox" hidden></div>
       <div class="card"><div class="acts">
         <a class="btn" href="https://reefdex.fyi/app/?from=BDAG&to=${token}" target="_blank" rel="noopener">Trade on Reef</a>
         <a class="btn ghost" href="https://reefdex.fyi/token/?a=${token}" target="_blank" rel="noopener">Safety report</a>
@@ -186,6 +249,8 @@ header.kh nav a.cta:hover{background:var(--pink);color:var(--pink-ink)}
         <a class="btn ghost" href="https://x.com/intent/post?text=${encodeURIComponent(share)}&url=${encodeURIComponent(location.origin + "/t/?a=" + token)}" target="_blank" rel="noopener">Share on X</a>
       </div>
       <p class="note" style="margin:14px 0 0"><a href="${EXP}/token/${token}" target="_blank" rel="noopener">Explorer</a> · <a href="/profile/?a=${token}">Edit profile or community takeover</a></p></div>`;
+    // The tip jar loads after the page: it needs one explorer call and two chain reads.
+    if (kitchen && ro) creatorOf(ro, token).then((c) => { if (c && $("tipBox")) tipJar(token, meta.s, c, t && t.state === "active" ? "" : p && p.x); });
     $("copy").onclick = async () => { try { await navigator.clipboard.writeText(location.origin + "/t/?a=" + token); $("copy").textContent = "Link copied ✓"; } catch (e) { $("copy").textContent = "Copy failed"; } };
   }
 

@@ -149,7 +149,12 @@ input[type=range]{width:100%;accent-color:var(--pink)}
 .total{font-weight:800;color:var(--mint)}
 .field{margin:0 0 14px}
 .hint{font-size:13px;color:var(--muted);margin-top:4px;min-height:1.2em}
-.hint.bad{color:var(--bad)} .hint.ok{color:var(--mint)}
+.hint.bad{color:var(--bad)} .hint.ok{color:var(--mint)} .hint.warn{color:#ffcc66}
+/* Starting-share quick picks (Dec 2026): how much of the supply the creator keeps. */
+.keeps{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:8px;font-size:13px;color:var(--muted)}
+.keeps button{border:1px solid var(--line2);background:transparent;color:var(--text);border-radius:999px;padding:4px 11px;font:700 13px "Nunito",sans-serif;cursor:pointer}
+.keeps button:hover{border-color:var(--pink)}
+.keeps button.on{background:var(--pink);border-color:var(--pink);color:var(--pink-ink)}
 .btn{display:block;width:100%;border:0;border-radius:14px;padding:14px 18px;font:800 17px "Nunito",sans-serif;cursor:pointer;background:var(--pink);color:var(--pink-ink);box-shadow:0 0 14px rgba(255,61,139,.25)}
 .btn:disabled{opacity:.45;cursor:not-allowed;box-shadow:none}
 .btn.alt{background:transparent;color:var(--text);border:1px solid var(--line2);box-shadow:none}
@@ -337,7 +342,7 @@ body[data-view="base"] .view[data-view="fresh"]{margin-top:10px}
         <div class="field"><label class="f" for="fSym">Ticker <span>(1 to 11 letters or numbers)</span></label><input type="text" id="fSym" maxlength="11" placeholder="PANCAKE" autocomplete="off" spellcheck="false"><div class="hint" id="hSym"></div></div>
         <div class="field"><label class="f" for="fSup">Total supply <span>(whole tokens, your choice: 1 million, 100 million and 1 billion are all common)</span></label><input type="text" id="fSup" inputmode="numeric" placeholder="e.g. 21,000,000" autocomplete="off"><div class="hint" id="hSup"></div></div>
         <div class="field only-bdag"><label class="f" for="fLogo">Logo <span>(optional · PNG, JPG, WebP or GIF · shown on Reef and here)</span></label><div class="logorow"><img class="tlogo" id="logoPrev" alt="" hidden><input type="file" id="fLogo" accept="image/png,image/jpeg,image/webp,image/gif"><button class="small-btn" id="logoClear" type="button" hidden>Remove</button></div><div class="hint" id="hLogo">Squared and shrunk to 256 x 256 in your browser. Added after cooking with a signed message (no gas).</div></div>
-        <div class="field"><div class="rangehead"><label class="f" for="fPct">Into the <span class="c-dex">Reef</span> pool <span>(the rest comes to you)</span></label><output id="oPct">50%</output></div><input type="range" id="fPct" min="10" max="100" step="5" value="50"><div class="hint" id="hPct"></div></div>
+        <div class="field"><div class="rangehead"><label class="f" for="fPct">Into the <span class="c-dex">Reef</span> pool <span>(the rest comes to you)</span></label><output id="oPct">90%</output></div><input type="range" id="fPct" min="10" max="100" step="1" value="90"><div class="keeps" role="group" aria-label="Quick picks: how much you keep"><span>You keep:</span><button type="button" data-keep="0">0% fair launch</button><button type="button" data-keep="1">1%</button><button type="button" data-keep="2">2%</button><button type="button" data-keep="5">5%</button><button type="button" data-keep="10">10%</button></div><div class="hint" id="hPct"></div></div>
         <div class="field"><label class="f" for="fLiq">Starting liquidity <span>(<span class="c-coin">BDAG</span> paired with your tokens; at least <span id="minTxt">10,000</span>)</span></label><input type="text" id="fLiq" inputmode="decimal" value="10,000" autocomplete="off"><div class="hint" id="hLiq"></div></div>
         <label class="ack"><input type="checkbox" id="ack"> I understand the fee and the starting liquidity can't be taken back (the pool's LP is burned), the token is mine and nobody else's responsibility, and making a token doesn't give it any value. The contract is unaudited.</label>
         <button class="btn" id="btnConnect" type="button">Connect wallet</button>
@@ -531,7 +536,11 @@ const LOGO_API = "https://logos.reefdex.fyi"; // token logos for chain 1404 (ben
     const hint = (id, ok, text) => { $(id).textContent = text; $(id).className = "hint " + (text ? (ok ? "ok" : "bad") : ""); };
     hint("hName", nOk, nMsg); hint("hSym", sOk, sMsg); hint("hSup", sup !== null, supMsg); hint("hLiq", liq !== null, liqMsg);
     $("oPct").textContent = pct + "%";
-    hint("hPct", true, pct === 100n ? "All of it into the pool: a pure fair launch, you keep none." : `You keep ${100n - pct}% of the supply.`);
+    const keep = 100n - pct;
+    // Above 10% kept, warn: buyers often read a big creator share as a risk of being sold on.
+    if (keep > 10n) { $("hPct").textContent = `You keep ${keep}% of the supply. That's a lot: buyers often see a big creator share as a risk that you sell on them. Most launches keep 10% or less.`; $("hPct").className = "hint warn"; }
+    else hint("hPct", true, keep === 0n ? "All of it into the pool: a pure fair launch, you keep none." : `You keep ${keep}% of the supply.`);
+    document.querySelectorAll(".keeps button").forEach((b) => b.classList.toggle("on", BigInt(b.dataset.keep) === keep));
     $("minTxt").textContent = coinAmt(minLiq);
     $("pName").textContent = name || "Your token's name";
     $("pSym").textContent = sym ? sym : "TICKER";
@@ -778,6 +787,7 @@ const LOGO_API = "https://logos.reefdex.fyi"; // token logos for chain 1404 (ben
   };
 
   ["fName", "fSym", "fSup", "fPct", "fLiq"].forEach((id) => $(id).addEventListener("input", render));
+  document.querySelectorAll(".keeps button").forEach((b) => b.addEventListener("click", () => { $("fPct").value = String(100 - Number(b.dataset.keep)); render(); }));
   $("fLiq").addEventListener("blur", () => { const s = $("fLiq").value.replace(/[,\s_]/g, ""); if (/^\d+$/.test(s)) { $("fLiq").value = fmtInt(BigInt(s)); render(); } });
   $("fSup").addEventListener("blur", () => { const [n] = parseSupply($("fSup").value); if (n !== null) { $("fSup").value = fmtInt(n); render(); } });
   $("ack").addEventListener("change", render);
