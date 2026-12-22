@@ -1,0 +1,95 @@
+/* The Kitchen's header, menu, phone tabs, backdrop and light mode, shared by every page except the cook form
+   (which has its own) and the original COOKED page (22 Dec 2026). Loaded after each page's own styles. */
+header.kh{position:sticky;top:0;z-index:20;background:rgba(13,11,31,.86);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+header.kh::before{content:"";display:block;height:3px;background:linear-gradient(90deg,transparent,var(--pink) 25%,var(--violet) 55%,var(--mint) 80%,transparent)}
+header.kh .wrap{display:flex;align-items:center;gap:10px;max-width:1040px;padding:10px 16px}
+.kbox{position:relative;min-width:0;flex:none}
+.kbrand2{display:flex;align-items:center;gap:12px;min-width:0;background:none;border:0;padding:0;margin:0;cursor:pointer;text-align:left;color:inherit}
+.kbrand2 img{width:46px;height:46px;flex:none;filter:drop-shadow(0 0 8px rgba(255,61,139,.55))}
+.kbrand2>span{display:block}
+.kbrand2 b{display:flex;align-items:baseline;gap:8px;font:400 34px/1 "Righteous",sans-serif;color:#ffd6e7;letter-spacing:.1em;
+  text-shadow:0 0 2px #fff,0 0 7px var(--pink),0 0 16px var(--pink),0 0 30px rgba(255,61,139,.55)}
+.kbrand2 b i{font:400 23px/1 "Yellowtail",cursive;letter-spacing:0;color:#d9fff4;transform:translateY(-2px) rotate(-6deg);
+  text-shadow:0 0 2px #fff,0 0 7px var(--mint),0 0 16px var(--mint),0 0 26px rgba(62,240,193,.5)}
+.kbrand2 small{display:block;font:800 9.5px "Nunito",sans-serif;color:var(--head);letter-spacing:.2em;text-transform:uppercase;margin-top:6px;white-space:nowrap}
+.kchev{width:18px;height:18px;flex:none;fill:none;stroke:var(--muted);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform .2s}
+.kbrand2[aria-expanded="true"] .kchev{transform:rotate(180deg)}
+header.kh nav{margin-left:auto;display:flex;gap:2px;align-items:center}
+header.kh nav a.kt{color:var(--muted);text-decoration:none;font-weight:700;font-size:14px;padding:7px 9px;border-radius:10px;white-space:nowrap}
+header.kh nav a.kt:hover,header.kh nav a.kt.on{color:var(--head)}
+header.kh nav a.kt.on{box-shadow:inset 0 -2px 0 var(--pink);border-radius:0}
+a.kcta{flex:none;border:1px solid var(--pink);color:var(--pink);text-decoration:none;font:800 14px/1.4 "Nunito",sans-serif;padding:8px 13px;border-radius:12px;white-space:nowrap}
+a.kcta:hover{background:var(--pink);color:var(--pink-ink,#22051a)}
+.ktheme{flex:none;width:34px;height:34px;display:grid;place-items:center;border-radius:999px;border:1px solid var(--line2);background:transparent;color:var(--muted);cursor:pointer;padding:0}
+.ktheme:hover{color:var(--text);border-color:var(--pink)}
+.ktheme svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+header.kh nav a.rpcpill{display:inline-flex;align-items:center;gap:6px;margin-left:6px;border:1px solid var(--line2);border-radius:999px;padding:5px 10px;font-size:12px;font-weight:700;color:var(--muted);text-decoration:none;white-space:nowrap}
+.rpcdot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--muted);flex:none}
+.rpcpill.ok .rpcdot{background:var(--mint);box-shadow:0 0 8px var(--mint)}.rpcpill.bad .rpcdot{background:var(--pink)}
+.kmenu{position:absolute;top:calc(100% + 12px);left:0;width:280px;max-height:calc(100vh - 110px);overflow:auto;background:#15122e;border:1px solid var(--line2);border-radius:16px;padding:8px;box-shadow:0 24px 50px -16px rgba(0,0,0,.7);z-index:40}
+.kmenu[hidden]{display:none}
+.kmenu .mgrp{padding:4px 2px 8px;border-bottom:1px solid var(--line)}
+.kmenu .mgrp b{display:block;font:800 10.5px/1 "Nunito",sans-serif;letter-spacing:.18em;text-transform:uppercase;color:var(--pink);padding:10px 10px 6px}
+.kmenu .mgrp a{display:block;padding:8px 10px;border-radius:9px;font-weight:700;font-size:14px;color:var(--text);text-decoration:none}
+.kmenu .mgrp a:hover{background:rgba(255,61,139,.1);color:var(--head)}
+.kmenu .msoc{display:flex;gap:8px;padding:10px 10px 4px}
+.kmenu .msoc a{width:34px;height:34px;display:grid;place-items:center;border-radius:50%;border:1px solid var(--line2);color:var(--muted)}
+.kmenu .msoc a:hover{color:var(--mint);border-color:var(--mint)}
+.kmenu .msoc svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.kbottom{display:none}
+section[id]{scroll-margin-top:74px}
+/* the kitchen behind every page; dimmer where there's more to read */
+body::before{content:"";position:fixed;top:0;left:0;right:0;height:100vh;height:100lvh;z-index:-1;pointer-events:none;
+  background:linear-gradient(180deg,rgba(13,11,31,.66),rgba(13,11,31,.82) 45%,rgba(13,11,31,.95) 85%),url("/assets/kitchen-wide.webp") center 30%/cover no-repeat}
+body:has(#sign)::before{background:linear-gradient(180deg,rgba(13,11,31,.5),rgba(13,11,31,.75) 45%,rgba(13,11,31,.95) 85%),radial-gradient(70% 55% at 50% 30%,transparent,rgba(13,11,31,.6)),url("/assets/kitchen-wide.webp") center 30%/cover no-repeat}
+@media (max-aspect-ratio:4/5){body::before,body:has(#sign)::before{background:linear-gradient(180deg,rgba(13,11,31,.55),rgba(13,11,31,.78) 45%,rgba(13,11,31,.95) 85%),url("/assets/kitchen-tall.webp") 60% 20%/cover no-repeat}}
+.hero .netline{margin:16px 0 0;font-size:14.5px;max-width:none}
+/* same name, another token */
+.twin{color:var(--warn);font-weight:700}
+.adr{font:12px "JetBrains Mono",monospace;color:var(--muted)}
+.twinbox{margin:16px 0;padding:14px 18px;border-radius:16px;border:1px solid color-mix(in srgb,var(--warn) 50%,transparent);background:color-mix(in srgb,var(--warn) 10%,var(--card));font-size:14.5px}
+.twinbox b{color:var(--warn)}
+.twinbox p{margin:4px 0 0}
+@media (max-width:960px){header.kh nav a.kt[href="/#oven"]{display:none}}
+@media (max-width:860px){
+  header.kh nav a.kt{display:none}
+  .kmenu{position:fixed;top:76px;left:12px;right:12px;width:auto}
+  .kbottom{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:30;background:rgba(13,11,31,.94);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-top:1px solid var(--line);padding:6px 4px calc(6px + env(safe-area-inset-bottom))}
+  .kbottom a{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;padding:6px 0;color:var(--muted);text-decoration:none;font:800 12px/1.4 "Nunito",sans-serif}
+  .kbottom a.on{color:var(--pink)}
+  .kbottom svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+  body{padding-bottom:74px}
+}
+@media (max-width:600px){header.kh nav a.rpcpill{width:32px;height:32px;padding:0;justify-content:center}header.kh nav a.rpcpill #rpcTxt{display:none}.ktheme{width:32px;height:32px}}
+@media (max-width:520px){
+  header.kh .wrap{gap:7px;padding:9px 12px}
+  .kbrand2{gap:8px}.kbrand2 img{width:36px;height:36px}
+  .kbrand2 b{font-size:22px;letter-spacing:.05em;gap:5px}.kbrand2 b i{font-size:17px}
+  .kbrand2 small{display:none}.kchev{width:15px;height:15px}
+  a.kcta{padding:7px 10px;font-size:13px}
+}
+@media (max-width:400px){.kbrand2 b i{display:none}.kbrand2 b{font-size:20px}}
+@media (max-width:350px){header.kh nav a.rpcpill{display:none}.hero h1{font-size:36px!important}.find{flex-direction:column}}
+/* the Kitchen in daylight, as on the cook page */
+:root[data-theme="light"]{--bg:#f5f0fa;--card:#ffffff;--raised:#f0eaf9;--line:rgba(60,30,120,.14);--line2:rgba(60,30,120,.26);
+  --text:#2a2340;--muted:#5b5280;--head:#3b2a7a;--pink:#d4145f;--pink-ink:#ffffff;--mint:#0a7a5e;--mint-ink:#ffffff;--violet:#6447d6;--warn:#8a5000;--bad:#c62828;color-scheme:light}
+:root[data-theme="light"] body{background-image:radial-gradient(50% 35% at 85% -5%,rgba(255,61,139,.12),transparent 70%),radial-gradient(45% 30% at 0% 100%,rgba(62,240,193,.12),transparent 70%)}
+:root[data-theme="light"] body::before,:root[data-theme="light"] body:has(#sign)::before{background:linear-gradient(180deg,rgba(245,240,250,.86),rgba(245,240,250,.92) 45%,rgba(245,240,250,.97) 85%),url("/assets/kitchen-wide.webp") center 30%/cover no-repeat;filter:grayscale(1)}
+@media (max-aspect-ratio:4/5){:root[data-theme="light"] body::before,:root[data-theme="light"] body:has(#sign)::before{background:linear-gradient(180deg,rgba(245,240,250,.8),rgba(245,240,250,.9) 45%,rgba(245,240,250,.97) 85%),url("/assets/kitchen-tall.webp") 60% 20%/cover no-repeat}}
+:root[data-theme="light"] header.kh{background:rgba(245,240,250,.88)}
+:root[data-theme="light"] .kbrand2 b{color:var(--pink);text-shadow:0 0 10px rgba(255,61,139,.3)}
+:root[data-theme="light"] .kbrand2 b i{color:var(--mint);text-shadow:0 0 8px rgba(62,240,193,.35)}
+:root[data-theme="light"] .kmenu{background:#fff;box-shadow:0 24px 50px -16px rgba(60,30,120,.3)}
+:root[data-theme="light"] .kbottom{background:rgba(245,240,250,.95)}
+:root[data-theme="light"] body:has(#sign) .card{background:linear-gradient(115deg,rgba(255,255,255,0) 30%,rgba(255,255,255,.6) 46%,rgba(255,255,255,0) 60%),linear-gradient(180deg,#fdfdfe,#f1f2f6 55%,#e9ebf0);border-color:rgba(40,30,80,.13);box-shadow:inset 0 1px 0 #fff,0 10px 28px -12px rgba(60,30,120,.22)}
+:root[data-theme="light"] .sign .board{background:rgba(255,255,255,.75);box-shadow:0 0 10px rgba(255,61,139,.35),inset 0 0 8px rgba(255,61,139,.2)}
+:root[data-theme="light"] .sign .we{text-shadow:0 0 8px rgba(62,240,193,.4)}
+:root[data-theme="light"] .sign .open{text-shadow:0 0 10px rgba(255,61,139,.4)}
+:root[data-theme="light"] .sign.off .board{border-color:#c4bcdf}
+:root[data-theme="light"] .sign.off .we,:root[data-theme="light"] .sign.off .open{color:#a59cc6;text-shadow:none}
+:root[data-theme="light"] .hero h1,:root[data-theme="light"] h1 em,:root[data-theme="light"] .stat b,:root[data-theme="light"] h2{text-shadow:none}
+:root[data-theme="light"] .also a,:root[data-theme="light"] .chip{background:rgba(255,255,255,.75)}
+:root[data-theme="light"] .signbox{background:#f0eaf9}
+:root[data-theme="light"] .btn.mint,:root[data-theme="light"] .pill.paid{color:#fff}
+:root[data-theme="light"] .facts dd.warn{color:var(--warn)}
+@media (max-width:350px){.kbrand2 b{display:none}}
