@@ -217,8 +217,11 @@ footer{border-top:1px solid var(--line);color:var(--muted);font-size:13px;paddin
 /* App layout (Nov 2026, like Reef): logo menu, Cook / Fresh tokens / How it works views, bottom nav on phones */
 .kbrand{position:relative;flex:1 1 auto;min-width:0;display:flex}
 button.logo{background:none;border:0;padding:0;margin:0;cursor:pointer;text-align:left;font:inherit;color:inherit;flex:0 1 auto}
-button.logo .chev{width:18px;height:18px;flex:none;fill:none;stroke:var(--muted);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform .2s;filter:none;align-self:center}
-button.logo[aria-expanded="true"] .chev{transform:rotate(180deg)}
+/* The site menu: three lines in a small box, a cross while it's open (Dec 2026: the old arrow was easy to miss). */
+button.logo .chev{flex:none;align-self:center;box-sizing:border-box;width:32px;height:32px;padding:6px;border:1px solid var(--line2);border-radius:10px;background:rgba(255,61,139,.08);color:var(--head);fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;filter:none}
+button.logo:hover .chev,button.logo[aria-expanded="true"] .chev{border-color:var(--pink)}
+button.logo .mshut,button.logo[aria-expanded="true"] .mopen{display:none}
+button.logo[aria-expanded="true"] .mshut{display:inline}
 .appmenu{position:absolute;top:calc(100% + 12px);left:0;width:280px;max-height:calc(100vh - 110px);overflow:auto;background:#15122e;border:1px solid var(--line2);border-radius:16px;padding:8px;box-shadow:0 24px 50px -16px rgba(0,0,0,.7),0 0 0 1px rgba(255,61,139,.08);z-index:40}
 .appmenu[hidden]{display:none}
 .appmenu .mgrp{padding:4px 2px 8px;border-bottom:1px solid var(--line)}
@@ -296,7 +299,7 @@ body[data-view="base"] .view[data-view="fresh"]{margin-top:10px}
 <body>
 <header class="top"><div class="wrap bar">
   <div class="kbrand">
-  <button type="button" class="logo" id="brandBtn" aria-expanded="false" aria-haspopup="menu" aria-controls="appMenu" aria-label="The Kitchen menu"><img src="/assets/kitchen-mark.svg?v=2" alt="" class="kmark"><div><b><i>The</i>Kitchen</b><small>Cook up your own token</small></div><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+  <button type="button" class="logo" id="brandBtn" aria-expanded="false" aria-haspopup="menu" aria-controls="appMenu" aria-label="The Kitchen menu"><img src="/assets/kitchen-mark.svg?v=2" alt="" class="kmark"><div><b><i>The</i>Kitchen</b><small>Cook up your own token</small></div><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path class="mopen" d="M4 7h16M4 12h16M4 17h16"/><path class="mshut" d="M6 6l12 12M18 6 6 18"/></svg></button>
   <div class="appmenu" id="appMenu" role="menu" hidden>
     <div class="mgrp"><b>The Kitchen</b><a href="/">Home</a><a href="#cook">Cook a token</a><a href="#fresh">Fresh tokens</a><a class="only-bdag" href="/promo/">Holiday promo: up to 30 REEF</a><a href="#how">How it works</a><a href="#base">Cook on Base (Uniswap, ETH)</a><a href="https://github.com/undercurrent-works/reef-dex-site/tree/main/contracts/contracts/kitchen" target="_blank" rel="noopener">Contract source</a></div>
     <div class="mgrp"><b>Tokens</b><a href="/cooked/">The original COOKED</a><a href="/profile/">Token profiles &amp; takeovers</a><a href="https://reefdex.fyi/token/" target="_blank" rel="noopener">Token safety reports</a><a href="https://reefdex.fyi/reefguard/" target="_blank" rel="noopener">ReefGuard: bug bounties in SHARK</a></div>

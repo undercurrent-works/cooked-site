@@ -12,14 +12,17 @@ header.kh .wrap{display:flex;align-items:center;gap:10px;max-width:1040px;paddin
 .kbrand2 b i{font:400 23px/1 "Yellowtail",cursive;letter-spacing:0;color:#d9fff4;transform:translateY(-2px) rotate(-6deg);
   text-shadow:0 0 2px #fff,0 0 7px var(--mint),0 0 16px var(--mint),0 0 26px rgba(62,240,193,.5)}
 .kbrand2 small{display:block;font:800 9.5px "Nunito",sans-serif;color:var(--head);letter-spacing:.2em;text-transform:uppercase;margin-top:6px;white-space:nowrap}
-.kchev{width:18px;height:18px;flex:none;fill:none;stroke:var(--muted);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform .2s}
-.kbrand2[aria-expanded="true"] .kchev{transform:rotate(180deg)}
+/* The site menu: three lines in a small box, a cross while it's open (Dec 2026: the old arrow was easy to miss). */
+.kbrand2 .kchev{flex:none;box-sizing:border-box;width:32px;height:32px;padding:6px;border:1px solid var(--line2);border-radius:10px;background:rgba(255,61,139,.08);color:var(--head);fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.kbrand2:hover .kchev,.kbrand2[aria-expanded="true"] .kchev{border-color:var(--pink)}
+.kbrand2 .mshut,.kbrand2[aria-expanded="true"] .mopen{display:none}
+.kbrand2[aria-expanded="true"] .mshut{display:inline}
 header.kh nav{margin-left:auto;display:flex;gap:2px;align-items:center}
 header.kh nav a.kt{color:var(--muted);text-decoration:none;font-weight:700;font-size:14px;padding:7px 9px;border-radius:10px;white-space:nowrap}
 header.kh nav a.kt:hover,header.kh nav a.kt.on{color:var(--head)}
 header.kh nav a.kt.on{box-shadow:inset 0 -2px 0 var(--pink);border-radius:0}
-a.kcta{flex:none;border:1px solid var(--pink);color:var(--pink);text-decoration:none;font:800 14px/1.4 "Nunito",sans-serif;padding:8px 13px;border-radius:12px;white-space:nowrap}
-a.kcta:hover{background:var(--pink);color:var(--pink-ink,#22051a)}
+a.kcta{flex:none;border:1px solid var(--pink);background:var(--pink);color:var(--pink-ink,#22051a);text-decoration:none;font:800 14px/1.4 "Nunito",sans-serif;padding:8px 13px;border-radius:12px;white-space:nowrap}
+a.kcta:hover{filter:brightness(1.08)}
 .ktheme{flex:none;width:34px;height:34px;display:grid;place-items:center;border-radius:999px;border:1px solid var(--line2);background:transparent;color:var(--muted);cursor:pointer;padding:0}
 .ktheme:hover{color:var(--text);border-color:var(--pink)}
 .ktheme svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
@@ -65,7 +68,7 @@ body:has(#sign)::before{background:linear-gradient(180deg,rgba(13,11,31,.5),rgba
   header.kh .wrap{gap:7px;padding:9px 12px}
   .kbrand2{gap:8px}.kbrand2 img{width:36px;height:36px}
   .kbrand2 b{font-size:22px;letter-spacing:.05em;gap:5px}.kbrand2 b i{font-size:17px}
-  .kbrand2 small{display:none}.kchev{width:15px;height:15px}
+  .kbrand2 small{display:none}.kbrand2 .kchev{width:30px;height:30px}
   a.kcta{padding:7px 10px;font-size:13px}
 }
 @media (max-width:400px){.kbrand2 b i{display:none}.kbrand2 b{font-size:20px}}
@@ -93,3 +96,6 @@ body:has(#sign)::before{background:linear-gradient(180deg,rgba(13,11,31,.5),rgba
 :root[data-theme="light"] .btn.mint,:root[data-theme="light"] .pill.paid{color:#fff}
 :root[data-theme="light"] .facts dd.warn{color:var(--warn)}
 @media (max-width:350px){.kbrand2 b{display:none}}
+
+/* Small phones: room for the menu box (Dec 2026). */
+@media (max-width:374px){header.kh .wrap{gap:6px;padding:9px 10px}.kbrand2 .kchev{width:28px;height:28px;padding:5px}.kbrand2 img{width:32px;height:32px}a.kcta{padding:7px 8px}}
