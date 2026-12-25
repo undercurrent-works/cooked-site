@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>$COOKED</title>
-<meta name="description" content="$COOKED is a fair-launch meme token on BlockDAG. Everyone buys from the same oven. At 100% it's served on Reef and the pool is locked forever.">
-<link rel="canonical" href="https://cookedmeme.fyi/">
+<title>$COOKED · the original from The Kitchen</title>
+<meta name="description" content="$COOKED was a fair-launch meme token on BlockDAG. The oven is closed: it trades on Reef now, and the starting liquidity is burned for good.">
+<link rel="canonical" href="https://cookedmeme.fyi/cooked/">
 <meta property="og:type" content="website">
-<meta property="og:url" content="https://cookedmeme.fyi/">
+<meta property="og:url" content="https://cookedmeme.fyi/cooked/">
 <meta property="og:title" content="$COOKED: throw it in, watch it cook">
 <meta property="og:description" content="A fair-launch meme token on BlockDAG. The oven is done: 1B fixed supply, served on Reef, and most of the pool's LP burned.">
 <meta property="og:image" content="https://cookedmeme.fyi/assets/og-image.jpg?v=1">
@@ -92,16 +92,13 @@ header{display:flex;align-items:center;justify-content:space-between;gap:12px;pa
 .served,.serve{text-align:center}
 .served h2,.serve h2{font-size:34px;margin:4px 0 8px}
 
-/* result record + services card */
+/* result record */
 .record{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:6px 0 10px}
 .rcell{background:var(--tile);border:3px solid var(--line);border-radius:16px;padding:12px 14px;box-shadow:0 4px 0 var(--line)}
 .rcell b{display:block;font-family:"Bagel Fat One",system-ui,sans-serif;font-weight:400;font-size:26px;line-height:1.1;font-variant-numeric:tabular-nums}
 .rcell span{font-size:13px;color:var(--char-soft)}
 .rlinks a{margin-right:14px}
 .rcell.wide{grid-column:span 2}
-.offer{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
-.offer .rcell b{font-size:21px}
-.offer .rcell span{display:block;margin-top:6px;line-height:1.4}
 
 /* tickets */
 section{padding:34px 0}
@@ -264,8 +261,7 @@ footer{padding:24px 0 40px;font-size:14px;color:var(--char-soft)}
       <p><b>This is a meme. It can go to zero.</b> Only cook with what you'd happily burn.</p>
       <ul>
         <li>Nobody's running the kitchen. There's no owner, no team allocation, no tax and no blacklist, and nothing in the contract can be changed.</li>
-        <li>The price moves fast both ways. Buying late on the curve costs up to 16 times more than buying early, and after it's served on Reef the price is whatever the market says.</li>
-        <li>Bots may try to buy in the first seconds after the oven opens. The curve treats them like everyone else, but they're quick.</li>
+        <li>The price moves fast both ways. The curve has closed, so the price is whatever the market on Reef says.</li>
         <li>The contracts are tested and had an <a href="https://undercurrent-works.pages.dev/security-review/" target="_blank" rel="noopener">AI-assisted security review</a> (no critical or high issues found), but they are not independently audited, and BlockDAG is an early-stage chain.</li>
         <li>Check that buying tokens like this is legal where you live. This page isn't financial advice.</li>
       </ul>
@@ -274,14 +270,8 @@ footer{padding:24px 0 40px;font-size:14px;color:var(--char-soft)}
 
   <section aria-labelledby="ctaH">
     <h2 id="ctaH">Want your own oven?</h2>
-    <p class="intro-line">Just want a token? <a href="/cook/">Make one yourself in The Kitchen</a>: no code, one transaction, straight onto Reef. For a full launch: This page is the case study. I built $COOKED on my own, along with <a href="https://reefdex.fyi" target="_blank" rel="noopener">Reef</a>, <a href="https://nodaldex.fyi" target="_blank" rel="noopener">Nodal</a> and <a href="https://handshakeotc.fyi" target="_blank" rel="noopener">Handshake</a>. If you have a BlockDAG token to launch, I can do the same for you at a fixed price, agreed in writing before work starts. You keep your own keys. No promises about how any token trades.</p>
-    <div class="record offer">
-      <div class="rcell"><b>What you saw here</b><span>A fixed-supply token with no owner, a fair-launch curve, an automatic move into a Reef pool with the starting liquidity permanently burned, a live results page and published source code.</span></div>
-      <div class="rcell"><b>Launch Essentials, $1,000</b><span>Token, pool on Reef with locked liquidity, a one-page site and published source anyone can check against the chain. 1 to 2 weeks.</span></div>
-      <div class="rcell"><b>Full Launch, $3,500</b><span>Adds a presale with refund fallback, an airdrop from an on-chain snapshot, a hardware-wallet multisig and a buy-and-claim panel. 3 to 4 weeks.</span></div>
-    </div>
-    <p><a class="btn hot" href="https://undercurrent-works.pages.dev" target="_blank" rel="noopener">See the build &amp; launch services</a></p>
-    <p class="small">Paid in USDT or USDC, 50% at sign-off and 50% at handover. Not an audit: independent audits are separate. Not for US/UK persons.</p>
+    <p class="intro-line">Make a token yourself in <a href="/cook/">The Kitchen</a>: no code, one transaction, straight onto Reef. The starting liquidity is burned for good, just like this one.</p>
+    <p><a class="btn hot" href="/cook/">Start cooking</a></p>
   </section>
 
   <section aria-labelledby="fineH">
@@ -326,7 +316,7 @@ const LOCAL = /^(localhost|127\.0\.0\.1)$/.test(location.hostname);
 if (LOCAL && qs.get("curve") && ethers.isAddress(qs.get("curve"))) CONFIG.curve = qs.get("curve");
 const LOCAL_RPC = LOCAL && /^http:\/\/127\.0\.0\.1:\d+$/.test(qs.get("rpc") || "") ? qs.get("rpc") : null;
 
-const RPC_LIST_URL = "https://www.nodaldex.fyi/api/rpcs";
+const RPC_LIST_URL = "https://nodaldex.fyi/api/rpcs";
 const SAFE_RPC_URL = /^https:\/\/[a-z0-9.-]+(\/[A-Za-z0-9\/_-]*)?$/i;
 let RPC_URLS = LOCAL_RPC ? [LOCAL_RPC] : [
   "https://rpc.community.bdag-us.org", "https://rpc.england.bdag-us.org", "https://rpc.dagcore.net",

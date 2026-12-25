@@ -8,6 +8,14 @@
   document.addEventListener("keydown", function (e) { if (e.key === "Escape") close(); });
   menu.addEventListener("click", function (e) { if (e.target.closest("a")) close(); });
 })();
+/* The holiday promo runs to midnight on 31 Dec 2026, Bangkok time. After that its links go by themselves. The promo page
+   stays up, with a note, because launches made in time are still checked for another 14 days. */
+(function () {
+  if (Date.now() < Date.UTC(2026, 11, 31, 17)) return;
+  var ended = document.getElementById("promoEnded");
+  if (ended) { ended.hidden = false; var lead = document.getElementById("promoLead"); if (lead) lead.hidden = true; return; }
+  document.querySelectorAll('a[href="/promo/"]').forEach(function (a) { a.remove(); });
+})();
 /* Light / dark switch */
 (function () {
   var root = document.documentElement, btn = document.getElementById("themeBtn");
@@ -52,7 +60,7 @@
       : "BlockDAG RPCs aren't answering right now, so pages may be slow to load." + (count ? " (" + count + ")" : "");
   }
   var c = new AbortController(); setTimeout(function () { c.abort(); }, 5000);
-  fetch("https://www.nodaldex.fyi/api/rpcs", { headers: { accept: "application/json" }, signal: c.signal })
+  fetch("https://nodaldex.fyi/api/rpcs", { headers: { accept: "application/json" }, signal: c.signal })
     .then(function (r) { return r.json(); })
     .then(function (j) { var list = (j && j.rpcs) || []; return { use: list.filter(function (r) { return r && r.usable; }).map(function (r) { return r.url; }), total: list.length }; })
     .catch(function () { return { use: FALLBACK, total: 0 }; })
