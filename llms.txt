@@ -1,0 +1,20 @@
+# The Kitchen
+
+> No-code token maker for BlockDAG (chain 1404), and for Base. Pick a name, a ticker and a supply, and one transaction makes the token, opens its pool and burns the pool's LP tokens, so the starting liquidity can never be pulled. Every token is a plain fixed-supply ERC-20: no owner, no tax, no mint. Public beta: tested and reviewed in-house, not independently audited.
+
+Built by Undercurrent Works, alongside Reef DEX, Nodal and Handshake. Questions: hello@reefdex.fyi. Security reports: security@reefdex.fyi
+
+- [The Kitchen](https://cookedmeme.fyi/): new and popular tokens, and everything on the menu.
+- [Cook a token](https://cookedmeme.fyi/cook/): on BlockDAG the pool is on Reef and costs 5,000 BDAG plus at least 10,000 BDAG of starting liquidity. On Base the pool is on Uniswap; the fee is shown on the page before you sign.
+- [Token profiles](https://cookedmeme.fyi/profile/): set a logo, description and links with a free signed message, or take over the profile of a token whose creator has gone quiet.
+- [COOKED](https://cookedmeme.fyi/cooked/): the Kitchen's first token. Its sale is over and it trades on Reef.
+- Contracts: KitchenServe 0xF30f5E4f46AcAE803815B82CfEC5CD8Fc77eF394 (chain 1404), KitchenServeUniV2 0x47082e6E40ee74E874C4981e2d62f4F65faf619D (Base).
+- Source, tests and reviews: https://github.com/undercurrent-works/reef-dex-site/tree/main/contracts/contracts/kitchen
+
+## Before you buy a token made here
+
+The Kitchen makes the token and its first pool, nothing more. It doesn't vouch for anything made with it. A creator can still sell the part of the supply they kept, and a new token can go to zero. Check the safety report first: https://reefdex.fyi/token/
+
+## For AI agents
+
+- [Reef MCP](https://reefdex.fyi/mcp/): MCP server at https://mcp.reefdex.fyi/mcp (no key) with prices, pools and safety checks for chain 1404 tokens. It never signs or sends.

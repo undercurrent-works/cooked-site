@@ -1,19 +1,26 @@
 # The Kitchen (and $COOKED)
 
-https://cookedmeme.fyi is **The Kitchen**: a no-code token maker for BlockDAG (chain 1404). Name, ticker and
-supply, one transaction, and a plain fixed-supply token (no owner, no tax, no mint) lands in the creator's
-wallet for 5,000 BDAG, ready to go onto Reef. The contract is `KitchenFactory` in the Reef repo
-(`contracts/contracts/kitchen/`). The maker: `cook/index.html`; its factory address goes in `CFG.factory` once
-deployed. Front page: `index.html`. Token pages: `t/` (`/t/?a=0x…`). Profiles and community takeovers: `profile/`. Local testing: `?factory=0x…&rpc=http://127.0.0.1:8545` (localhost only).
+https://cookedmeme.fyi is **The Kitchen**: a no-code token maker for BlockDAG (chain 1404) and Base. Pick a name, a
+ticker and a supply, and one transaction makes a plain fixed-supply token (no owner, no tax, no mint), opens its pool
+(Reef on BlockDAG, Uniswap on Base) and burns the pool's LP tokens. On BlockDAG it costs 5,000 BDAG plus the starting
+liquidity. Beta: reviewed in-house, not independently audited.
 
-## The original $COOKED (`/cooked/`)
+| Chain | Contract | Source |
+|---|---|---|
+| BlockDAG (1404) | `KitchenServe` 0xF30f5E4f46AcAE803815B82CfEC5CD8Fc77eF394 | reef-dex-site, `contracts/contracts/kitchen/KitchenServe.sol` |
+| Base (8453) | `KitchenServeUniV2` 0x47082e6E40ee74E874C4981e2d62f4F65faf619D | reef-dex-site, `contracts/contracts/kitchen/KitchenServeUniV2.sol` |
+| BlockDAG, retired | `KitchenFactory` 0x0E331686ee029EfafFC3a5cFda0ee3c7006F8A98 | reef-dex-site, `contracts/contracts/kitchen/KitchenFactory.sol` |
 
-The launch page for $COOKED, a fair-launch meme token on BlockDAG (chain 1404).
+Pages: `index.html` (front page), `cook/` (the maker, with both chains in `CHAINS`), `t/` (token pages, `/t/?a=0x…`),
+`profile/` (profiles and community takeovers), `promo/` (holiday promo, switches itself off after 31 Dec 2026).
+Static files, no build step; Cloudflare Pages publishes `main`. Local testing: `?factory=0x…&rpc=http://127.0.0.1:8545`
+(localhost only).
 
-- Everyone buys from the same bonding curve ("the oven"). No presale, no team allocation, no owner.
-- When 800M COOKED are sold, anyone can press **Serve it**: the BDAG raised and the last 200M COOKED go into a Reef pool at the curve's final price, and the LP tokens are burned.
-- 1% fee on curve buys and sells. Not audited. It's a meme: it can go to zero.
+## The original COOKED (`/cooked/`)
 
-Single static page (`index.html`), no build step. The curve address goes in `CONFIG.curve` once deployed.
+COOKED was the Kitchen's first token: a fair-launch meme token on BlockDAG (chain 1404), sold from one bonding curve
+("the oven") with no presale, no team allocation and no owner. The sale is over. COOKED trades on Reef, and the
+starting liquidity's LP tokens were burned. It's a meme: it can go to zero. The page (`cooked/index.html`) keeps the
+record of the sale.
 
 Built by Undercurrent Works.
