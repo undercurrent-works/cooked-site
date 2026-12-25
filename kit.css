@@ -75,7 +75,7 @@ body:has(#sign)::before{background:linear-gradient(180deg,rgba(13,11,31,.5),rgba
 @media (max-width:350px){header.kh nav a.rpcpill{display:none}.hero h1{font-size:32px!important}.hero>div{min-width:0}.sign .open{font-size:48px!important}.find{flex-direction:column}}
 /* the Kitchen in daylight, as on the cook page */
 :root[data-theme="light"]{--bg:#f5f0fa;--card:#ffffff;--raised:#f0eaf9;--line:rgba(60,30,120,.14);--line2:rgba(60,30,120,.26);
-  --text:#2a2340;--muted:#5b5280;--head:#3b2a7a;--pink:#d4145f;--pink-ink:#ffffff;--mint:#0a7a5e;--mint-ink:#ffffff;--violet:#6447d6;--warn:#8a5000;--bad:#c62828;color-scheme:light}
+  --text:#2a2340;--muted:#4b4270;--head:#3b2a7a;--pink:#b80f50;--pink-ink:#ffffff;--mint:#076349;--mint-ink:#ffffff;--violet:#6447d6;--warn:#8a5000;--bad:#c62828;color-scheme:light}
 :root[data-theme="light"] body{background-image:radial-gradient(50% 35% at 85% -5%,rgba(255,61,139,.12),transparent 70%),radial-gradient(45% 30% at 0% 100%,rgba(62,240,193,.12),transparent 70%)}
 :root[data-theme="light"] body::before,:root[data-theme="light"] body:has(#sign)::before{background:linear-gradient(180deg,rgba(245,240,250,.86),rgba(245,240,250,.92) 45%,rgba(245,240,250,.97) 85%),url("/assets/kitchen-wide.webp") center 30%/cover no-repeat;filter:grayscale(1)}
 @media (max-aspect-ratio:4/5){:root[data-theme="light"] body::before,:root[data-theme="light"] body:has(#sign)::before{background:linear-gradient(180deg,rgba(245,240,250,.8),rgba(245,240,250,.9) 45%,rgba(245,240,250,.97) 85%),url("/assets/kitchen-tall.webp") 60% 20%/cover no-repeat}}
