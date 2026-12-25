@@ -12,7 +12,7 @@ liquidity. Beta: reviewed in-house, not independently audited.
 | BlockDAG, retired | `KitchenFactory` 0x0E331686ee029EfafFC3a5cFda0ee3c7006F8A98 | reef-dex-site, `contracts/contracts/kitchen/KitchenFactory.sol` |
 
 Pages: `index.html` (front page), `cook/` (the maker, with both chains in `CHAINS`), `t/` (token pages, `/t/?a=0x…`),
-`profile/` (profiles and community takeovers), `promo/` (holiday promo, switches itself off after 31 Dec 2026).
+`profile/` (profiles and community takeovers), `promo/` (New Year promo: launches until 31 Jan 2027, checks until 14 Feb, then it switches itself off).
 Static files, no build step; Cloudflare Pages publishes `main`. Local testing: `?factory=0x…&rpc=http://127.0.0.1:8545`
 (localhost only).
 

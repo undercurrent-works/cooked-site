@@ -8,10 +8,10 @@
   document.addEventListener("keydown", function (e) { if (e.key === "Escape") close(); });
   menu.addEventListener("click", function (e) { if (e.target.closest("a")) close(); });
 })();
-/* The holiday promo runs to midnight on 31 Dec 2026, Bangkok time. After that its links go by themselves. The promo page
-   stays up, with a note, because launches made in time are still checked for another 14 days. */
+/* The New Year promo runs to midnight on 31 Jan 2027, Bangkok time. After that its links go by themselves. The promo page
+   stays up, with a note, because launches made in time are still checked until 14 Feb. */
 (function () {
-  if (Date.now() < Date.UTC(2026, 11, 31, 17)) return;
+  if (Date.now() < Date.UTC(2027, 0, 31, 17)) return;
   var ended = document.getElementById("promoEnded");
   if (ended) { ended.hidden = false; var lead = document.getElementById("promoLead"); if (lead) lead.hidden = true; return; }
   document.querySelectorAll('a[href="/promo/"]').forEach(function (a) { a.remove(); });
