@@ -11,7 +11,7 @@ header.kh .wrap{display:flex;align-items:center;gap:10px;max-width:1040px;paddin
   text-shadow:0 0 2px #fff,0 0 7px var(--pink),0 0 16px var(--pink),0 0 30px rgba(255,61,139,.55)}
 .kbrand2 b i{font:400 23px/1 "Yellowtail",cursive;letter-spacing:0;color:#d9fff4;transform:translateY(-2px) rotate(-6deg);
   text-shadow:0 0 2px #fff,0 0 7px var(--mint),0 0 16px var(--mint),0 0 26px rgba(62,240,193,.5)}
-.kbrand2 small{display:block;font:800 9.5px "Nunito",sans-serif;color:var(--head);letter-spacing:.2em;text-transform:uppercase;margin-top:6px;white-space:nowrap}
+.kbrand2 small{display:block;font:800 11px "Nunito",sans-serif;color:var(--head);letter-spacing:.09em;text-transform:uppercase;margin-top:6px;white-space:nowrap}
 /* The site menu: three lines in a small box, a cross while it's open (Dec 2026: the old arrow was easy to miss). */
 .kbrand2 .kchev{flex:none;box-sizing:border-box;width:32px;height:32px;padding:6px;border:1px solid var(--line2);border-radius:10px;background:rgba(255,61,139,.08);color:var(--head);fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 .kbrand2:hover .kchev,.kbrand2[aria-expanded="true"] .kchev{border-color:var(--pink)}
@@ -75,7 +75,7 @@ body:has(#sign)::before{background:linear-gradient(180deg,rgba(13,11,31,.5),rgba
 @media (max-width:350px){header.kh nav a.rpcpill{display:none}.hero h1{font-size:32px!important}.hero>div{min-width:0}.sign .open{font-size:48px!important}.find{flex-direction:column}}
 /* the Kitchen in daylight, as on the cook page */
 :root[data-theme="light"]{--bg:#f5f0fa;--card:#ffffff;--raised:#f0eaf9;--line:rgba(60,30,120,.14);--line2:rgba(60,30,120,.26);
-  --text:#2a2340;--muted:#5b5280;--head:#3b2a7a;--pink:#d4145f;--pink-ink:#ffffff;--mint:#0a7a5e;--mint-ink:#ffffff;--violet:#6447d6;--warn:#8a5000;--bad:#c62828;color-scheme:light}
+  --text:#2a2340;--muted:#4b4270;--head:#3b2a7a;--pink:#b80f50;--pink-ink:#ffffff;--mint:#076349;--mint-ink:#ffffff;--violet:#6447d6;--warn:#8a5000;--bad:#c62828;color-scheme:light}
 :root[data-theme="light"] body{background-image:radial-gradient(50% 35% at 85% -5%,rgba(255,61,139,.12),transparent 70%),radial-gradient(45% 30% at 0% 100%,rgba(62,240,193,.12),transparent 70%)}
 :root[data-theme="light"] body::before,:root[data-theme="light"] body:has(#sign)::before{background:linear-gradient(180deg,rgba(245,240,250,.86),rgba(245,240,250,.92) 45%,rgba(245,240,250,.97) 85%),url("/assets/kitchen-wide.webp") center 30%/cover no-repeat;filter:grayscale(1)}
 @media (max-aspect-ratio:4/5){:root[data-theme="light"] body::before,:root[data-theme="light"] body:has(#sign)::before{background:linear-gradient(180deg,rgba(245,240,250,.8),rgba(245,240,250,.9) 45%,rgba(245,240,250,.97) 85%),url("/assets/kitchen-tall.webp") 60% 20%/cover no-repeat}}

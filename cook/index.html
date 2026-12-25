@@ -23,7 +23,7 @@
 <script src="/assets/vendor/ethers-6.17.0.umd.min.js"></script>
 <style>
 :root{--bg:#0d0b1f;--card:#17142e;--raised:#211d40;--line:rgba(190,170,255,.14);--line2:rgba(190,170,255,.26);
-  --text:#d9d0f7;--muted:#9f95c9;--head:#c9bcf7;--pink:#ff3d8b;--pink-ink:#22051a;--mint:#3ef0c1;--mint-ink:#03251c;--violet:#8b6cff;--warn:#ffb15c;--bad:#ff6b6b}
+  --text:#d9d0f7;--muted:#b1a8d8;--head:#c9bcf7;--pink:#ff3d8b;--pink-ink:#22051a;--mint:#3ef0c1;--mint-ink:#03251c;--violet:#8b6cff;--warn:#ffb15c;--bad:#ff6b6b}
 :root{color-scheme:dark}
 *{box-sizing:border-box}
 html{overflow-x:clip}
@@ -78,9 +78,9 @@ header.top::before{content:"";display:block;height:3px;background:linear-gradien
   text-shadow:0 0 2px #fff,0 0 7px var(--pink),0 0 16px var(--pink),0 0 30px rgba(255,61,139,.55)}
 .logo b i{font:400 26px/1 "Yellowtail",cursive;letter-spacing:0;color:#d9fff4;transform:translateY(-2px) rotate(-6deg);
   text-shadow:0 0 2px #fff,0 0 7px var(--mint),0 0 16px var(--mint),0 0 26px rgba(62,240,193,.5)}
-.logo small{display:flex;align-items:center;gap:10px;font:800 10.5px "Nunito",sans-serif;color:var(--head);letter-spacing:.22em;text-transform:uppercase;margin-top:7px;white-space:nowrap}
+.logo small{display:flex;align-items:center;gap:10px;font:800 11px "Nunito",sans-serif;color:var(--head);letter-spacing:.17em;text-transform:uppercase;margin-top:7px;white-space:nowrap}
 .logo small::after{content:"";flex:1;min-width:24px;height:2px;border-radius:2px;background:linear-gradient(90deg,var(--pink),var(--violet) 45%,var(--mint) 80%,transparent);box-shadow:0 0 8px rgba(255,61,139,.45)}
-@media (max-width:360px){.logo b{letter-spacing:.08em}.logo small{letter-spacing:.16em}}
+
 nav{display:flex;gap:2px;margin-left:auto;flex-wrap:wrap;align-items:center}
 nav a{color:var(--muted);text-decoration:none;font-weight:700;font-size:14px;padding:7px 11px;border-radius:10px;position:relative}
 nav a::after{content:"";position:absolute;left:11px;right:11px;bottom:3px;height:2px;border-radius:2px;background:var(--pink);box-shadow:0 0 6px var(--pink);transform:scaleX(0);transition:transform .2s}
@@ -249,7 +249,7 @@ body[data-view="base"] .view[data-view="fresh"]{margin-top:10px}
   nav.vtabs{display:none!important}
   .logo svg{width:34px;height:34px}
   .logo b{font-size:30px}
-  .logo small{font-size:9.5px;margin-top:5px}
+  .logo small{font-size:11px;letter-spacing:.09em;margin-top:5px}
   .appmenu{position:fixed;top:74px;left:12px;right:12px;width:auto}
   .view[data-view="cook"] .sign{display:none}
   .view[data-view="cook"] .hero{padding:16px 0 6px}
@@ -264,6 +264,7 @@ body[data-view="base"] .view[data-view="fresh"]{margin-top:10px}
   .bottomnav a.on svg{filter:drop-shadow(0 0 4px rgba(255,61,139,.6))}
   body{padding-bottom:74px}
 }
+@media (max-width:370px){.logo b{font-size:26px;letter-spacing:.04em}.logo small{display:none}}
 
 /* Light / dark switch (28 Nov 2026). The choice is saved; with no choice the phone or computer setting decides. */
 .themebtn{flex:none;width:34px;height:34px;display:grid;place-items:center;border-radius:999px;border:1px solid var(--line2);background:transparent;color:var(--muted);cursor:pointer;padding:0}
@@ -273,7 +274,7 @@ body[data-view="base"] .view[data-view="fresh"]{margin-top:10px}
 
 /* The Kitchen in daylight (28 Nov 2026): cream counters, the same neon signs, darker so they read on white. */
 :root[data-theme="light"]{--bg:#f5f0fa;--card:#ffffff;--raised:#f0eaf9;--line:rgba(60,30,120,.14);--line2:rgba(60,30,120,.26);
-  --text:#2a2340;--muted:#5b5280;--head:#3b2a7a;--pink:#d4145f;--pink-ink:#ffffff;--mint:#0a8a6a;--mint-ink:#ffffff;--violet:#6447d6;--warn:#9a5a00;--bad:#c62828;color-scheme:light}
+  --text:#2a2340;--muted:#4b4270;--head:#3b2a7a;--pink:#b80f50;--pink-ink:#ffffff;--mint:#076349;--mint-ink:#ffffff;--violet:#6447d6;--warn:#8a5000;--bad:#c62828;color-scheme:light}
 :root[data-theme="light"] body{background-image:radial-gradient(50% 35% at 85% -5%,rgba(255,61,139,.12),transparent 70%),radial-gradient(45% 30% at 0% 100%,rgba(62,240,193,.12),transparent 70%)}
 :root[data-theme="light"] body::before{background:linear-gradient(180deg,rgba(245,240,250,.86),rgba(245,240,250,.92) 45%,rgba(245,240,250,.97) 85%),url("/assets/kitchen-wide.webp") center 30%/cover no-repeat;filter:grayscale(1)}
 @media (max-aspect-ratio:4/5){:root[data-theme="light"] body::before{background:linear-gradient(180deg,rgba(245,240,250,.8),rgba(245,240,250,.9) 45%,rgba(245,240,250,.97) 85%),url("/assets/kitchen-tall.webp") 60% 20%/cover no-repeat}}
@@ -299,11 +300,11 @@ body[data-view="base"] .view[data-view="fresh"]{margin-top:10px}
 <body>
 <header class="top"><div class="wrap bar">
   <div class="kbrand">
-  <button type="button" class="logo" id="brandBtn" aria-expanded="false" aria-haspopup="menu" aria-controls="appMenu" aria-label="The Kitchen menu"><img src="/assets/kitchen-mark.svg?v=2" alt="" class="kmark"><div><b><i>The</i>Kitchen</b><small>Cook up your own token</small></div><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path class="mopen" d="M4 7h16M4 12h16M4 17h16"/><path class="mshut" d="M6 6l12 12M18 6 6 18"/></svg></button>
+  <button type="button" class="logo" id="brandBtn" aria-expanded="false" aria-haspopup="menu" aria-controls="appMenu" aria-label="The Kitchen: Cook up your own token. Menu"><img src="/assets/kitchen-mark.svg?v=2" alt="" class="kmark"><div><b><i>The</i> Kitchen</b> <small>Cook up your own token</small></div><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path class="mopen" d="M4 7h16M4 12h16M4 17h16"/><path class="mshut" d="M6 6l12 12M18 6 6 18"/></svg></button>
   <div class="appmenu" id="appMenu" role="menu" hidden>
     <div class="mgrp"><b>The Kitchen</b><a href="/">Home</a><a href="#cook">Cook a token</a><a href="#fresh">Fresh tokens</a><a class="only-bdag" href="/promo/">Holiday promo: up to 30 REEF</a><a href="#how">How it works</a><a href="#base">Cook on Base (Uniswap, ETH)</a><a href="https://github.com/undercurrent-works/reef-dex-site/tree/main/contracts/contracts/kitchen" target="_blank" rel="noopener">Contract source</a></div>
     <div class="mgrp"><b>Tokens</b><a href="/cooked/">The original COOKED</a><a href="/profile/">Token profiles &amp; takeovers</a><a href="https://reefdex.fyi/token/" target="_blank" rel="noopener">Token safety reports</a><a href="https://reefdex.fyi/reefguard/" target="_blank" rel="noopener">ReefGuard: bug bounties in SHARK</a></div>
-    <div class="mgrp"><b>Also on BlockDAG</b><a href="https://reefdex.fyi" target="_blank" rel="noopener">Reef DEX</a><a href="https://www.nodaldex.fyi" target="_blank" rel="noopener">Nodal</a><a href="https://handshakeotc.fyi" target="_blank" rel="noopener">Handshake OTC</a></div>
+    <div class="mgrp"><b>Also on BlockDAG</b><a href="https://reefdex.fyi" target="_blank" rel="noopener">Reef DEX</a><a href="https://nodaldex.fyi" target="_blank" rel="noopener">Nodal</a><a href="https://handshakeotc.fyi" target="_blank" rel="noopener">Handshake OTC</a></div>
     <div class="msoc"><a href="https://x.com/undercurrent107" target="_blank" rel="noopener" aria-label="X"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4l16 16M20 4 4 20"/></svg></a><a href="https://t.me/undercurrentworks" target="_blank" rel="noopener" aria-label="Telegram"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m21 4-18 7 6 2 2 6 3-4 5 4 2-15Z"/></svg></a><a href="https://github.com/undercurrent-works/cooked-site" target="_blank" rel="noopener" aria-label="GitHub"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 19c-4 1.5-4-2-6-2.5m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12 12 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></svg></a></div>
   </div>
   </div>
@@ -327,7 +328,7 @@ body[data-view="base"] .view[data-view="fresh"]{margin-top:10px}
 
   <a class="promo only-bdag" id="promo" href="/promo/">
     <span class="pt">🎄 Holiday promo</span>
-    <span class="pb">Cook a token before 31 Dec and earn <b>up to 30 REEF</b> back if people pick it up: 15 after a week, 15 more after two.</span>
+    <span class="pb">Cook a token by 31 Dec and earn <b>up to 30 REEF</b> back if people pick it up: 15 after a week, 15 more after two.</span>
     <span class="pl"><b id="promoLeft">5,000</b> REEF left in the pot · rules and live list →</span>
   </a>
 
@@ -448,7 +449,7 @@ const CHAINS = {
   bdag: {
     key: "bdag", chainId: 1404, chainName: "BlockDAG", coin: "BDAG", coinName: "BlockDAG", dex: "Reef", treasury: "Reef's treasury",
     factory: "0xF30f5E4f46AcAE803815B82CfEC5CD8Fc77eF394", // v2 KitchenServe (v1 KitchenFactory 0x0E331686ee029EfafFC3a5cFda0ee3c7006F8A98 is retired)
-    rpcs: ["https://rpc.community.bdag-us.org", "https://rpc.bdagexplorer.com", "https://rpc.dagcore.net"],
+    rpcs: ["https://rpc.community.bdag-us.org", "https://rpc.bdagexplorer.com", "https://rpc.england.bdag-us.org"],
     explorer: "https://explorer.east.bdag-us.org",
     reserved: ["BDAG", "WBDAG", "REEF", "NOCAP", "COOKED", "USDT", "USDC", "ETH", "WETH", "BTC", "WBTC"],
     trade: (a) => `https://reefdex.fyi/?from=BDAG&to=${a}`,
@@ -909,7 +910,7 @@ const LOGO_API = "https://logos.reefdex.fyi"; // token logos for chain 1404 (ben
 <script>
 (() => {
   const end = Date.UTC(2026, 11, 31, 17, 0, 0);
-  if (Date.now() >= end) { const b = document.getElementById("promo"); if (b) b.remove(); return; }
+  if (Date.now() >= end) { document.querySelectorAll('a[href="/promo/"]').forEach((a) => a.remove()); return; } // the box and the menu link
   fetch("/promo/payouts.json?v=" + Date.now()).then((r) => r.json()).then((list) => {
     const paid = list.reduce((a, p) => a + Number(p.amount || 0), 0);
     const left = Math.max(0, 5000 - paid);
