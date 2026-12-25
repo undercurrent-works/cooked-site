@@ -78,9 +78,9 @@ header.top::before{content:"";display:block;height:3px;background:linear-gradien
   text-shadow:0 0 2px #fff,0 0 7px var(--pink),0 0 16px var(--pink),0 0 30px rgba(255,61,139,.55)}
 .logo b i{font:400 26px/1 "Yellowtail",cursive;letter-spacing:0;color:#d9fff4;transform:translateY(-2px) rotate(-6deg);
   text-shadow:0 0 2px #fff,0 0 7px var(--mint),0 0 16px var(--mint),0 0 26px rgba(62,240,193,.5)}
-.logo small{display:flex;align-items:center;gap:10px;font:800 10.5px "Nunito",sans-serif;color:var(--head);letter-spacing:.22em;text-transform:uppercase;margin-top:7px;white-space:nowrap}
+.logo small{display:flex;align-items:center;gap:10px;font:800 11px "Nunito",sans-serif;color:var(--head);letter-spacing:.17em;text-transform:uppercase;margin-top:7px;white-space:nowrap}
 .logo small::after{content:"";flex:1;min-width:24px;height:2px;border-radius:2px;background:linear-gradient(90deg,var(--pink),var(--violet) 45%,var(--mint) 80%,transparent);box-shadow:0 0 8px rgba(255,61,139,.45)}
-@media (max-width:360px){.logo b{letter-spacing:.08em}.logo small{letter-spacing:.16em}}
+
 nav{display:flex;gap:2px;margin-left:auto;flex-wrap:wrap;align-items:center}
 nav a{color:var(--muted);text-decoration:none;font-weight:700;font-size:14px;padding:7px 11px;border-radius:10px;position:relative}
 nav a::after{content:"";position:absolute;left:11px;right:11px;bottom:3px;height:2px;border-radius:2px;background:var(--pink);box-shadow:0 0 6px var(--pink);transform:scaleX(0);transition:transform .2s}
@@ -249,7 +249,7 @@ body[data-view="base"] .view[data-view="fresh"]{margin-top:10px}
   nav.vtabs{display:none!important}
   .logo svg{width:34px;height:34px}
   .logo b{font-size:30px}
-  .logo small{font-size:9.5px;margin-top:5px}
+  .logo small{font-size:11px;letter-spacing:.09em;margin-top:5px}
   .appmenu{position:fixed;top:74px;left:12px;right:12px;width:auto}
   .view[data-view="cook"] .sign{display:none}
   .view[data-view="cook"] .hero{padding:16px 0 6px}
@@ -264,6 +264,7 @@ body[data-view="base"] .view[data-view="fresh"]{margin-top:10px}
   .bottomnav a.on svg{filter:drop-shadow(0 0 4px rgba(255,61,139,.6))}
   body{padding-bottom:74px}
 }
+@media (max-width:370px){.logo b{font-size:26px;letter-spacing:.04em}.logo small{display:none}}
 
 /* Light / dark switch (28 Nov 2026). The choice is saved; with no choice the phone or computer setting decides. */
 .themebtn{flex:none;width:34px;height:34px;display:grid;place-items:center;border-radius:999px;border:1px solid var(--line2);background:transparent;color:var(--muted);cursor:pointer;padding:0}
@@ -299,7 +300,7 @@ body[data-view="base"] .view[data-view="fresh"]{margin-top:10px}
 <body>
 <header class="top"><div class="wrap bar">
   <div class="kbrand">
-  <button type="button" class="logo" id="brandBtn" aria-expanded="false" aria-haspopup="menu" aria-controls="appMenu" aria-label="The Kitchen menu"><img src="/assets/kitchen-mark.svg?v=2" alt="" class="kmark"><div><b><i>The</i>Kitchen</b><small>Cook up your own token</small></div><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path class="mopen" d="M4 7h16M4 12h16M4 17h16"/><path class="mshut" d="M6 6l12 12M18 6 6 18"/></svg></button>
+  <button type="button" class="logo" id="brandBtn" aria-expanded="false" aria-haspopup="menu" aria-controls="appMenu" aria-label="The Kitchen: Cook up your own token. Menu"><img src="/assets/kitchen-mark.svg?v=2" alt="" class="kmark"><div><b><i>The</i>Kitchen</b><small>Cook up your own token</small></div><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path class="mopen" d="M4 7h16M4 12h16M4 17h16"/><path class="mshut" d="M6 6l12 12M18 6 6 18"/></svg></button>
   <div class="appmenu" id="appMenu" role="menu" hidden>
     <div class="mgrp"><b>The Kitchen</b><a href="/">Home</a><a href="#cook">Cook a token</a><a href="#fresh">Fresh tokens</a><a class="only-bdag" href="/promo/">Holiday promo: up to 30 REEF</a><a href="#how">How it works</a><a href="#base">Cook on Base (Uniswap, ETH)</a><a href="https://github.com/undercurrent-works/reef-dex-site/tree/main/contracts/contracts/kitchen" target="_blank" rel="noopener">Contract source</a></div>
     <div class="mgrp"><b>Tokens</b><a href="/cooked/">The original COOKED</a><a href="/profile/">Token profiles &amp; takeovers</a><a href="https://reefdex.fyi/token/" target="_blank" rel="noopener">Token safety reports</a><a href="https://reefdex.fyi/reefguard/" target="_blank" rel="noopener">ReefGuard: bug bounties in SHARK</a></div>

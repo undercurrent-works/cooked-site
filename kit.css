@@ -11,7 +11,7 @@ header.kh .wrap{display:flex;align-items:center;gap:10px;max-width:1040px;paddin
   text-shadow:0 0 2px #fff,0 0 7px var(--pink),0 0 16px var(--pink),0 0 30px rgba(255,61,139,.55)}
 .kbrand2 b i{font:400 23px/1 "Yellowtail",cursive;letter-spacing:0;color:#d9fff4;transform:translateY(-2px) rotate(-6deg);
   text-shadow:0 0 2px #fff,0 0 7px var(--mint),0 0 16px var(--mint),0 0 26px rgba(62,240,193,.5)}
-.kbrand2 small{display:block;font:800 9.5px "Nunito",sans-serif;color:var(--head);letter-spacing:.2em;text-transform:uppercase;margin-top:6px;white-space:nowrap}
+.kbrand2 small{display:block;font:800 11px "Nunito",sans-serif;color:var(--head);letter-spacing:.09em;text-transform:uppercase;margin-top:6px;white-space:nowrap}
 /* The site menu: three lines in a small box, a cross while it's open (Dec 2026: the old arrow was easy to miss). */
 .kbrand2 .kchev{flex:none;box-sizing:border-box;width:32px;height:32px;padding:6px;border:1px solid var(--line2);border-radius:10px;background:rgba(255,61,139,.08);color:var(--head);fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 .kbrand2:hover .kchev,.kbrand2[aria-expanded="true"] .kchev{border-color:var(--pink)}
