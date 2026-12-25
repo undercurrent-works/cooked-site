@@ -1,1 +1,11 @@
-[]
+[
+  {
+    "token": "0xe17672c2c34d6c56b1dfd65c1896c6cb973d9676",
+    "symbol": "FLASH",
+    "creator": "0xc808c7a78Fd0C2191bCA73e9E9e8e487Aa9A4C28",
+    "amount": 15,
+    "tier": "Week 1",
+    "date": "2026-12-25",
+    "tx": "0xbfb075d756759eb5b9e3e46947c5cf77d562d782542ce2c97d0b3053576d85d3"
+  }
+]
