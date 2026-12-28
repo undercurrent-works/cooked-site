@@ -13,6 +13,8 @@ liquidity. Beta: reviewed in-house, not independently audited.
 
 Pages: `index.html` (front page), `cook/` (the maker, with both chains in `CHAINS`), `t/` (token pages, `/t/?a=0x…`),
 `profile/` (profiles and community takeovers), `promo/` (New Year promo: launches until 31 Jan 2027, checks until 14 Feb, then it switches itself off).
+Wallets: `wallet.js` (shared by the Undercurrent Works apps) offers a browser wallet, a wallet app's own browser, or
+WalletConnect, on both chains; the settings for this site are at its top. `/cooked/` still uses browser wallets only.
 Static files, no build step; Cloudflare Pages publishes `main`. Local testing: `?factory=0x…&rpc=http://127.0.0.1:8545`
 (localhost only).
 
