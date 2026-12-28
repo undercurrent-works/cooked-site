@@ -21,6 +21,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Righteous&family=Yellowtail&family=Nunito:wght@400;600;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
 <script src="/assets/vendor/ethers-6.17.0.umd.min.js"></script>
+<script src="/wallet.js?v=1"></script>
 <style>
 :root{--bg:#0d0b1f;--card:#17142e;--raised:#211d40;--line:rgba(190,170,255,.14);--line2:rgba(190,170,255,.26);
   --text:#d9d0f7;--muted:#b1a8d8;--head:#c9bcf7;--pink:#ff3d8b;--pink-ink:#22051a;--mint:#3ef0c1;--mint-ink:#03251c;--violet:#8b6cff;--warn:#ffb15c;--bad:#ff6b6b}
@@ -161,6 +162,7 @@ input[type=range]{width:100%;accent-color:var(--pink)}
 .btn.mint{background:var(--mint);color:var(--mint-ink);box-shadow:0 0 22px rgba(62,240,193,.3)}
 .btn+.btn{margin-top:8px}
 .hide{display:none!important}
+.who{display:block;margin:10px auto 0;padding:6px 8px;border:0;background:none;color:var(--muted);font:600 13.5px "Nunito",sans-serif;text-decoration:underline;text-underline-offset:3px;cursor:pointer}.who:hover{color:var(--text)}
 .ack{display:flex;gap:10px;align-items:flex-start;font-size:13px;color:var(--muted);margin:6px 0 14px}
 .ack input{margin-top:3px;accent-color:var(--pink)}
 .msg{font-size:14px;margin-top:10px;min-height:1em}
@@ -352,6 +354,7 @@ body[data-view="base"] .view[data-view="fresh"]{margin-top:10px}
         <button class="btn" id="btnConnect" type="button">Connect wallet</button>
         <button class="btn alt hide" id="btnSwitch" type="button">Switch to BlockDAG (chain 1404)</button>
         <button class="btn hide" id="btnCook" type="button" disabled>Cook and serve</button>
+        <button class="who hide" id="btnWho" type="button"></button>
         <div class="msg" id="msg" role="status"></div>
       </div>
       <div>
@@ -632,6 +635,7 @@ const LOGO_API = "https://logos.reefdex.fyi"; // token logos for chain 1404 (ben
     const f = form();
     $("btnConnect").classList.toggle("hide", !!account);
     $("btnSwitch").classList.toggle("hide", !account || onChain);
+    $("btnWho").classList.toggle("hide", !account); if (account) $("btnWho").textContent = `Connected: ${short(account)}`;
     $("btnCook").classList.toggle("hide", !account || !onChain);
     const total = f.liq !== null && fee !== null ? fmtNum(Number(ethers.formatEther(f.liq + fee))) + " " + CFG.coin : "";
     $("btnSwitch").textContent = `Switch to ${CFG.chainName} (chain ${CFG.chainId})`;
@@ -639,13 +643,12 @@ const LOGO_API = "https://logos.reefdex.fyi"; // token logos for chain 1404 (ben
     $("btnCook").disabled = !CFG.factory || busy || !f.ok || !$("ack").checked || fee === null;
   }
   async function connect() {
-    if (!window.ethereum) { msg("No wallet in this browser. On a phone, open this page in your wallet app's browser.", "err"); return; }
     try {
-      const accs = await window.ethereum.request({ method: "eth_requestAccounts" });
-      account = ethers.getAddress(accs[0]); wallet = new ethers.BrowserProvider(window.ethereum);
-      if (!listening && window.ethereum.on) {
-        window.ethereum.on("accountsChanged", (a) => { account = a && a.length ? ethers.getAddress(a[0]) : null; checkNet(); });
-        window.ethereum.on("chainChanged", () => { wallet = new ethers.BrowserProvider(window.ethereum); checkNet(); });
+      const accs = await WALLET.request({ method: "eth_requestAccounts" });
+      account = ethers.getAddress(accs[0]); wallet = new ethers.BrowserProvider(WALLET);
+      if (!listening) {
+        WALLET.on("accountsChanged", (a) => { account = a && a.length ? ethers.getAddress(a[0]) : null; checkNet(); });
+        WALLET.on("chainChanged", () => { wallet = new ethers.BrowserProvider(WALLET); checkNet(); });
         listening = true;
       }
       await checkNet();
@@ -659,13 +662,13 @@ const LOGO_API = "https://logos.reefdex.fyi"; // token logos for chain 1404 (ben
   }
   async function switchNet() {
     const hex = "0x" + CFG.chainId.toString(16);
-    try { await window.ethereum.request({ method: "wallet_switchEthereumChain", params: [{ chainId: hex }] }); }
+    try { await WALLET.request({ method: "wallet_switchEthereumChain", params: [{ chainId: hex }] }); }
     catch (e) {
       if ((e && e.code) !== 4902) { msg(errText(e), "err"); return; }
-      await window.ethereum.request({ method: "wallet_addEthereumChain", params: [{ chainId: hex, chainName: CFG.chainName,
+      await WALLET.request({ method: "wallet_addEthereumChain", params: [{ chainId: hex, chainName: CFG.chainName,
         nativeCurrency: { name: CFG.coinName, symbol: CFG.coin, decimals: 18 }, rpcUrls: CFG.rpcs, blockExplorerUrls: [CFG.explorer] }] });
     }
-    wallet = new ethers.BrowserProvider(window.ethereum); await checkNet();
+    wallet = new ethers.BrowserProvider(WALLET); await checkNet();
   }
   function errText(e) {
     if (e && (e.code === "ACTION_REJECTED" || e.code === 4001)) return "Request cancelled in your wallet.";
@@ -707,7 +710,7 @@ const LOGO_API = "https://logos.reefdex.fyi"; // token logos for chain 1404 (ben
     $("nReport").href = CFG.report(addr);
     $("nProof").href = `${CFG.explorer}/token/${addr}`;
     $("copyAddr").onclick = () => navigator.clipboard && navigator.clipboard.writeText(addr).then(() => { $("copyAddr").textContent = "Copied"; setTimeout(() => ($("copyAddr").textContent = "Copy"), 1500); });
-    $("watchBtn").onclick = () => window.ethereum && window.ethereum.request({ method: "wallet_watchAsset", params: { type: "ERC20", options: { address: addr, symbol: f.sym.slice(0, 11), decimals: 18 } } }).catch(() => {});
+    $("watchBtn").onclick = () => WALLET.request({ method: "wallet_watchAsset", params: { type: "ERC20", options: { address: addr, symbol: f.sym.slice(0, 11), decimals: 18 } } }).catch(() => {});
     $("nLogoStep").classList.toggle("hide", !(CFG.key === "bdag" && logoPick));
     $("logoMsg").textContent = "";
     if (CFG.key === "bdag" && logoPick) { const pick = logoPick; $("btnLogo").disabled = false; $("btnLogo").onclick = async () => {
@@ -745,11 +748,11 @@ const LOGO_API = "https://logos.reefdex.fyi"; // token logos for chain 1404 (ben
   }
   const b64 = (u8) => { let s = ""; for (let i = 0; i < u8.length; i += 0x8000) s += String.fromCharCode.apply(null, u8.subarray(i, i + 0x8000)); return btoa(s); };
   async function uploadLogo(token, pick) {
-    if (!account || !window.ethereum) throw new Error("Connect your wallet first.");
+    if (!account) throw new Error("Connect your wallet first.");
     const sha = [...new Uint8Array(await crypto.subtle.digest("SHA-256", pick.bytes))].map((x) => x.toString(16).padStart(2, "0")).join("");
     const time = Math.floor(Date.now() / 1000);
     const text = `Set token logo\nChain: 1404\nToken: ${token.toLowerCase()}\nImage: ${sha}\nTime: ${time}`;
-    const s = await new ethers.BrowserProvider(window.ethereum).getSigner(account);
+    const s = await new ethers.BrowserProvider(WALLET).getSigner(account);
     const signature = await s.signMessage(text);
     const r = await fetch(`${LOGO_API}/logo/1404/${token.toLowerCase()}`, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ image: b64(pick.bytes), time, signature }) });
     const j = await r.json().catch(() => ({}));
@@ -807,7 +810,7 @@ const LOGO_API = "https://logos.reefdex.fyi"; // token logos for chain 1404 (ben
   $("fLiq").addEventListener("blur", () => { const s = $("fLiq").value.replace(/[,\s_]/g, ""); if (/^\d+$/.test(s)) { $("fLiq").value = fmtInt(BigInt(s)); render(); } });
   $("fSup").addEventListener("blur", () => { const [n] = parseSupply($("fSup").value); if (n !== null) { $("fSup").value = fmtInt(n); render(); } });
   $("ack").addEventListener("change", render);
-  $("btnConnect").onclick = connect; $("btnSwitch").onclick = switchNet; $("btnCook").onclick = cook;
+  $("btnConnect").onclick = connect; $("btnSwitch").onclick = switchNet; $("btnWho").onclick = () => WALLET.account(); $("btnCook").onclick = cook;
 
   // ---------- which chain to launch on ----------
   function useChain(key, remember) {
@@ -815,6 +818,7 @@ const LOGO_API = "https://logos.reefdex.fyi"; // token logos for chain 1404 (ben
     if (!c.factory && c.key !== "bdag" && !remember) return useChain("bdag");
     const changed = CFG !== c;
     CFG = c;
+    WALLET.setNet(c.chainId);
     document.body.classList.toggle("on-base", c.key === "base");
     document.querySelectorAll(".chainpick button").forEach((b) => b.setAttribute("aria-checked", String(b.dataset.chain === c.key)));
     document.querySelectorAll(".c-dex").forEach((e) => (e.textContent = c.dex));
