@@ -144,8 +144,9 @@ window.WALLET = (() => {
     if (C.only === "wc") pick = "wc"; else if (!(PHONE && inj())) pick = await choose();
     if (!pick) throw err(4001, "User rejected the request.");
     if (pick === "browser") { const r = await inj().request({ method: "eth_requestAccounts" }); use("browser", inj()); return r; }
-    const box = open("WalletConnect", "<p>Loading…</p>", []);
-    let p; try { const m = await load(); box.close(); p = await m.connect(wcCfg()); } catch (e) { box.close(); throw new Error("WalletConnect didn't load. Check your connection and try again."); }
+    const box = open("WalletConnect", "<p>Loading the list of wallets…</p>", []);
+    let p;
+    try { p = await (await load()).connect(wcCfg(), box.close); } catch (e) { throw new Error("WalletConnect didn't load. Check your connection and try again."); } finally { box.close(); }
     if (!p) throw err(4001, "User rejected the request.");
     use("wc", p);
     return accounts();
