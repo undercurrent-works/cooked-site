@@ -10,31 +10,31 @@
 <meta property="og:description" content="Launches that people pick up earn up to 30 REEF. Easier rules, and open to every launch since 20 November.">
 <link rel="canonical" href="https://cookedmeme.fyi/promo/">
 <meta property="og:url" content="https://cookedmeme.fyi/promo/">
-<meta property="og:image" content="https://cookedmeme.fyi/assets/kitchen-og.jpg?v=1">
+<meta property="og:image" content="https://cookedmeme.fyi/assets/kitchen-og.jpg?v=2">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://cookedmeme.fyi/assets/kitchen-og.jpg?v=1">
-<meta name="theme-color" content="#0d0b1f">
-<link rel="icon" href="/assets/kitchen-mark.svg?v=2" type="image/svg+xml">
+<meta name="twitter:image" content="https://cookedmeme.fyi/assets/kitchen-og.jpg?v=2">
+<meta name="theme-color" content="#0d0908">
+<link rel="icon" href="/assets/kitchen-mark.svg?v=3" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Righteous&family=Yellowtail&family=Nunito:wght@400;600;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Instrument+Sans:wght@400;500;600&family=Oleo+Script:wght@700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
 <script src="/assets/vendor/ethers-6.17.0.umd.min.js"></script>
 <style>
-:root{--bg:#0d0b1f;--card:#17142e;--raised:#211d40;--line:rgba(190,170,255,.14);--line2:rgba(190,170,255,.26);
-  --text:#d9d0f7;--muted:#b1a8d8;--head:#c9bcf7;--pink:#ff3d8b;--mint:#3ef0c1;--violet:#8b6cff;--warn:#ffb15c;--bad:#ff6b6b;color-scheme:dark}
+:root{--bg:#0d0908;--card:#1a120e;--raised:#261a14;--line:rgba(255,214,186,.14);--line2:rgba(255,214,186,.26);
+  --text:#f0e4da;--muted:#c3ae9f;--head:#fff4ea;--pink:#ff6a33;--mint:#9ed08a;--violet:#d9a45b;--warn:#ffc46b;--bad:#ff8a7a;color-scheme:dark}
 *{box-sizing:border-box}
 html{overflow-x:clip}
-body{margin:0;background:var(--bg);color:var(--text);font:400 16px/1.6 "Nunito",system-ui,sans-serif;
-  background-image:radial-gradient(50% 35% at 85% -5%,rgba(255,61,139,.18),transparent 70%),radial-gradient(45% 30% at 0% 100%,rgba(62,240,193,.12),transparent 70%);background-attachment:fixed}
+body{margin:0;background:var(--bg);color:var(--text);font:400 16px/1.6 "Instrument Sans",system-ui,sans-serif;
+  background-image:radial-gradient(50% 35% at 85% -5%,rgba(255,106,51,.18),transparent 70%),radial-gradient(45% 30% at 0% 100%,rgba(158,208,138,.12),transparent 70%);background-attachment:fixed}
 a{color:var(--mint)}
 .wrap{max-width:1040px;margin:0 auto;padding:22px 16px 60px}
-h1{font:400 clamp(30px,6vw,52px)/1.05 "Righteous",sans-serif;color:var(--head);margin:0 0 10px}
-h1 em{font-style:normal;color:var(--pink);text-shadow:0 0 22px rgba(255,61,139,.45)}
-h2{font:400 24px "Righteous",sans-serif;color:var(--head);margin:34px 0 10px}
+h1{font:700 clamp(30px,6vw,52px)/1.05 "Oleo Script",sans-serif;color:var(--head);margin:0 0 10px}
+h1 em{font-style:normal;color:var(--pink);}
+h2{font:700 24px "Bricolage Grotesque",sans-serif;color:var(--head);margin:34px 0 10px}
 .lead{font-size:18px;max-width:720px;margin:0 0 20px}
 .pot{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:0 0 8px}
 .box{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px}
 .box .k{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
-.box .v{font:400 28px "Righteous",sans-serif;color:var(--mint)}
+.box .v{font:700 28px "Oleo Script",sans-serif;color:var(--mint)}
 .box .s{font-size:13px;color:var(--muted)}
 .bar{height:8px;border-radius:99px;background:var(--raised);overflow:hidden;margin:6px 0 0}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--mint),var(--violet))}
 .rules{display:grid;grid-template-columns:1fr 1fr;gap:12px}
@@ -46,21 +46,22 @@ h2{font:400 24px "Righteous",sans-serif;color:var(--head);margin:34px 0 10px}
 table{width:100%;border-collapse:collapse;font-size:14px}
 th{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);text-align:left;font-weight:600;padding:8px 8px;border-bottom:1px solid var(--line2)}
 td{padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}
-td.n{font-family:"JetBrains Mono",monospace;font-size:13px;white-space:nowrap}
-.tok b{color:var(--head)}.tok span{display:block;font-size:12px;color:var(--muted);font-family:"JetBrains Mono",monospace}
-.pill{display:inline-block;border-radius:999px;padding:1px 9px;font-size:12px;font-weight:700;border:1px solid var(--line2);white-space:nowrap;margin:1px 0}
-.pill.ok{color:var(--mint);border-color:rgba(62,240,193,.4)}.pill.wait{color:var(--warn);border-color:rgba(255,177,92,.4)}.pill.no{color:var(--muted)}.pill.paid{color:#22051a;background:var(--mint);border-color:var(--mint)}
+td.n{font-family:"DM Mono",monospace;font-size:13px;white-space:nowrap}
+.tok b{color:var(--head)}.tok span{display:block;font-size:12px;color:var(--muted);font-family:"DM Mono",monospace}
+.pill{display:inline-block;border-radius:999px;padding:1px 9px;font-size:12px;font-weight:600;border:1px solid var(--line2);white-space:nowrap;margin:1px 0}
+.pill.ok{color:var(--mint);border-color:rgba(158,208,138,.4)}.pill.wait{color:var(--warn);border-color:rgba(255,196,107,.4)}.pill.no{color:var(--muted)}.pill.paid{color:#210a02;background:var(--mint);border-color:var(--mint)}
 .why{display:block;font-size:12px;color:var(--muted);margin-top:2px}
 .yes{color:var(--mint)}.nope{color:var(--bad)}
 .status{color:var(--muted);font-size:14px}
 .tablewrap{overflow-x:auto;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:4px 8px}
 @media (max-width:720px){.pot,.rules{grid-template-columns:1fr}.hide-sm{display:none}}
 </style>
-<link rel="stylesheet" href="/kit.css?v=3">
+<link rel="stylesheet" href="/kit.css?v=4">
+<link rel="stylesheet" href="/look.css?v=1">
 </head>
 <body>
 <header class="kh"><div class="wrap">
-  <div class="kbox"><button type="button" class="kbrand2" id="brandBtn" aria-expanded="false" aria-haspopup="menu" aria-controls="appMenu" aria-label="The Kitchen: Cook up your own token. Menu"><img src="/assets/kitchen-mark.svg?v=2" alt="" width="46" height="46"><span><b><i>The</i> Kitchen</b> <small>Cook up your own token</small></span><svg class="kchev" viewBox="0 0 24 24" aria-hidden="true"><path class="mopen" d="M4 7h16M4 12h16M4 17h16"/><path class="mshut" d="M6 6l12 12M18 6 6 18"/></svg></button>
+  <div class="kbox"><button type="button" class="kbrand2" id="brandBtn" aria-expanded="false" aria-haspopup="menu" aria-controls="appMenu" aria-label="The Kitchen: Cook up your own token. Menu"><img src="/assets/kitchen-mark.svg?v=3" alt="" width="46" height="46"><span><b>the kitchen</b></span><svg class="kchev" viewBox="0 0 24 24" aria-hidden="true"><path class="mopen" d="M4 7h16M4 12h16M4 17h16"/><path class="mshut" d="M6 6l12 12M18 6 6 18"/></svg></button>
   <div class="kmenu" id="appMenu" role="menu" hidden>
     <div class="mgrp"><b>The Kitchen</b><a href="/">Home</a><a href="/cook/#cook">Cook a token</a><a href="/cook/#fresh">Fresh tokens</a><a href="/promo/">New Year promo: up to 30 REEF</a><a href="/cook/#how">How it works</a><a href="/cook/#base">Cook on Base (Uniswap, ETH)</a><a href="https://github.com/undercurrent-works/reef-dex-site/tree/main/contracts/contracts/kitchen" target="_blank" rel="noopener">Contract source</a></div>
     <div class="mgrp"><b>Tokens</b><a href="/cooked/">The original COOKED</a><a href="/profile/">Token profiles &amp; takeovers</a><a href="https://reefdex.fyi/token/" target="_blank" rel="noopener">Token safety reports</a><a href="https://reefdex.fyi/reefguard/" target="_blank" rel="noopener">ReefGuard: bug bounties in SHARK</a></div>
@@ -69,7 +70,7 @@ td.n{font-family:"JetBrains Mono",monospace;font-size:13px;white-space:nowrap}
   </div>
   </div>
   <nav aria-label="Sections"><a class="kt" href="/">Home</a><a class="kt" href="/#oven">Fresh</a><a class="kt" href="/#hot">Hot</a><a class="kt" href="/profile/">Profiles</a><a class="kt on" aria-current="page" href="/promo/">Promo</a><a class="rpcpill" id="rpcBadge" href="https://reefdex.fyi/app/?rpcs=1" target="_blank" rel="noopener" title="BlockDAG network status: tap to see every public RPC"><span class="rpcdot"></span><span id="rpcTxt">RPC</span></a></nav>
-  <button class="ktheme" id="themeBtn" type="button" aria-label="Switch theme"></button><a class="kcta" href="/cook/">Start cooking</a>
+  <button class="ktheme" id="themeBtn" type="button" aria-label="Switch theme"></button><a class="kcta" href="/cook/">Cook a token</a>
 </div></header>
 <div class="wrap">
 
@@ -333,6 +334,6 @@ function whyNot14(holders, vol) {
 run().catch((e) => { $("status").textContent = "Couldn't read the launches just now: " + e.message; });
 </script>
 <nav class="kbottom" aria-label="Sections"><a href="/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11 12 4l9 7M5 10v10h14V10"/></svg><span>Home</span></a><a href="/cook/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c2 5 7 7 7 13a7 7 0 0 1-14 0c0-3.5 2-5.5 3.5-7.5.5 2.5 1.5 3.5 3 4-1-4 0-7.5.5-9.5z"/></svg><span>Cook</span></a><a href="/#hot"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 20v-7M12 20V6M17 20v-10"/></svg><span>Hot</span></a><a href="/profile/"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.5" r="3.5"/><path d="M5 20c1-4 4-5.5 7-5.5s6 1.5 7 5.5"/></svg><span>Profiles</span></a><a class="on" aria-current="page" href="/promo/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11h16v9H4zM4 7h16v4H4zM12 7v13M12 7C9 7 7.5 6 7.5 4.700S10 3 12 7c2-4 4.500-3.500 4.500-2.300S15 7 12 7z"/></svg><span>Promo</span></a></nav>
-<script src="/kit.js?v=3" defer></script>
+<script src="/kit.js?v=4" defer></script>
 </body>
 </html>

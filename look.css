@@ -1,0 +1,87 @@
+/* The Kitchen's look (30 Dec 2026): one kitchen, by firelight at night and tiled by day. Loaded last on every page
+   except the original COOKED page, which keeps its own mustard look. Colours are set in each page's :root. */
+:root{--paper:#fffaf5;--ink:#1d1410;--ink2:#5a4a41;--link:#ffab85;--script:"Oleo Script",cursive;--grot:"Bricolage Grotesque",sans-serif;
+  --steel:linear-gradient(180deg,#c9b8ab 0%,#6a5a50 24%,#a8978b 48%,#4a3d36 84%,#2c231f 100%)}
+:root[data-theme="light"]{--paper:#ffffff;--ink:#14191b;--ink2:#445054;--link:#a8230f;
+  --steel:linear-gradient(180deg,#f4f7f8 0%,#aeb9bc 22%,#dfe5e7 48%,#8f9b9f 82%,#6f7b7f 100%)}
+a{color:var(--link)}
+:focus-visible{outline:2px solid var(--pink);outline-offset:2px}
+h1,h2{letter-spacing:0;text-wrap:balance}
+
+/* ---- the room ---- */
+body{background-image:none!important}
+body::before,body:has(#sign)::before{background:linear-gradient(180deg,rgba(13,9,8,.58),rgba(13,9,8,.80) 50%,rgba(13,9,8,.95) 88%),url("/assets/night-wide.webp") center 38%/cover no-repeat!important;filter:none!important}
+@media (max-aspect-ratio:4/5){body::before,body:has(#sign)::before{background:linear-gradient(180deg,rgba(13,9,8,.56),rgba(13,9,8,.80) 50%,rgba(13,9,8,.95) 88%),url("/assets/night-tall.webp") 60% 20%/cover no-repeat!important}}
+:root[data-theme="light"] body::before,:root[data-theme="light"] body:has(#sign)::before{background:linear-gradient(#dbe2e3 2px,transparent 2px) 0 0/104px 52px,linear-gradient(90deg,#dbe2e3 2px,transparent 2px) 0 0/104px 52px,#e6ebec!important}
+
+/* ---- the header, with the ticket rail under it ---- */
+header.kh,header.top{background:rgba(18,12,9,.92)!important;border-bottom:0!important}
+header.kh::before,header.top::before{display:none!important}
+header.kh::after,header.top::after{content:"";display:block;height:12px;background:var(--steel);box-shadow:0 6px 12px rgba(0,0,0,.5)}
+:root[data-theme="light"] header.kh,:root[data-theme="light"] header.top{background:#14191b!important}
+:root[data-theme="light"] header.kh::after,:root[data-theme="light"] header.top::after{box-shadow:0 6px 10px rgba(28,40,44,.28)}
+header.kh .wrap,header.top .bar{max-width:1120px;padding-top:11px;padding-bottom:11px}
+/* the header stays dark by day too, so its text keeps the night colours */
+:root[data-theme="light"] :is(header.kh,header.top){--text:#fff;--muted:#c3cccf;--head:#fff;--line2:rgba(255,255,255,.24)}
+.kbrand2 b,.logo b,:root[data-theme="light"] .kbrand2 b,:root[data-theme="light"] .logo b{display:block;font:800 27px/1 var(--grot);letter-spacing:-.8px;color:#fff4ea;white-space:nowrap}
+.kbrand2,.logo{gap:10px}
+.kbrand2 img,.logo .kmark{width:38px;height:38px;filter:none!important}
+.logo>div{flex:none}
+.kbrand2 .kchev,button.logo .chev{background:rgba(255,255,255,.07)}
+header.kh nav a.kt.on{box-shadow:none;border-radius:9px;background:rgba(255,255,255,.12);color:#fff}
+header.kh nav a.kt,nav.vtabs a{padding:8px 12px;border-radius:9px;font-size:14.5px}
+nav.vtabs a::after{display:none}
+nav.vtabs a.on{background:rgba(255,255,255,.12);color:#fff}
+a.kcta{border-radius:10px;padding:9px 15px;font-weight:600}
+:root[data-theme="light"] a.kcta{background:#d23c18;border-color:#d23c18}
+.kmenu,.appmenu{background:#1a120e;border-radius:12px}
+:root[data-theme="light"] :is(.kmenu,.appmenu){--text:#14191b;--muted:#445054;--head:#14191b;--line:rgba(20,25,27,.14);--line2:rgba(20,25,27,.26);background:#fff}
+.kmenu .mgrp b,.appmenu .mgrp b{font:600 13px/1 "Instrument Sans",sans-serif;letter-spacing:0;text-transform:none;color:var(--muted)}
+.kbottom,.bottomnav{background:rgba(18,12,9,.96)!important}
+.bottomnav::before{display:none}
+.bottomnav a.on svg{filter:none}
+:root[data-theme="light"] :is(.kbottom,.bottomnav){background:rgba(255,255,255,.97)!important}
+@media (max-width:520px){.kbrand2 b,.logo b,:root[data-theme="light"] .kbrand2 b,:root[data-theme="light"] .logo b{font-size:23px;letter-spacing:-.6px}.kbrand2 img,.logo .kmark{width:32px;height:32px}.kbrand2,.logo{gap:7px}}
+@media (max-width:370px){.kbrand2 b,.logo b{font-size:20px!important}}
+
+/* ---- counters (cards) ---- */
+.card,.tok,.box,.tablewrap{background:rgba(26,18,14,.92)!important;border:1px solid var(--line)!important;border-radius:14px;box-shadow:none!important}
+:root[data-theme="light"] :is(.card,.tok,.box,.tablewrap){background:#fff!important;border-color:rgba(20,25,27,.16)!important}
+.btn,.small-btn,.keeps button{box-shadow:none!important}
+.btn{border-radius:10px;font-weight:600}
+.promo{background:rgba(255,106,51,.12);box-shadow:none}
+.bar i{background:var(--pink)!important}
+.menu .ic{display:none}
+
+/* ---- order tickets ---- */
+.rail{height:16px;background:var(--steel);box-shadow:0 7px 12px rgba(0,0,0,.45);position:relative;z-index:1}
+:root[data-theme="light"] .rail{box-shadow:0 7px 12px rgba(28,40,44,.28)}
+.hang{filter:drop-shadow(0 10px 10px rgba(0,0,0,.42));transform-origin:50% 0;transition:transform .25s}
+:root[data-theme="light"] .hang{filter:drop-shadow(0 9px 9px rgba(28,40,44,.24))}
+.paper{--text:var(--ink);--muted:var(--ink2);--head:var(--ink);--line2:rgba(60,44,36,.4);display:block;background:var(--paper);color:var(--ink);font-family:"DM Mono",ui-monospace,monospace;
+  -webkit-mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) 50% 100%/16px 100%;mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) 50% 100%/16px 100%}
+@media (prefers-reduced-motion:reduce){.hang{transition:none}}
+
+/* ---- cook page ---- */
+.hero .nots{font-weight:600;color:var(--head)}
+.sign{padding-top:0}.sign::before,.sign::after{display:none}
+.sign .board,:root[data-theme="light"] .sign .board,.sign.off .board,:root[data-theme="light"] .sign.off .board{background:#fffaf5;border:3px solid #c4371a;border-radius:12px;box-shadow:0 12px 18px rgba(0,0,0,.35);transform:rotate(-2.5deg);padding:12px 26px 14px}
+.sign .we,.sign .open{animation:none}
+.sign .we{font:600 15px/1.2 "Instrument Sans",sans-serif!important;color:#5a4a41!important}
+.sign .open{font:700 46px/1 var(--script)!important;letter-spacing:0;color:#c4371a!important;text-transform:lowercase}
+.sign .open::first-letter{text-transform:uppercase}
+.sign .sub{color:#5a4a41;font:500 13px/1.3 "Instrument Sans",sans-serif;letter-spacing:0;text-transform:none;margin-top:6px}
+.sign.off .board,:root[data-theme="light"] .sign.off .board{border-color:#8d7a6d}.sign.off .open{color:#6b5a50!important}
+div.ticket{--text:var(--ink);--muted:var(--ink2);--head:var(--ink);--mint:var(--ink);--line2:rgba(60,44,36,.45);background:var(--paper)!important;color:var(--ink);border:0!important;border-radius:0!important;padding:26px 22px 38px!important;font-family:"DM Mono",ui-monospace,monospace;overflow:visible;
+  -webkit-mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) 50% 100%/16px 100%;mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) 50% 100%/16px 100%}
+div.ticket::after{display:none}
+div.ticket .tk{font:800 34px/1.05 var(--grot);letter-spacing:-.02em}
+div.ticket>.small{letter-spacing:0!important;text-transform:none!important;font-size:14px!important;border-bottom:2px dashed var(--ink);padding-bottom:10px;margin-bottom:14px}
+div.ticket hr{border-top:2px dashed var(--line2)}
+div.ticket .total{color:#b5300f;font-weight:500}
+div.ticket .tk{display:block;margin:0;padding:0;background:none;border:0;border-radius:0;color:var(--ink);overflow:visible}
+div.ticket .tk::before{display:none}
+h2,.ticket h2,.card h2,.served h3,.hero h1{color:var(--head)}
+.hero h1 .glow{color:var(--pink)}
+.tok .tk,.basenote b,.tk .lead b{color:var(--head)}
+@media (max-width:520px){header.kh a.kcta{display:none}}
