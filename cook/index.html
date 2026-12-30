@@ -16,7 +16,7 @@
 <meta property="og:image:alt" content="The Kitchen: your token, cooked to order. Live on Reef in one transaction.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://cookedmeme.fyi/assets/kitchen-og.jpg?v=2">
-<meta name="theme-color" content="#0d0908">
+<meta name="theme-color" content="#07110e">
 <link rel="icon" href="/assets/kitchen-mark.svg?v=3" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Instrument+Sans:wght@400;500;600&family=Oleo+Script:wght@700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -295,7 +295,7 @@ body[data-view="base"] .view[data-view="fresh"]{margin-top:10px}
 :root[data-theme="light"] .appmenu{background:#fff;box-shadow:0 24px 50px -16px rgba(20,25,27,.3)}
 @media (max-width:760px){:root[data-theme="light"] .bottomnav{background:rgba(230,235,236,.95)}:root[data-theme="light"] .bottomnav a.on{}}
 </style>
-<link rel="stylesheet" href="/look.css?v=2">
+<link rel="stylesheet" href="/look.css?v=3">
 </head>
 <body>
 <header class="top"><div class="wrap bar">
@@ -972,7 +972,7 @@ const LOGO_API = "https://logos.reefdex.fyi"; // token logos for chain 1404 (ben
     btn.innerHTML = light ? MOON : SUN;
     btn.setAttribute("aria-label", light ? "Switch to dark mode" : "Switch to light mode");
     btn.title = light ? "Dark mode" : "Light mode";
-    var m = document.querySelector('meta[name="theme-color"]'); if (m) m.content = light ? "#e6ebec" : "#0d0908";
+    var m = document.querySelector('meta[name="theme-color"]'); if (m) m.content = light ? "#e6ebec" : "#07110e";
   }
   btn.addEventListener("click", function () {
     var next = now() === "light" ? "dark" : "light";

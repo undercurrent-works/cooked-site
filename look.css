@@ -1,9 +1,10 @@
 /* The Kitchen's look (30 Dec 2026): one kitchen, by firelight at night and tiled by day. Loaded last on every page
    except the original COOKED page, which keeps its own mustard look. Colours are set in each page's :root. */
-:root{--paper:#fffaf5;--ink:#1d1410;--ink2:#5a4a41;--link:#ffab85;--script:"Oleo Script",cursive;--grot:"Bricolage Grotesque",sans-serif;
-  --steel:linear-gradient(180deg,#c9b8ab 0%,#6a5a50 24%,#a8978b 48%,#4a3d36 84%,#2c231f 100%)}
-:root[data-theme="light"]{--paper:#ffffff;--ink:#14191b;--ink2:#445054;--link:#a8230f;
+:root{--paper:#fffaf5;--ink:#1d1410;--ink2:#5a4a41;--link:#ffab85;--script:"Oleo Script",cursive;--grot:"Bricolage Grotesque",sans-serif}
+:root[data-theme="light"]{--bar:#fff;--panel:#fff;--paper:#ffffff;--ink:#14191b;--ink2:#445054;--link:#a8230f;
   --steel:linear-gradient(180deg,#f4f7f8 0%,#aeb9bc 22%,#dfe5e7 48%,#8f9b9f 82%,#6f7b7f 100%)}
+/* Bottle green and brass (30 Dec 2026). To try another colour, change only this block. */
+:root:not([data-theme="light"]){--bg:#07110e;--card:#10231d;--raised:#183229;--panel:rgba(14,32,26,.96);--bar:rgba(8,22,17,.96);--line:rgba(190,226,208,.15);--line2:rgba(190,226,208,.28);--muted:#abc0b5;--text:#e9f0ea;--steel:linear-gradient(180deg,#e6cf96 0%,#94753a 24%,#c9a862 48%,#6b5226 84%,#3a2c13 100%)}
 a{color:var(--link)}
 :focus-visible{outline:2px solid var(--pink);outline-offset:2px}
 h1,h2{letter-spacing:0;text-wrap:balance}
@@ -15,10 +16,10 @@ body::before,body:has(#sign)::before{background:linear-gradient(180deg,rgba(13,9
 :root[data-theme="light"] body::before,:root[data-theme="light"] body:has(#sign)::before{background:linear-gradient(#dbe2e3 2px,transparent 2px) 0 0/104px 52px,linear-gradient(90deg,#dbe2e3 2px,transparent 2px) 0 0/104px 52px,#e6ebec!important}
 
 /* ---- the header, with the ticket rail under it ---- */
-header.kh,header.top{background:rgba(18,12,9,.92)!important;border-bottom:0!important}
+header.kh,header.top{background:var(--bar)!important;border-bottom:0!important}
 header.kh::before,header.top::before{display:none!important}
 header.kh::after,header.top::after{content:"";display:block;height:4px;background:var(--steel);box-shadow:0 3px 8px rgba(0,0,0,.45)}
-:root[data-theme="light"] header.kh,:root[data-theme="light"] header.top{background:#14191b!important}
+:root[data-theme="light"] header.kh,:root[data-theme="light"] header.top{background:#10231d!important}
 :root[data-theme="light"] header.kh::after,:root[data-theme="light"] header.top::after{box-shadow:0 3px 7px rgba(28,40,44,.25)}
 header.kh .wrap,header.top .bar{max-width:1120px;padding-top:11px;padding-bottom:11px}
 /* the header stays dark by day too, so its text keeps the night colours */
@@ -34,10 +35,10 @@ nav.vtabs a::after{display:none}
 nav.vtabs a.on{background:rgba(255,255,255,.12);color:#fff}
 a.kcta{border-radius:10px;padding:9px 15px;font-weight:600}
 :root[data-theme="light"] a.kcta{background:#d23c18;border-color:#d23c18}
-.kmenu,.appmenu{background:#1a120e;border-radius:12px}
+.kmenu,.appmenu{background:var(--card);border-radius:12px}
 :root[data-theme="light"] :is(.kmenu,.appmenu){--text:#14191b;--muted:#445054;--head:#14191b;--line:rgba(20,25,27,.14);--line2:rgba(20,25,27,.26);background:#fff}
 .kmenu .mgrp b,.appmenu .mgrp b{font:600 13px/1 "Instrument Sans",sans-serif;letter-spacing:0;text-transform:none;color:var(--muted)}
-.kbottom,.bottomnav{background:rgba(18,12,9,.96)!important}
+.kbottom,.bottomnav{background:var(--bar)!important}
 .bottomnav::before{display:none}
 .bottomnav a.on svg{filter:none}
 :root[data-theme="light"] :is(.kbottom,.bottomnav){background:rgba(255,255,255,.97)!important}
@@ -45,7 +46,7 @@ a.kcta{border-radius:10px;padding:9px 15px;font-weight:600}
 @media (max-width:370px){.kbrand2 b,.logo b{font-size:20px!important}}
 
 /* ---- counters (cards) ---- */
-.card,.tok,.box,.tablewrap{background:rgba(26,18,14,.92)!important;border:1px solid var(--line)!important;border-radius:14px;box-shadow:none!important}
+.card,.tok,.box,.tablewrap{background:var(--panel)!important;border:1px solid var(--line)!important;border-radius:14px;box-shadow:none!important}
 :root[data-theme="light"] :is(.card,.tok,.box,.tablewrap){background:#fff!important;border-color:rgba(20,25,27,.16)!important}
 .btn,.small-btn,.keeps button{box-shadow:none!important}
 .btn{border-radius:10px;font-weight:600}
@@ -88,3 +89,5 @@ h2,.ticket h2,.card h2,.served h3,.hero h1{color:var(--head)}
 /* .tk is the price scroller; inside a token card it's only the token's name */
 .tok .tk{display:block;margin:0;padding:0;background:none;border:0;border-radius:0;overflow:hidden;text-overflow:ellipsis}
 .tok .tk::before{display:none}
+input[type=text],.card select,.logotool input[type=text],.logotool select,.find input{background:rgba(0,0,0,.3)!important}
+:root[data-theme="light"] :is(input[type=text],.card select,.find input){background:#fff!important}
