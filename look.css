@@ -3,8 +3,8 @@
 :root{--paper:#fffaf5;--ink:#1d1410;--ink2:#5a4a41;--link:#ffab85;--script:"Oleo Script",cursive;--grot:"Bricolage Grotesque",sans-serif}
 :root[data-theme="light"]{--bar:#fff;--panel:#fff;--paper:#ffffff;--ink:#14191b;--ink2:#445054;--link:#a8230f;
   --steel:linear-gradient(180deg,#f4f7f8 0%,#aeb9bc 22%,#dfe5e7 48%,#8f9b9f 82%,#6f7b7f 100%)}
-/* Bottle green and brass (30 Dec 2026). To try another colour, change only this block. */
-:root:not([data-theme="light"]){--bg:#07110e;--card:#10231d;--raised:#183229;--panel:rgba(14,32,26,.96);--bar:rgba(8,22,17,.96);--line:rgba(190,226,208,.15);--line2:rgba(190,226,208,.28);--muted:#abc0b5;--text:#e9f0ea;--steel:linear-gradient(180deg,#e6cf96 0%,#94753a 24%,#c9a862 48%,#6b5226 84%,#3a2c13 100%)}
+/* Cast iron and steel (30 Dec 2026). To try another colour, change only this block. */
+:root:not([data-theme="light"]){--bg:#0b0b0c;--card:#19191b;--raised:#26262a;--panel:rgba(24,24,26,.96);--bar:rgba(14,14,15,.96);--line:rgba(255,255,255,.13);--line2:rgba(255,255,255,.26);--muted:#b3b3b6;--text:#eeeeef;--steel:linear-gradient(180deg,#d0d3d6 0%,#6d7175 24%,#a9adb1 48%,#474a4d 84%,#28292b 100%)}
 a{color:var(--link)}
 :focus-visible{outline:2px solid var(--pink);outline-offset:2px}
 h1,h2{letter-spacing:0;text-wrap:balance}
@@ -19,7 +19,7 @@ body::before,body:has(#sign)::before{background:linear-gradient(180deg,rgba(13,9
 header.kh,header.top{background:var(--bar)!important;border-bottom:0!important}
 header.kh::before,header.top::before{display:none!important}
 header.kh::after,header.top::after{content:"";display:block;height:4px;background:var(--steel);box-shadow:0 3px 8px rgba(0,0,0,.45)}
-:root[data-theme="light"] header.kh,:root[data-theme="light"] header.top{background:#10231d!important}
+:root[data-theme="light"] header.kh,:root[data-theme="light"] header.top{background:#19191b!important}
 :root[data-theme="light"] header.kh::after,:root[data-theme="light"] header.top::after{box-shadow:0 3px 7px rgba(28,40,44,.25)}
 header.kh .wrap,header.top .bar{max-width:1120px;padding-top:11px;padding-bottom:11px}
 /* the header stays dark by day too, so its text keeps the night colours */

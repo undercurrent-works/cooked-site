@@ -29,7 +29,7 @@
     btn.innerHTML = light ? MOON : SUN;
     btn.setAttribute("aria-label", light ? "Switch to dark mode" : "Switch to light mode");
     btn.title = light ? "Dark mode" : "Light mode";
-    var m = document.querySelector('meta[name="theme-color"]'); if (m) m.content = light ? "#e6ebec" : "#07110e";
+    var m = document.querySelector('meta[name="theme-color"]'); if (m) m.content = light ? "#e6ebec" : "#0b0b0c";
   }
   btn.addEventListener("click", function () {
     var next = now() === "light" ? "dark" : "light";
