@@ -14,9 +14,9 @@ window.WALLET_CFG = {
   also: [{ chainId: 8453, name: "Base", symbol: "ETH", rpcs: ["https://mainnet.base.org", "https://base-rpc.publicnode.com", "https://base.drpc.org"], explorer: "https://basescan.org" }], // the On Base tab
   projectId: "90dc7f9750de3019ff91621bfda8240f", // a public client id, locked to cookedmeme.fyi in the WalletConnect dashboard
   module: "/assets/vendor/reown/1.8.24/appkit.js",
-  app: { name: "The Kitchen", text: "Cook up your own token", icon: "/assets/kitchen-icon.png" }, accent: "#ff6a33", font: "Instrument Sans, system-ui, sans-serif",
+  app: { name: "The Kitchen", text: "Cook up your own token", icon: "/assets/kitchen-icon.png" }, accent: "#e84515", font: "Instrument Sans, system-ui, sans-serif",
   isLight: () => { const t = document.documentElement.dataset.theme; return t ? t === "light" : matchMedia("(prefers-color-scheme: light)").matches; },
-  css: "--uw-bg:var(--raised);--uw-card:var(--card);--uw-line:var(--line2);--uw-ink:var(--text);--uw-dim:var(--muted);--uw-accent:var(--pink);--uw-on:var(--pink-ink,#210a02);--uw-font:'Instrument Sans',system-ui,sans-serif",
+  css: "--uw-bg:var(--raised);--uw-card:var(--card);--uw-line:var(--line2);--uw-ink:var(--text);--uw-dim:var(--muted);--uw-accent:var(--pink);--uw-on:var(--pink-ink,#160500);--uw-font:'Instrument Sans',system-ui,sans-serif",
 };
 window.WALLET = (() => {
   const C = window.WALLET_CFG, KEY = "uw.wallet";
