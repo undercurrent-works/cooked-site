@@ -8,53 +8,53 @@
 <link rel="canonical" href="https://cookedmeme.fyi/profile/">
 <meta property="og:title" content="Token profile and community takeover · The Kitchen">
 <meta property="og:description" content="Creator gone quiet? Holders can take over a Kitchen token's Reef profile after 30 days, with a 7-day notice the creator can cancel.">
-<meta property="og:image" content="https://cookedmeme.fyi/assets/kitchen-og.jpg?v=1">
-<meta name="theme-color" content="#0d0b1f">
-<link rel="icon" href="/assets/kitchen-mark.svg?v=2" type="image/svg+xml">
+<meta property="og:image" content="https://cookedmeme.fyi/assets/kitchen-og.jpg?v=4">
+<meta name="theme-color" content="#0b0b0c">
+<link rel="icon" href="/assets/kitchen-mark.svg?v=3" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Righteous&family=Yellowtail&family=Nunito:wght@400;600;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Instrument+Sans:wght@400;500;600&family=Oleo+Script:wght@700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
 <script src="/assets/vendor/ethers-6.17.0.umd.min.js"></script>
-<script src="/wallet.js?v=2"></script>
+<script src="/wallet.js?v=3"></script>
 <style>
-:root{--bg:#0d0b1f;--card:#17142e;--raised:#211d40;--line:rgba(190,170,255,.14);--line2:rgba(190,170,255,.26);
-  --text:#d9d0f7;--muted:#b1a8d8;--head:#c9bcf7;--pink:#ff3d8b;--pink-ink:#22051a;--mint:#3ef0c1;--violet:#8b6cff;--warn:#ffb15c;--bad:#ff6b6b;color-scheme:dark}
+:root{--bg:#0d0908;--card:#1a120e;--raised:#261a14;--line:rgba(255,214,186,.14);--line2:rgba(255,214,186,.26);
+  --text:#f0e4da;--muted:#c3ae9f;--head:#fff4ea;--pink:#ff6a33;--pink-ink:#210a02;--mint:#9ed08a;--violet:#d9a45b;--warn:#ffc46b;--bad:#ff8a7a;color-scheme:dark}
 *{box-sizing:border-box}
 html{overflow-x:clip}
-body{margin:0;background:var(--bg);color:var(--text);font:400 16px/1.6 "Nunito",system-ui,sans-serif;
-  background-image:radial-gradient(50% 35% at 85% -5%,rgba(255,61,139,.16),transparent 70%),radial-gradient(45% 30% at 0% 100%,rgba(62,240,193,.1),transparent 70%);background-attachment:fixed}
+body{margin:0;background:var(--bg);color:var(--text);font:400 16px/1.6 "Instrument Sans",system-ui,sans-serif;
+  background-image:radial-gradient(50% 35% at 85% -5%,rgba(255,106,51,.16),transparent 70%),radial-gradient(45% 30% at 0% 100%,rgba(158,208,138,.1),transparent 70%);background-attachment:fixed}
 a{color:var(--mint)}
 .wrap{max-width:760px;margin:0 auto;padding:0 16px}
-header{border-bottom:1px solid var(--line);background:rgba(13,11,31,.85)}
+header{border-bottom:1px solid var(--line);background:rgba(13,9,8,.85)}
 header::before{content:"";display:block;height:3px;background:linear-gradient(90deg,transparent,var(--pink) 25%,var(--violet) 55%,var(--mint) 80%,transparent)}
 header .wrap{display:flex;align-items:center;gap:12px;padding-top:12px;padding-bottom:12px}
-.brand{font:400 24px "Righteous",sans-serif;color:#ffd6e7;text-decoration:none;letter-spacing:.08em}
-header nav{margin-left:auto;display:flex;gap:14px;font-weight:700;font-size:14px;white-space:nowrap}
+.brand{font:700 24px "Bricolage Grotesque",sans-serif;color:#fff4ea;text-decoration:none;letter-spacing:.08em}
+header nav{margin-left:auto;display:flex;gap:14px;font-weight:600;font-size:14px;white-space:nowrap}
 header nav a{color:var(--muted);text-decoration:none} header nav a:hover{color:var(--head)}
-h1{font:400 clamp(28px,7vw,38px)/1.15 "Righteous",sans-serif;color:var(--head);margin:28px 0 6px}
-h2{font:400 20px "Righteous",sans-serif;color:var(--mint);margin:0 0 6px}
+h1{font:700 clamp(28px,7vw,38px)/1.15 "Oleo Script",sans-serif;color:var(--head);margin:28px 0 6px}
+h2{font:700 20px "Bricolage Grotesque",sans-serif;color:var(--mint);margin:0 0 6px}
 .sub{color:var(--muted);margin:0 0 16px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px;margin:0 0 16px}
-label.f{display:block;font-weight:800;font-size:14px;margin:12px 0 6px}
+label.f{display:block;font-weight:600;font-size:14px;margin:12px 0 6px}
 label.f span{font-weight:400;color:var(--muted)}
-input[type=text],textarea{width:100%;background:var(--raised);border:1px solid var(--line2);color:var(--text);border-radius:12px;padding:11px 13px;font:600 15px "Nunito",sans-serif}
+input[type=text],textarea{width:100%;background:var(--raised);border:1px solid var(--line2);color:var(--text);border-radius:12px;padding:11px 13px;font:600 15px "Instrument Sans",sans-serif}
 textarea{min-height:84px;resize:vertical;font-weight:400}
 input:focus,textarea:focus{outline:2px solid var(--pink);outline-offset:1px}
-.mono{font-family:"JetBrains Mono",monospace;font-size:13px;word-break:break-all}
+.mono{font-family:"DM Mono",monospace;font-size:13px;word-break:break-all}
 .row{display:flex;gap:10px;align-items:center}
 .row input{flex:1}
-.btn{border:0;border-radius:14px;padding:12px 18px;font:800 15px "Nunito",sans-serif;cursor:pointer;background:var(--pink);color:var(--pink-ink);white-space:nowrap}
+.btn{border:0;border-radius:14px;padding:12px 18px;font:600 15px "Instrument Sans",sans-serif;cursor:pointer;background:var(--pink);color:var(--pink-ink);white-space:nowrap}
 .btn.ghost{background:transparent;color:var(--text);border:1px solid var(--line2)}
-.btn.mint{background:var(--mint);color:#03251c}
+.btn.mint{background:var(--mint);color:#10240a}
 .btn:disabled{opacity:.45;cursor:not-allowed}
 .prof{display:grid;grid-template-columns:72px 1fr;gap:16px;align-items:start}
 .prof img{width:72px;height:72px;color:transparent;border-radius:50%;background:var(--raised);object-fit:cover;border:1px solid var(--line2)}
-.prof .nm{font:800 20px "Nunito",sans-serif;color:var(--head)}
+.prof .nm{font:600 20px "Instrument Sans",sans-serif;color:var(--head)}
 .prof .desc{margin:6px 0 0;white-space:pre-line}
 .links{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
 .links a{border:1px solid var(--line2);border-radius:999px;padding:3px 12px;font-size:13px;text-decoration:none;color:var(--text)}
-.badge{display:inline-block;border-radius:999px;padding:2px 10px;font-size:12px;font-weight:800;margin-left:8px;vertical-align:middle}
-.badge.cto{background:rgba(62,240,193,.14);color:var(--mint);border:1px solid rgba(62,240,193,.4)}
-.badge.pend{background:rgba(255,177,92,.12);color:var(--warn);border:1px solid rgba(255,177,92,.4)}
+.badge{display:inline-block;border-radius:999px;padding:2px 10px;font-size:12px;font-weight:600;margin-left:8px;vertical-align:middle}
+.badge.cto{background:rgba(158,208,138,.14);color:var(--mint);border:1px solid rgba(158,208,138,.4)}
+.badge.pend{background:rgba(255,196,107,.12);color:var(--warn);border:1px solid rgba(255,196,107,.4)}
 .state{border-left:3px solid var(--violet);padding:4px 0 4px 12px;margin:0}
 .state.ok{border-color:var(--mint)} .state.warn{border-color:var(--warn)}
 .acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
@@ -62,18 +62,19 @@ input:focus,textarea:focus{outline:2px solid var(--pink);outline-offset:1px}
 .msg.err{color:var(--bad)} .msg.ok{color:var(--mint)}
 .rules{margin:0;padding-left:20px;color:var(--muted)} .rules li{margin:4px 0} .rules b{color:var(--text)}
 .log{list-style:none;margin:0;padding:0;font-size:13px;color:var(--muted)} .log li{padding:6px 0;border-top:1px solid var(--line)}
-.signbox{background:#0f0d22;border:1px dashed var(--line2);border-radius:12px;padding:10px 12px;font:12px/1.5 "JetBrains Mono",monospace;white-space:pre-wrap;color:var(--muted);margin-top:10px}
-details summary{cursor:pointer;font-weight:800}
+.signbox{background:#120c09;border:1px dashed var(--line2);border-radius:12px;padding:10px 12px;font:12px/1.5 "DM Mono",monospace;white-space:pre-wrap;color:var(--muted);margin-top:10px}
+details summary{cursor:pointer;font-weight:600}
 footer{color:var(--muted);font-size:13px;padding:24px 0 40px}
 [hidden]{display:none!important}
 @media (max-width:520px){.row{flex-direction:column;align-items:stretch}.prof{grid-template-columns:56px 1fr}.prof img{width:56px;height:56px}}
 
 </style>
-<link rel="stylesheet" href="/kit.css?v=3">
+<link rel="stylesheet" href="/kit.css?v=4">
+<link rel="stylesheet" href="/look.css?v=7">
 </head>
 <body>
 <header class="kh"><div class="wrap">
-  <div class="kbox"><button type="button" class="kbrand2" id="brandBtn" aria-expanded="false" aria-haspopup="menu" aria-controls="appMenu" aria-label="The Kitchen: Cook up your own token. Menu"><img src="/assets/kitchen-mark.svg?v=2" alt="" width="46" height="46"><span><b><i>The</i> Kitchen</b> <small>Cook up your own token</small></span><svg class="kchev" viewBox="0 0 24 24" aria-hidden="true"><path class="mopen" d="M4 7h16M4 12h16M4 17h16"/><path class="mshut" d="M6 6l12 12M18 6 6 18"/></svg></button>
+  <div class="kbox"><button type="button" class="kbrand2" id="brandBtn" aria-expanded="false" aria-haspopup="menu" aria-controls="appMenu" aria-label="The Kitchen: Cook up your own token. Menu"><img src="/assets/kitchen-mark.svg?v=3" alt="" width="46" height="46"><span><b>the kitchen</b></span><svg class="kchev" viewBox="0 0 24 24" aria-hidden="true"><path class="mopen" d="M4 7h16M4 12h16M4 17h16"/><path class="mshut" d="M6 6l12 12M18 6 6 18"/></svg></button>
   <div class="kmenu" id="appMenu" role="menu" hidden>
     <div class="mgrp"><b>The Kitchen</b><a href="/">Home</a><a href="/cook/#cook">Cook a token</a><a href="/cook/#fresh">Fresh tokens</a><a href="/promo/">New Year promo: up to 30 REEF</a><a href="/cook/#how">How it works</a><a href="/cook/#base">Cook on Base (Uniswap, ETH)</a><a href="https://github.com/undercurrent-works/reef-dex-site/tree/main/contracts/contracts/kitchen" target="_blank" rel="noopener">Contract source</a></div>
     <div class="mgrp"><b>Tokens</b><a href="/cooked/">The original COOKED</a><a href="/profile/">Token profiles &amp; takeovers</a><a href="https://reefdex.fyi/token/" target="_blank" rel="noopener">Token safety reports</a><a href="https://reefdex.fyi/reefguard/" target="_blank" rel="noopener">ReefGuard: bug bounties in SHARK</a></div>
@@ -82,7 +83,7 @@ footer{color:var(--muted);font-size:13px;padding:24px 0 40px}
   </div>
   </div>
   <nav aria-label="Sections"><a class="kt" href="/">Home</a><a class="kt" href="/#oven">Fresh</a><a class="kt" href="/#hot">Hot</a><a class="kt on" aria-current="page" href="/profile/">Profiles</a><a class="kt" href="/promo/">Promo</a><a class="rpcpill" id="rpcBadge" href="https://reefdex.fyi/app/?rpcs=1" target="_blank" rel="noopener" title="BlockDAG network status: tap to see every public RPC"><span class="rpcdot"></span><span id="rpcTxt">RPC</span></a></nav>
-  <button class="ktheme" id="themeBtn" type="button" aria-label="Switch theme"></button><a class="kcta" href="/cook/">Start cooking</a>
+  <button class="ktheme" id="themeBtn" type="button" aria-label="Switch theme"></button><a class="kcta" href="/cook/">Cook a token</a>
 </div></header>
 <main class="wrap">
   <h1>Token profile</h1>
@@ -300,6 +301,6 @@ footer{color:var(--muted);font-size:13px;padding:24px 0 40px}
 })();
 </script>
 <nav class="kbottom" aria-label="Sections"><a href="/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11 12 4l9 7M5 10v10h14V10"/></svg><span>Home</span></a><a href="/cook/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c2 5 7 7 7 13a7 7 0 0 1-14 0c0-3.5 2-5.5 3.5-7.5.5 2.5 1.5 3.5 3 4-1-4 0-7.5.5-9.5z"/></svg><span>Cook</span></a><a href="/#hot"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 20v-7M12 20V6M17 20v-10"/></svg><span>Hot</span></a><a class="on" aria-current="page" href="/profile/"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.5" r="3.5"/><path d="M5 20c1-4 4-5.5 7-5.5s6 1.5 7 5.5"/></svg><span>Profiles</span></a><a href="/promo/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11h16v9H4zM4 7h16v4H4zM12 7v13M12 7C9 7 7.5 6 7.5 4.700S10 3 12 7c2-4 4.500-3.500 4.500-2.300S15 7 12 7z"/></svg><span>Promo</span></a></nav>
-<script src="/kit.js?v=3" defer></script>
+<script src="/kit.js?v=6" defer></script>
 </body>
 </html>

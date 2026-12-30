@@ -10,47 +10,47 @@
 <meta property="og:description" content="Name it, set the supply, press Cook. Your token and its Reef pool in one transaction, with the starting liquidity locked forever.">
 <meta property="og:url" content="https://cookedmeme.fyi/cook/">
 <link rel="canonical" href="https://cookedmeme.fyi/cook/">
-<meta property="og:image" content="https://cookedmeme.fyi/assets/kitchen-og.jpg?v=1">
+<meta property="og:image" content="https://cookedmeme.fyi/assets/kitchen-og.jpg?v=4">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="The Kitchen: cook up your own token. Your token and its Reef pool in one transaction.">
+<meta property="og:image:alt" content="The Kitchen: your token, cooked to order. Live on Reef in one transaction.">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://cookedmeme.fyi/assets/kitchen-og.jpg?v=1">
-<meta name="theme-color" content="#0d0b1f">
-<link rel="icon" href="/assets/kitchen-mark.svg?v=2" type="image/svg+xml">
+<meta name="twitter:image" content="https://cookedmeme.fyi/assets/kitchen-og.jpg?v=4">
+<meta name="theme-color" content="#0b0b0c">
+<link rel="icon" href="/assets/kitchen-mark.svg?v=3" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Righteous&family=Yellowtail&family=Nunito:wght@400;600;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Instrument+Sans:wght@400;500;600&family=Oleo+Script:wght@700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
 <script src="/assets/vendor/ethers-6.17.0.umd.min.js"></script>
-<script src="/wallet.js?v=2"></script>
+<script src="/wallet.js?v=3"></script>
 <style>
-:root{--bg:#0d0b1f;--card:#17142e;--raised:#211d40;--line:rgba(190,170,255,.14);--line2:rgba(190,170,255,.26);
-  --text:#d9d0f7;--muted:#b1a8d8;--head:#c9bcf7;--pink:#ff3d8b;--pink-ink:#22051a;--mint:#3ef0c1;--mint-ink:#03251c;--violet:#8b6cff;--warn:#ffb15c;--bad:#ff6b6b}
+:root{--bg:#0d0908;--card:#1a120e;--raised:#261a14;--line:rgba(255,214,186,.14);--line2:rgba(255,214,186,.26);
+  --text:#f0e4da;--muted:#c3ae9f;--head:#fff4ea;--pink:#ff6a33;--pink-ink:#210a02;--mint:#9ed08a;--mint-ink:#10240a;--violet:#d9a45b;--warn:#ffc46b;--bad:#ff8a7a}
 :root{color-scheme:dark}
 *{box-sizing:border-box}
 html{overflow-x:clip}
-body{margin:0;background:var(--bg);color:var(--text);font:400 16px/1.6 "Nunito",system-ui,-apple-system,"Segoe UI",sans-serif;
-  background-image:radial-gradient(50% 35% at 85% -5%,rgba(255,61,139,.18),transparent 70%),radial-gradient(45% 30% at 0% 100%,rgba(62,240,193,.12),transparent 70%);background-attachment:fixed;background-repeat:no-repeat}
+body{margin:0;background:var(--bg);color:var(--text);font:400 16px/1.6 "Instrument Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  background-image:radial-gradient(50% 35% at 85% -5%,rgba(255,106,51,.18),transparent 70%),radial-gradient(45% 30% at 0% 100%,rgba(158,208,138,.12),transparent 70%);background-attachment:fixed;background-repeat:no-repeat}
 /* the kitchen behind everything: black-and-white photo, tinted into the diner's purple night */
 body::before{content:"";position:fixed;top:0;left:0;right:0;height:100vh;height:100lvh;z-index:-1;pointer-events:none;
-  background:linear-gradient(180deg,rgba(13,11,31,.55),rgba(13,11,31,.72) 45%,rgba(13,11,31,.94) 85%),
-    radial-gradient(70% 55% at 50% 30%,transparent,rgba(13,11,31,.6)),
-    url("/assets/kitchen-wide.webp") center 30%/cover no-repeat;filter:saturate(.9)}
-@media (max-aspect-ratio:4/5){body::before{background:linear-gradient(180deg,rgba(13,11,31,.5),rgba(13,11,31,.74) 45%,rgba(13,11,31,.95) 85%),
-    radial-gradient(80% 50% at 60% 28%,transparent,rgba(13,11,31,.6)),
-    url("/assets/kitchen-tall.webp") 60% 20%/cover no-repeat}}
+  background:linear-gradient(180deg,rgba(13,9,8,.55),rgba(13,9,8,.72) 45%,rgba(13,9,8,.94) 85%),
+    radial-gradient(70% 55% at 50% 30%,transparent,rgba(13,9,8,.6)),
+    url("/assets/night-wide.webp") center 30%/cover no-repeat;filter:saturate(.9)}
+@media (max-aspect-ratio:4/5){body::before{background:linear-gradient(180deg,rgba(13,9,8,.5),rgba(13,9,8,.74) 45%,rgba(13,9,8,.95) 85%),
+    radial-gradient(80% 50% at 60% 28%,transparent,rgba(13,9,8,.6)),
+    url("/assets/night-tall.webp") 60% 20%/cover no-repeat}}
 /* brushed stainless steel for the counters (cards); fields stay solid so they're easy to read */
 .card,.tok{background:
     linear-gradient(115deg,rgba(255,255,255,0) 30%,rgba(255,255,255,.07) 46%,rgba(255,255,255,0) 60%),
     repeating-linear-gradient(90deg,rgba(255,255,255,.022) 0 1px,rgba(0,0,0,.03) 1px 3px,rgba(255,255,255,.012) 3px 4px),
-    linear-gradient(180deg,#34363d,#24262c 55%,#1c1d22)!important;
+    linear-gradient(180deg,#2a1f19,#1e1611 55%,#17100c)!important;
   border:1px solid rgba(255,255,255,.12)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.14),inset 0 -1px 0 rgba(0,0,0,.4),0 10px 30px rgba(0,0,0,.35)}
-.card input[type=text],.card select{background:#15161a;border-color:rgba(255,255,255,.16)}
+.card input[type=text],.card select{background:#120c09;border-color:rgba(255,255,255,.16)}
 .chainpick{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 14px}
-.chainpick .lbl{font:800 12px "Nunito",sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-right:4px}
+.chainpick .lbl{font:600 12px "Instrument Sans",sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-right:4px}
 .chainpick button{display:flex;flex-direction:column;align-items:flex-start;gap:1px;padding:9px 14px;border-radius:14px;cursor:pointer;
-  background:rgba(13,11,31,.72);border:1px solid var(--line2);color:var(--text);font:700 15px "Nunito",sans-serif;text-align:left}
+  background:rgba(13,9,8,.72);border:1px solid var(--line2);color:var(--text);font:600 15px "Instrument Sans",sans-serif;text-align:left}
 .chainpick button small{font-weight:600;font-size:11.5px;color:var(--muted)}
-.chainpick button[aria-checked=true]{border-color:var(--mint);box-shadow:0 0 0 1px var(--mint),0 0 18px rgba(62,240,193,.25)}
+.chainpick button[aria-checked=true]{border-color:var(--mint);box-shadow:0 0 0 1px var(--mint),0 0 18px rgba(158,208,138,.25)}
 .chainpick button:disabled{opacity:.55;cursor:not-allowed}
 .chainpick .cpnote{flex-basis:100%;margin:2px 0 0;font-size:12.5px;color:var(--muted)}
 @media (max-width:640px){
@@ -61,52 +61,50 @@ body::before{content:"";position:fixed;top:0;left:0;right:0;height:100vh;height:
 }
 body:not(.on-base) .only-base,body.on-base .only-bdag{display:none!important}
 .promo{display:block;margin:0 0 18px;padding:14px 18px;border-radius:18px;text-decoration:none;color:var(--text);
-  background:linear-gradient(120deg,rgba(255,61,139,.16),rgba(62,240,193,.10));border:1px solid rgba(255,61,139,.45);box-shadow:0 0 24px -8px rgba(255,61,139,.5)}
+  background:linear-gradient(120deg,rgba(255,106,51,.16),rgba(158,208,138,.10));border:1px solid rgba(255,106,51,.45);box-shadow:0 0 24px -8px rgba(255,106,51,.5)}
 .promo:hover{border-color:var(--pink)}
-.promo .pt{display:block;font:400 18px "Righteous",sans-serif;color:var(--pink)}
+.promo .pt{display:block;font:700 18px "Bricolage Grotesque",sans-serif;color:var(--pink)}
 .promo .pb{display:block;margin:2px 0}.promo .pb b{color:var(--mint)}
 .promo .pl{display:block;font-size:14px;color:var(--muted)}.promo .pl b{color:var(--mint)}
 a{color:var(--mint)}
 .wrap{max-width:1040px;margin:0 auto;padding:0 16px}
-header.top{position:sticky;top:0;z-index:20;background:rgba(13,11,31,.82);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+header.top{position:sticky;top:0;z-index:20;background:rgba(13,9,8,.82);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
 header.top::before{content:"";display:block;height:3px;background:linear-gradient(90deg,transparent,var(--pink) 25%,var(--violet) 55%,var(--mint) 80%,transparent)}
 .bar{display:flex;align-items:center;gap:14px;padding:12px 16px;flex-wrap:wrap}
 .logo{display:flex;align-items:center;gap:12px;text-decoration:none;flex:1 1 auto;min-width:0}
 .logo>div{flex:1;min-width:0}
-.logo svg{width:42px;height:42px;flex:none;filter:drop-shadow(0 0 6px rgba(255,61,139,.55))}
-.logo .kmark{width:46px;height:46px;flex:none;filter:drop-shadow(0 0 8px rgba(255,61,139,.55))}
-.logo b{display:flex;align-items:baseline;gap:8px;font:400 clamp(34px,9.5vw,40px)/1 "Righteous",sans-serif;color:#ffd6e7;letter-spacing:.12em;
-  text-shadow:0 0 2px #fff,0 0 7px var(--pink),0 0 16px var(--pink),0 0 30px rgba(255,61,139,.55)}
-.logo b i{font:400 26px/1 "Yellowtail",cursive;letter-spacing:0;color:#d9fff4;transform:translateY(-2px) rotate(-6deg);
-  text-shadow:0 0 2px #fff,0 0 7px var(--mint),0 0 16px var(--mint),0 0 26px rgba(62,240,193,.5)}
-.logo small{display:flex;align-items:center;gap:10px;font:800 11px "Nunito",sans-serif;color:var(--head);letter-spacing:.17em;text-transform:uppercase;margin-top:7px;white-space:nowrap}
-.logo small::after{content:"";flex:1;min-width:24px;height:2px;border-radius:2px;background:linear-gradient(90deg,var(--pink),var(--violet) 45%,var(--mint) 80%,transparent);box-shadow:0 0 8px rgba(255,61,139,.45)}
+.logo svg{width:42px;height:42px;flex:none;filter:drop-shadow(0 0 6px rgba(255,106,51,.55))}
+.logo .kmark{width:46px;height:46px;flex:none;filter:drop-shadow(0 0 8px rgba(255,106,51,.55))}
+.logo b{display:flex;align-items:baseline;gap:8px;font:700 clamp(34px,9.5vw,40px)/1 "Oleo Script",sans-serif;color:#fff4ea;letter-spacing:.12em;}
+
+.logo small{display:flex;align-items:center;gap:10px;font:600 11px "Instrument Sans",sans-serif;color:var(--head);letter-spacing:.17em;text-transform:uppercase;margin-top:7px;white-space:nowrap}
+.logo small::after{content:"";flex:1;min-width:24px;height:2px;border-radius:2px;background:linear-gradient(90deg,var(--pink),var(--violet) 45%,var(--mint) 80%,transparent);box-shadow:0 0 8px rgba(255,106,51,.45)}
 
 nav{display:flex;gap:2px;margin-left:auto;flex-wrap:wrap;align-items:center}
-nav a{color:var(--muted);text-decoration:none;font-weight:700;font-size:14px;padding:7px 11px;border-radius:10px;position:relative}
+nav a{color:var(--muted);text-decoration:none;font-weight:600;font-size:14px;padding:7px 11px;border-radius:10px;position:relative}
 nav a::after{content:"";position:absolute;left:11px;right:11px;bottom:3px;height:2px;border-radius:2px;background:var(--pink);box-shadow:0 0 6px var(--pink);transform:scaleX(0);transition:transform .2s}
 nav a:hover{color:var(--head)} nav a:hover::after{transform:scaleX(1)}
-nav a.cta{border:1px solid var(--pink);color:var(--pink);margin-left:6px;box-shadow:0 0 10px rgba(255,61,139,.2) inset}
+nav a.cta{border:1px solid var(--pink);color:var(--pink);margin-left:6px;box-shadow:0 0 10px rgba(255,106,51,.2) inset}
 nav a.cta::after{display:none} nav a.cta:hover{background:var(--pink);color:var(--pink-ink)}
 @media (max-width:640px){header.top{position:static}nav{flex-wrap:nowrap;overflow-x:auto;width:100%;margin-left:0;scrollbar-width:none}nav::-webkit-scrollbar{display:none}nav a{white-space:nowrap;flex:none}nav a:not(.cta){padding:6px 8px;font-size:13px}nav a.cta{margin-left:auto}nav a.hm{display:none}}
 @media (prefers-reduced-motion:reduce){nav a::after{transition:none}}
 .hero{padding:30px 0 10px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:center}
 /* Diner "We're open" sign: lit when the Kitchen contract answers, dark otherwise */
 .sign{position:relative;padding-top:26px;justify-self:end}
-.sign::before,.sign::after{content:"";position:absolute;top:0;width:2px;height:26px;background:linear-gradient(var(--line2),#6d6496)}
+.sign::before,.sign::after{content:"";position:absolute;top:0;width:2px;height:26px;background:linear-gradient(var(--line2),#6b5a50)}
 .sign::before{left:28%} .sign::after{right:28%}
-.sign .board{border:3px solid var(--pink);border-radius:18px;padding:10px 22px 12px;text-align:center;background:rgba(13,11,31,.65);
-  box-shadow:0 0 10px rgba(255,61,139,.55),inset 0 0 10px rgba(255,61,139,.35);transform:rotate(-3deg)}
-.sign .we{display:block;font:400 30px/1 "Yellowtail",cursive;color:var(--mint);text-shadow:0 0 6px var(--mint),0 0 16px rgba(62,240,193,.6)}
-.sign .open{display:block;font:400 46px/1 "Righteous",sans-serif;letter-spacing:.08em;color:var(--pink);text-shadow:0 0 6px var(--pink),0 0 18px rgba(255,61,139,.75),0 0 34px rgba(255,61,139,.45);animation:buzz 7s infinite}
-.sign .sub{display:block;font:700 10px "Nunito",sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin-top:4px}
+.sign .board{border:3px solid var(--pink);border-radius:18px;padding:10px 22px 12px;text-align:center;background:rgba(13,9,8,.65);
+  box-shadow:0 0 10px rgba(255,106,51,.55),inset 0 0 10px rgba(255,106,51,.35);transform:rotate(-3deg)}
+.sign .we{display:block;font:400 30px/1 "Yellowtail",cursive;color:var(--mint);}
+.sign .open{display:block;font:700 46px/1 "Oleo Script",sans-serif;letter-spacing:.08em;color:var(--pink);animation:buzz 7s infinite}
+.sign .sub{display:block;font:600 10px "Instrument Sans",sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin-top:4px}
 @keyframes buzz{0%,92%,100%{opacity:1}93%{opacity:.35}94%{opacity:1}96%{opacity:.6}97%{opacity:1}}
-.sign.off .board{border-color:#4a4370;box-shadow:none}
-.sign.off .we,.sign.off .open{color:#5c5485;text-shadow:none;animation:none}
+.sign.off .board{border-color:#4a3a31;box-shadow:none}
+.sign.off .we,.sign.off .open{color:#8d7a6d;animation:none}
 @media (max-width:640px){.hero{grid-template-columns:1fr;gap:6px}.sign{justify-self:center;order:-1;transform:scale(.85);margin:-6px 0 -8px}}
 @media (prefers-reduced-motion:reduce){.sign .open{animation:none}}
-.hero h1{font:400 clamp(34px,6vw,58px)/1.02 "Righteous",sans-serif;margin:0 0 10px;color:var(--head)}
-.hero h1 .glow{color:var(--pink);text-shadow:0 0 18px rgba(255,61,139,.55)}
+.hero h1{font:700 clamp(34px,6vw,58px)/1.02 "Oleo Script",sans-serif;margin:0 0 10px;color:var(--head)}
+.hero h1 .glow{color:var(--pink);}
 .hero p{color:var(--muted);font-size:18px;margin:0;max-width:640px}
 .chips{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0 0}
 .chip{border:1px solid var(--line2);border-radius:999px;padding:4px 12px;font-size:13px;color:var(--muted)}
@@ -115,7 +113,7 @@ nav a.cta::after{display:none} nav a.cta:hover{background:var(--pink);color:var(
 .tk[hidden]{display:none}
 .tk::before{content:"";position:absolute;inset:0;background:radial-gradient(circle,var(--line2) 1px,transparent 1.2px) 0 0/14px 14px;opacity:.5;pointer-events:none}
 .tk .lead{position:relative;display:flex;flex-direction:column;gap:2px;min-width:0}
-.tk .lead b{font:400 16px/1.2 "Righteous",sans-serif;color:var(--mint);white-space:nowrap}
+.tk .lead b{font:700 16px/1.2 "Bricolage Grotesque",sans-serif;color:var(--mint);white-space:nowrap}
 .tk .lead span{font-size:11.5px;color:var(--muted);white-space:nowrap}
 .tk .lead a{font-size:12px;color:var(--pink);text-decoration:none;white-space:nowrap}
 .tk .lead a:hover{text-decoration:underline}
@@ -124,74 +122,74 @@ nav a.cta::after{display:none} nav a.cta:hover{background:var(--pink);color:var(
 .tk .track{display:flex;gap:8px;width:max-content;padding:2px 24px 2px 8px}
 .tk .tc{display:flex;align-items:center;gap:8px;padding:6px 12px 6px 6px;border:1px solid var(--line2);border-radius:999px;background:var(--raised);color:var(--text);text-decoration:none;white-space:nowrap;font-size:13px;transition:border-color .15s,transform .15s}
 .tk .tc:hover,.tk .tc:focus-visible{border-color:var(--pink);transform:translateY(-1px);outline:none}
-.tk .td{width:26px;height:26px;border-radius:50%;flex:none;display:grid;place-items:center;font:800 11px/1 "Nunito",sans-serif;color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.45)}
-.tk .ts{font-weight:700}
+.tk .td{width:26px;height:26px;border-radius:50%;flex:none;display:grid;place-items:center;font:600 11px/1 "Instrument Sans",sans-serif;color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.45)}
+.tk .ts{font-weight:600}
 .tk .tp{color:var(--muted);font-variant-numeric:tabular-nums}
 .tk .tp sub{font-size:.75em}
-.tk .tg{font-weight:700;font-variant-numeric:tabular-nums}
+.tk .tg{font-weight:600;font-variant-numeric:tabular-nums}
 .tk .tg.up{color:var(--mint)}.tk .tg.down{color:var(--pink)}.tk .tg.flat{color:var(--muted)}
-.tk .tn{font-size:10px;font-weight:800;letter-spacing:.04em;padding:2px 6px;border-radius:999px;background:rgba(255,177,92,.16);color:var(--warn)}
+.tk .tn{font-size:10px;font-weight:600;letter-spacing:.04em;padding:2px 6px;border-radius:999px;background:rgba(255,196,107,.16);color:var(--warn)}
 @media (max-width:640px){.tk{grid-template-columns:minmax(0,1fr);gap:10px;padding:12px 0}.tk .lead{flex-direction:row;align-items:baseline;gap:8px;padding:0 16px}.tk .lead span{display:none}.tk .lead a{margin-left:auto}}
 .chip b{color:var(--text)}
 section{margin:30px 0;scroll-margin-top:80px}
-h2{font:400 26px "Righteous",sans-serif;margin:0 0 4px;color:var(--mint)}
+h2{font:700 26px "Oleo Script",sans-serif;margin:0 0 4px;color:var(--mint)}
 .sub{color:var(--muted);margin:0 0 14px;font-size:15px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px}
 .grid2{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:16px}
 @media (max-width:760px){.grid2{grid-template-columns:1fr}}
-label.f{display:block;font-weight:800;font-size:14px;margin:0 0 6px}
+label.f{display:block;font-weight:600;font-size:14px;margin:0 0 6px}
 label.f span{font-weight:400;color:var(--muted)}
-input[type=text]{width:100%;background:var(--raised);border:1px solid var(--line2);color:var(--text);border-radius:12px;padding:12px 14px;font:600 16px "Nunito",sans-serif}
+input[type=text]{width:100%;background:var(--raised);border:1px solid var(--line2);color:var(--text);border-radius:12px;padding:12px 14px;font:600 16px "Instrument Sans",sans-serif}
 input[type=text]:focus{outline:2px solid var(--pink);outline-offset:1px}
 input[type=range]{width:100%;accent-color:var(--pink)}
 .rangehead{display:flex;justify-content:space-between;align-items:baseline}
-.rangehead output{font:400 20px "Righteous",sans-serif;color:var(--pink)}
+.rangehead output{font:700 20px "Bricolage Grotesque",sans-serif;color:var(--pink)}
 .ticket hr{border:0;border-top:1px dashed var(--line2);margin:12px 0}
-.total{font-weight:800;color:var(--mint)}
+.total{font-weight:600;color:var(--mint)}
 .field{margin:0 0 14px}
 .hint{font-size:13px;color:var(--muted);margin-top:4px;min-height:1.2em}
-.hint.bad{color:var(--bad)} .hint.ok{color:var(--mint)} .hint.warn{color:#ffcc66}
+.hint.bad{color:var(--bad)} .hint.ok{color:var(--mint)} .hint.warn{color:#ffc46b}
 /* Starting-share quick picks (Dec 2026): how much of the supply the creator keeps. */
 .keeps{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:8px;font-size:13px;color:var(--muted)}
-.keeps button{border:1px solid var(--line2);background:transparent;color:var(--text);border-radius:999px;padding:4px 11px;font:700 13px "Nunito",sans-serif;cursor:pointer}
+.keeps button{border:1px solid var(--line2);background:transparent;color:var(--text);border-radius:999px;padding:4px 11px;font:600 13px "Instrument Sans",sans-serif;cursor:pointer}
 .keeps button:hover{border-color:var(--pink)}
 .keeps button.on{background:var(--pink);border-color:var(--pink);color:var(--pink-ink)}
-.btn{display:block;width:100%;border:0;border-radius:14px;padding:14px 18px;font:800 17px "Nunito",sans-serif;cursor:pointer;background:var(--pink);color:var(--pink-ink);box-shadow:0 0 14px rgba(255,61,139,.25)}
+.btn{display:block;width:100%;border:0;border-radius:14px;padding:14px 18px;font:600 17px "Instrument Sans",sans-serif;cursor:pointer;background:var(--pink);color:var(--pink-ink);box-shadow:0 0 14px rgba(255,106,51,.25)}
 .btn:disabled{opacity:.45;cursor:not-allowed;box-shadow:none}
 .btn.alt{background:transparent;color:var(--text);border:1px solid var(--line2);box-shadow:none}
-.btn.mint{background:var(--mint);color:var(--mint-ink);box-shadow:0 0 22px rgba(62,240,193,.3)}
+.btn.mint{background:var(--mint);color:var(--mint-ink);box-shadow:0 0 22px rgba(158,208,138,.3)}
 .btn+.btn{margin-top:8px}
 .hide{display:none!important}
-.who{display:block;margin:10px auto 0;padding:6px 8px;border:0;background:none;color:var(--muted);font:600 13.5px "Nunito",sans-serif;text-decoration:underline;text-underline-offset:3px;cursor:pointer}.who:hover{color:var(--text)}
+.who{display:block;margin:10px auto 0;padding:6px 8px;border:0;background:none;color:var(--muted);font:600 13.5px "Instrument Sans",sans-serif;text-decoration:underline;text-underline-offset:3px;cursor:pointer}.who:hover{color:var(--text)}
 .ack{display:flex;gap:10px;align-items:flex-start;font-size:13px;color:var(--muted);margin:6px 0 14px}
 .ack input{margin-top:3px;accent-color:var(--pink)}
 .msg{font-size:14px;margin-top:10px;min-height:1em}
 .msg.err{color:var(--bad)} .msg.ok{color:var(--mint)} .hint.err{color:var(--bad)}
-.ticket{border-radius:18px;padding:20px;border:1px solid var(--line2);background:linear-gradient(160deg,rgba(255,61,139,.16),rgba(139,108,255,.12) 55%,rgba(62,240,193,.12));position:relative;overflow:hidden}
-.ticket::after{content:"";position:absolute;inset:auto -40px -60px auto;width:180px;height:180px;border-radius:50%;background:radial-gradient(circle,rgba(62,240,193,.22),transparent 70%)}
-.ticket .tk{font:400 34px/1.05 "Righteous",sans-serif;color:var(--mint);text-shadow:0 0 14px rgba(62,240,193,.45);overflow-wrap:anywhere}
-.ticket .nm{font-weight:800;font-size:18px;margin-top:4px;overflow-wrap:anywhere}
+.ticket{border-radius:18px;padding:20px;border:1px solid var(--line2);background:linear-gradient(160deg,rgba(255,106,51,.16),rgba(217,164,91,.12) 55%,rgba(158,208,138,.12));position:relative;overflow:hidden}
+.ticket::after{content:"";position:absolute;inset:auto -40px -60px auto;width:180px;height:180px;border-radius:50%;background:radial-gradient(circle,rgba(158,208,138,.22),transparent 70%)}
+.ticket .tk{font:700 34px/1.05 "Oleo Script",sans-serif;color:var(--mint);overflow-wrap:anywhere}
+.ticket .nm{font-weight:600;font-size:18px;margin-top:4px;overflow-wrap:anywhere}
 .ticket dl{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;margin:16px 0 0;font-size:14px}
 .ticket dt{color:var(--muted)} .ticket dd{margin:0;text-align:right;font-weight:600;font-variant-numeric:tabular-nums}
 .safe{list-style:none;padding:0;margin:14px 0 0;font-size:14px}
 .safe li{padding:3px 0}
-.safe li::before{content:"✓";color:var(--mint);font-weight:800;margin-right:8px}
+.safe li::before{content:"✓";color:var(--mint);font-weight:600;margin-right:8px}
 .pill{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:var(--muted);padding:4px 10px;border-radius:999px;border:1px solid var(--line2)}
 .pill i{width:7px;height:7px;border-radius:50%;background:var(--muted)}
 .pill.ok i{background:var(--mint);box-shadow:0 0 8px var(--mint)} .pill.wait i{background:var(--warn)} .pill.bad i{background:var(--bad)}
-.served{border:1px solid rgba(62,240,193,.5);box-shadow:0 0 30px rgba(62,240,193,.15)}
-.served h3{font:400 26px "Righteous",sans-serif;margin:0;color:var(--mint);text-shadow:0 0 14px rgba(62,240,193,.45)}
+.served{border:1px solid rgba(158,208,138,.5);box-shadow:0 0 30px rgba(158,208,138,.15)}
+.served h3{font:700 26px "Oleo Script",sans-serif;margin:0;color:var(--mint);}
 .addr{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:10px 0 16px}
-.addr code{font:400 13px "JetBrains Mono",monospace;background:var(--raised);padding:6px 10px;border-radius:8px;overflow-wrap:anywhere}
-.small-btn{border:1px solid var(--line2);background:transparent;color:var(--text);border-radius:9px;padding:6px 10px;font:600 13px "Nunito",sans-serif;cursor:pointer}
+.addr code{font:400 13px "DM Mono",monospace;background:var(--raised);padding:6px 10px;border-radius:8px;overflow-wrap:anywhere}
+.small-btn{border:1px solid var(--line2);background:transparent;color:var(--text);border-radius:9px;padding:6px 10px;font:600 13px "Instrument Sans",sans-serif;cursor:pointer}
 ol.next{margin:0;padding:0;list-style:none;display:grid;gap:10px;counter-reset:n}
 ol.next li{display:grid;grid-template-columns:34px 1fr;gap:10px;align-items:start;background:var(--raised);border-radius:14px;padding:12px 14px;counter-increment:n}
-ol.next li::before{content:counter(n);width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--pink);color:var(--pink-ink);font-weight:800}
+ol.next li::before{content:counter(n);width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--pink);color:var(--pink-ink);font-weight:600}
 ol.next b{display:block}
 ol.next span{font-size:14px;color:var(--muted)}
 .fresh{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
 /* Token logos (Dec 2026): stored at logos.reefdex.fyi, set by the wallet that made the token */
-.tlogo{width:44px;height:44px;border-radius:50%;object-fit:cover;border:1px solid var(--line2);background:#0d0b1f;flex:none}
+.tlogo{width:44px;height:44px;border-radius:50%;object-fit:cover;border:1px solid var(--line2);background:#0d0908;flex:none}
 .ticket .tlogo{width:58px;height:58px;margin-bottom:8px}
 .tok .th{display:flex;align-items:center;gap:10px}.tok .th{margin-top:10px}.tok .th .tk{flex:1;min-width:0;margin:0}
 .tok .tlogo{width:46px;height:46px}
@@ -201,16 +199,16 @@ ol.next span{font-size:14px;color:var(--muted)}
 .logotool input[type=text]{width:100%;padding:10px 12px;border-radius:12px;border:1px solid var(--line2);background:transparent;color:inherit;font:inherit}
 .logotool select{width:100%;padding:10px 12px;border-radius:12px;border:1px solid var(--line2);background:transparent;color:inherit;font:inherit}
 .tok{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px}
-.tok .tk{font:400 20px "Righteous",sans-serif;color:var(--mint)}
-.tok .nm{font-weight:700;overflow-wrap:anywhere}
+.tok .tk{font:700 20px "Bricolage Grotesque",sans-serif;color:var(--mint)}
+.tok .nm{font-weight:600;overflow-wrap:anywhere}
 .tok .meta{font-size:13px;color:var(--muted);margin:4px 0 10px}
-.tok .links{display:flex;gap:10px;flex-wrap:wrap;font-size:13px;font-weight:700}
+.tok .links{display:flex;gap:10px;flex-wrap:wrap;font-size:13px;font-weight:600}
 .tok .pdesc{margin:-4px 0 10px;font-size:13.5px;line-height:1.45;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
-.tok .ctob{display:inline-block;margin-right:6px;padding:0 8px;border-radius:999px;font-size:11px;font-weight:800;color:var(--mint);border:1px solid rgba(62,240,193,.45)}
+.tok .ctob{display:inline-block;margin-right:6px;padding:0 8px;border-radius:999px;font-size:11px;font-weight:600;color:var(--mint);border:1px solid rgba(158,208,138,.45)}
 .empty{color:var(--muted);font-size:15px}
 .how{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
 @media (max-width:760px){.how{grid-template-columns:1fr}}
-.how .card h3{font:400 19px "Righteous",sans-serif;margin:0 0 6px;color:var(--pink)}
+.how .card h3{font:700 19px "Bricolage Grotesque",sans-serif;margin:0 0 6px;color:var(--pink)}
 .how .card p{margin:0;color:var(--muted);font-size:15px}
 .fine{font-size:13px;color:var(--muted)}
 .fine p{margin:0 0 8px}
@@ -220,16 +218,16 @@ footer{border-top:1px solid var(--line);color:var(--muted);font-size:13px;paddin
 .kbrand{position:relative;flex:1 1 auto;min-width:0;display:flex}
 button.logo{background:none;border:0;padding:0;margin:0;cursor:pointer;text-align:left;font:inherit;color:inherit;flex:0 1 auto}
 /* The site menu: three lines in a small box, a cross while it's open (Dec 2026: the old arrow was easy to miss). */
-button.logo .chev{flex:none;align-self:center;box-sizing:border-box;width:32px;height:32px;padding:6px;border:1px solid var(--line2);border-radius:10px;background:rgba(255,61,139,.08);color:var(--head);fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;filter:none}
+button.logo .chev{flex:none;align-self:center;box-sizing:border-box;width:32px;height:32px;padding:6px;border:1px solid var(--line2);border-radius:10px;background:rgba(255,106,51,.08);color:var(--head);fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;filter:none}
 button.logo:hover .chev,button.logo[aria-expanded="true"] .chev{border-color:var(--pink)}
 button.logo .mshut,button.logo[aria-expanded="true"] .mopen{display:none}
 button.logo[aria-expanded="true"] .mshut{display:inline}
-.appmenu{position:absolute;top:calc(100% + 12px);left:0;width:280px;max-height:calc(100vh - 110px);overflow:auto;background:#15122e;border:1px solid var(--line2);border-radius:16px;padding:8px;box-shadow:0 24px 50px -16px rgba(0,0,0,.7),0 0 0 1px rgba(255,61,139,.08);z-index:40}
+.appmenu{position:absolute;top:calc(100% + 12px);left:0;width:280px;max-height:calc(100vh - 110px);overflow:auto;background:#1a120e;border:1px solid var(--line2);border-radius:16px;padding:8px;box-shadow:0 24px 50px -16px rgba(0,0,0,.7),0 0 0 1px rgba(255,106,51,.08);z-index:40}
 .appmenu[hidden]{display:none}
 .appmenu .mgrp{padding:4px 2px 8px;border-bottom:1px solid var(--line)}
-.appmenu .mgrp b{display:block;font:800 10.5px/1 "Nunito",sans-serif;letter-spacing:.18em;text-transform:uppercase;color:var(--pink);padding:10px 10px 6px}
-.appmenu .mgrp a{display:block;padding:8px 10px;border-radius:9px;font-weight:700;font-size:14px;color:var(--text);text-decoration:none}
-.appmenu .mgrp a:hover{background:rgba(255,61,139,.1);color:var(--head)}
+.appmenu .mgrp b{display:block;font:600 10.5px/1 "Instrument Sans",sans-serif;letter-spacing:.18em;text-transform:uppercase;color:var(--pink);padding:10px 10px 6px}
+.appmenu .mgrp a{display:block;padding:8px 10px;border-radius:9px;font-weight:600;font-size:14px;color:var(--text);text-decoration:none}
+.appmenu .mgrp a:hover{background:rgba(255,106,51,.1);color:var(--head)}
 .appmenu .msoc{display:flex;gap:8px;padding:10px 10px 4px}
 .appmenu .msoc a{width:34px;height:34px;display:grid;place-items:center;border-radius:50%;border:1px solid var(--line2);color:var(--muted)}
 .appmenu .msoc a:hover{color:var(--mint);border-color:var(--mint)}
@@ -242,8 +240,8 @@ body[data-view="cook"] .view[data-view="cook"],body[data-view="fresh"] .view[dat
 .chainpick{display:none!important}
 body[data-view="base"] .view[data-view="cook"],body[data-view="base"] .view[data-view="fresh"]{display:block}
 body[data-view="base"] .view[data-view="fresh"]{margin-top:10px}
-.basenote{margin:22px 0 0;padding:12px 16px;border:1px solid rgba(62,240,193,.35);border-radius:14px;background:rgba(62,240,193,.07);display:flex;flex-direction:column;gap:3px;font-size:14px;color:var(--muted)}
-.basenote b{font:400 18px/1.2 "Righteous",sans-serif;color:var(--mint)}
+.basenote{margin:22px 0 0;padding:12px 16px;border:1px solid rgba(158,208,138,.35);border-radius:14px;background:rgba(158,208,138,.07);display:flex;flex-direction:column;gap:3px;font-size:14px;color:var(--muted)}
+.basenote b{font:700 18px/1.2 "Bricolage Grotesque",sans-serif;color:var(--mint)}
 .basenote a{color:var(--mint)}
 @media (max-width:760px){
   header.top{position:sticky!important}
@@ -258,12 +256,12 @@ body[data-view="base"] .view[data-view="fresh"]{margin-top:10px}
   .view[data-view="cook"] .hero h1{font-size:32px}
   .view[data-view="cook"] .hero p{font-size:15.5px}
   .view[data-view="cook"] .chips{display:none}
-  .bottomnav{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:30;background:rgba(13,11,31,.93);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-top:1px solid var(--line);padding:6px 4px calc(6px + env(safe-area-inset-bottom))}
+  .bottomnav{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:30;background:rgba(13,9,8,.93);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-top:1px solid var(--line);padding:6px 4px calc(6px + env(safe-area-inset-bottom))}
   .bottomnav::before{content:"";position:absolute;left:0;right:0;top:-1px;height:2px;background:linear-gradient(90deg,transparent,var(--pink) 25%,var(--violet) 55%,var(--mint) 80%,transparent);opacity:.6}
-  .bottomnav a{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;padding:6px 0;color:var(--muted);text-decoration:none;font-weight:800;font-size:12px}
-  .bottomnav a.on{color:var(--pink);text-shadow:0 0 8px rgba(255,61,139,.5)}
+  .bottomnav a{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;padding:6px 0;color:var(--muted);text-decoration:none;font-weight:600;font-size:12px}
+  .bottomnav a.on{color:var(--pink);}
   .bottomnav svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-  .bottomnav a.on svg{filter:drop-shadow(0 0 4px rgba(255,61,139,.6))}
+  .bottomnav a.on svg{filter:drop-shadow(0 0 4px rgba(255,106,51,.6))}
   body{padding-bottom:74px}
 }
 @media (max-width:370px){.logo b{font-size:26px;letter-spacing:.04em}.logo small{display:none}}
@@ -275,34 +273,34 @@ body[data-view="base"] .view[data-view="fresh"]{margin-top:10px}
 @media (max-width:760px){.bar .themebtn{width:32px;height:32px}}
 
 /* The Kitchen in daylight (28 Nov 2026): cream counters, the same neon signs, darker so they read on white. */
-:root[data-theme="light"]{--bg:#f5f0fa;--card:#ffffff;--raised:#f0eaf9;--line:rgba(60,30,120,.14);--line2:rgba(60,30,120,.26);
-  --text:#2a2340;--muted:#4b4270;--head:#3b2a7a;--pink:#b80f50;--pink-ink:#ffffff;--mint:#076349;--mint-ink:#ffffff;--violet:#6447d6;--warn:#8a5000;--bad:#c62828;color-scheme:light}
-:root[data-theme="light"] body{background-image:radial-gradient(50% 35% at 85% -5%,rgba(255,61,139,.12),transparent 70%),radial-gradient(45% 30% at 0% 100%,rgba(62,240,193,.12),transparent 70%)}
-:root[data-theme="light"] body::before{background:linear-gradient(180deg,rgba(245,240,250,.86),rgba(245,240,250,.92) 45%,rgba(245,240,250,.97) 85%),url("/assets/kitchen-wide.webp") center 30%/cover no-repeat;filter:grayscale(1)}
-@media (max-aspect-ratio:4/5){:root[data-theme="light"] body::before{background:linear-gradient(180deg,rgba(245,240,250,.8),rgba(245,240,250,.9) 45%,rgba(245,240,250,.97) 85%),url("/assets/kitchen-tall.webp") 60% 20%/cover no-repeat}}
+:root[data-theme="light"]{--bg:#e6ebec;--card:#ffffff;--raised:#f1f4f4;--line:rgba(20,25,27,.14);--line2:rgba(20,25,27,.26);
+  --text:#14191b;--muted:#445054;--head:#14191b;--pink:#b5300f;--pink-ink:#ffffff;--mint:#2c6322;--mint-ink:#ffffff;--violet:#7a5a1e;--warn:#8a5000;--bad:#c62828;color-scheme:light}
+:root[data-theme="light"] body{background-image:radial-gradient(50% 35% at 85% -5%,rgba(255,106,51,.12),transparent 70%),radial-gradient(45% 30% at 0% 100%,rgba(158,208,138,.12),transparent 70%)}
+:root[data-theme="light"] body::before{background:linear-gradient(180deg,rgba(230,235,236,.86),rgba(230,235,236,.92) 45%,rgba(230,235,236,.97) 85%),url("/assets/night-wide.webp") center 30%/cover no-repeat;filter:grayscale(1)}
+@media (max-aspect-ratio:4/5){:root[data-theme="light"] body::before{background:linear-gradient(180deg,rgba(230,235,236,.8),rgba(230,235,236,.9) 45%,rgba(230,235,236,.97) 85%),url("/assets/night-tall.webp") 60% 20%/cover no-repeat}}
 :root[data-theme="light"] .card,:root[data-theme="light"] .tok{background:linear-gradient(115deg,rgba(255,255,255,0) 30%,rgba(255,255,255,.6) 46%,rgba(255,255,255,0) 60%),repeating-linear-gradient(90deg,rgba(0,0,0,.012) 0 1px,rgba(255,255,255,.3) 1px 3px),linear-gradient(180deg,#fdfdfe,#f1f2f6 55%,#e9ebf0)!important;
-  border:1px solid rgba(40,30,80,.13)!important;box-shadow:inset 0 1px 0 #fff,0 10px 28px -12px rgba(60,30,120,.22)}
-:root[data-theme="light"] .card input[type=text],:root[data-theme="light"] .card select{background:#fff;border-color:rgba(40,30,80,.2)}
+  border:1px solid rgba(20,25,27,.13)!important;box-shadow:inset 0 1px 0 #fff,0 10px 28px -12px rgba(20,25,27,.22)}
+:root[data-theme="light"] .card input[type=text],:root[data-theme="light"] .card select{background:#fff;border-color:rgba(20,25,27,.2)}
 :root[data-theme="light"] .chainpick button{background:rgba(255,255,255,.85)}
-:root[data-theme="light"] header.top{background:rgba(245,240,250,.86)}
-:root[data-theme="light"] .logo svg{filter:drop-shadow(0 0 4px rgba(255,61,139,.35))}
-:root[data-theme="light"] .logo b{color:var(--pink);text-shadow:0 0 10px rgba(255,61,139,.3)}
-:root[data-theme="light"] .logo b i{color:var(--mint);text-shadow:0 0 8px rgba(62,240,193,.35)}
-:root[data-theme="light"] .sign .board{background:rgba(255,255,255,.75);box-shadow:0 0 10px rgba(255,61,139,.35),inset 0 0 8px rgba(255,61,139,.2)}
-:root[data-theme="light"] .sign .we{text-shadow:0 0 8px rgba(62,240,193,.4)}
-:root[data-theme="light"] .sign .open{text-shadow:0 0 10px rgba(255,61,139,.4)}
-:root[data-theme="light"] .sign.off .board{border-color:#c4bcdf}
-:root[data-theme="light"] .sign.off .we,:root[data-theme="light"] .sign.off .open{color:#a59cc6;text-shadow:none}
-:root[data-theme="light"] .hero h1 .glow{text-shadow:0 0 14px rgba(255,61,139,.25)}
-:root[data-theme="light"] .ticket .tk,:root[data-theme="light"] .served h3{text-shadow:none}
-:root[data-theme="light"] .appmenu{background:#fff;box-shadow:0 24px 50px -16px rgba(60,30,120,.3)}
-@media (max-width:760px){:root[data-theme="light"] .bottomnav{background:rgba(245,240,250,.95)}:root[data-theme="light"] .bottomnav a.on{text-shadow:none}}
+:root[data-theme="light"] header.top{background:rgba(230,235,236,.86)}
+:root[data-theme="light"] .logo svg{filter:drop-shadow(0 0 4px rgba(255,106,51,.35))}
+:root[data-theme="light"] .logo b{color:var(--pink);}
+:root[data-theme="light"] .sign .board{background:rgba(255,255,255,.75);box-shadow:0 0 10px rgba(255,106,51,.35),inset 0 0 8px rgba(255,106,51,.2)}
+:root[data-theme="light"] .sign .we{}
+:root[data-theme="light"] .sign .open{}
+:root[data-theme="light"] .sign.off .board{border-color:#b9c3c6}
+:root[data-theme="light"] .sign.off .we,:root[data-theme="light"] .sign.off .open{color:#7d898d;}
+:root[data-theme="light"] .hero h1 .glow{}
+:root[data-theme="light"] .ticket .tk,:root[data-theme="light"] .served h3{}
+:root[data-theme="light"] .appmenu{background:#fff;box-shadow:0 24px 50px -16px rgba(20,25,27,.3)}
+@media (max-width:760px){:root[data-theme="light"] .bottomnav{background:rgba(230,235,236,.95)}:root[data-theme="light"] .bottomnav a.on{}}
 </style>
+<link rel="stylesheet" href="/look.css?v=7">
 </head>
 <body>
 <header class="top"><div class="wrap bar">
   <div class="kbrand">
-  <button type="button" class="logo" id="brandBtn" aria-expanded="false" aria-haspopup="menu" aria-controls="appMenu" aria-label="The Kitchen: Cook up your own token. Menu"><img src="/assets/kitchen-mark.svg?v=2" alt="" class="kmark"><div><b><i>The</i> Kitchen</b> <small>Cook up your own token</small></div><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path class="mopen" d="M4 7h16M4 12h16M4 17h16"/><path class="mshut" d="M6 6l12 12M18 6 6 18"/></svg></button>
+  <button type="button" class="logo" id="brandBtn" aria-expanded="false" aria-haspopup="menu" aria-controls="appMenu" aria-label="The Kitchen: Cook up your own token. Menu"><img src="/assets/kitchen-mark.svg?v=3" alt="" class="kmark"><div><b>the kitchen</b></div><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path class="mopen" d="M4 7h16M4 12h16M4 17h16"/><path class="mshut" d="M6 6l12 12M18 6 6 18"/></svg></button>
   <div class="appmenu" id="appMenu" role="menu" hidden>
     <div class="mgrp"><b>The Kitchen</b><a href="/">Home</a><a href="#cook">Cook a token</a><a href="#fresh">Fresh tokens</a><a class="only-bdag" href="/promo/">New Year promo: up to 30 REEF</a><a href="#how">How it works</a><a href="#base">Cook on Base (Uniswap, ETH)</a><a href="https://github.com/undercurrent-works/reef-dex-site/tree/main/contracts/contracts/kitchen" target="_blank" rel="noopener">Contract source</a></div>
     <div class="mgrp"><b>Tokens</b><a href="/cooked/">The original COOKED</a><a href="/profile/">Token profiles &amp; takeovers</a><a href="https://reefdex.fyi/token/" target="_blank" rel="noopener">Token safety reports</a><a href="https://reefdex.fyi/reefguard/" target="_blank" rel="noopener">ReefGuard: bug bounties in SHARK</a></div>
@@ -319,9 +317,9 @@ body[data-view="base"] .view[data-view="fresh"]{margin-top:10px}
   <div class="basenote only-base"><b>Also cooking on Base</b><span>Same Kitchen, on Base: your token's pool goes on Uniswap and you pay in ETH. For BlockDAG (chain 1404) and Reef, use the <a href="#cook">Cook</a> tab.</span></div>
   <div class="hero">
     <div>
-    <h1>Cook up your <span class="glow">own token.</span></h1>
-    <p>Name it, set the supply, press Cook. Your token and its own <span class="c-dex">Reef</span> pool are made in one transaction, and the starting liquidity is locked forever. No code.</p>
-    <div class="chips"><span class="chip">Served on <b class="c-dex">Reef</b> from block one</span><span class="chip">Starting liquidity locked forever</span><span class="chip">No owner · no tax · no mint</span></div>
+    <h1>One transaction. <span class="glow">Your token on <span class="c-dex">Reef</span>.</span></h1>
+    <p>Fill in the order and check the ticket. Your token and its own <span class="c-dex">Reef</span> pool are made together, and the starting liquidity is locked forever.</p>
+    <p class="nots">No owner. No tax. No mint. No code.</p>
     </div>
     <div class="sign off" id="sign" role="img" aria-label="Opening soon">
       <div class="board"><span class="we" id="signWe">Sorry,</span><span class="open" id="signOpen">CLOSED</span><span class="sub" id="signSub">checking the kitchen…</span></div>
@@ -329,7 +327,7 @@ body[data-view="base"] .view[data-view="fresh"]{margin-top:10px}
   </div>
 
   <a class="promo only-bdag" id="promo" href="/promo/">
-    <span class="pt">🎉 New Year promo</span>
+    <span class="pt">New Year promo</span>
     <span class="pb">Cook a token by 31 Jan and earn <b>up to 30 REEF</b> back if people pick it up: 15 after a week, 15 more after two. The rules are easier now.</span>
     <span class="pl"><b id="promoLeft">5,000</b> REEF left in the pot · rules and live list →</span>
   </a>
@@ -379,7 +377,7 @@ body[data-view="base"] .view[data-view="fresh"]{margin-top:10px}
 
   <section id="servedBox" class="hide">
     <div class="card served">
-      <h3>Order up! 🔥</h3>
+      <h3>Order up!</h3>
       <p style="margin:6px 0 0" id="servedLine"></p>
       <div class="addr"><code id="servedAddr"></code><button class="small-btn" id="copyAddr" type="button">Copy</button><button class="small-btn" id="watchBtn" type="button">Add to wallet</button></div>
       <ol class="next">
@@ -423,7 +421,7 @@ body[data-view="base"] .view[data-view="fresh"]{margin-top:10px}
   </div>
   <div class="view" data-view="how">
   <section id="how">
-    <h2>How it works</h2>
+    <h2>Name it. Supply it. Cook it.</h2>
     <p class="sub">One transaction, one contract, nothing hidden.</p>
     <div class="how">
       <div class="card"><h3>1. Order</h3><p>Pick a name, a ticker and a supply, how much goes into the pool and how much <span class="c-coin">BDAG</span> to pair it with. That sets the starting price, shown before you confirm.</p></div>
@@ -843,6 +841,18 @@ const LOGO_API = "https://logos.reefdex.fyi"; // token logos for chain 1404 (ben
   if (new URLSearchParams(location.search).get("chain") === "base") history.replaceState(null, "", location.pathname + "#base");
   try { localStorage.removeItem("kitchen-chain"); } catch (e) {}
   window.kitchenUseChain = (k) => useChain(CHAINS[k] && CHAINS[k].factory ? k : "bdag", true);
+  // The order ticket on the home page hands over what was typed there (30 Dec 2026). It only fills the boxes: every
+  // check below still runs, and nothing is sent until the wallet confirms.
+  (function () {
+    const p = new URLSearchParams(location.search), nm = p.get("name"), sy = p.get("sym"), su = p.get("sup");
+    if (nm === null && sy === null && su === null) return;
+    if (nm) $("fName").value = nm.trim().slice(0, 40);
+    if (sy) $("fSym").value = sy.trim().toUpperCase().slice(0, 11);
+    if (su) { const [n] = parseSupply(su); $("fSup").value = n !== null ? fmtInt(n) : su.slice(0, 24); }
+    ["name", "sym", "sup"].forEach((x) => p.delete(x));
+    history.replaceState(null, "", location.pathname + (p.size ? "?" + p : "") + location.hash);
+    window.addEventListener("load", () => $("cook").scrollIntoView());
+  })();
   useChain(location.hash === "#base" ? "base" : "bdag", true);
   load(); setInterval(load, 30000);
 })();
@@ -962,7 +972,7 @@ const LOGO_API = "https://logos.reefdex.fyi"; // token logos for chain 1404 (ben
     btn.innerHTML = light ? MOON : SUN;
     btn.setAttribute("aria-label", light ? "Switch to dark mode" : "Switch to light mode");
     btn.title = light ? "Dark mode" : "Light mode";
-    var m = document.querySelector('meta[name="theme-color"]'); if (m) m.content = light ? "#f5f0fa" : "#0d0b1f";
+    var m = document.querySelector('meta[name="theme-color"]'); if (m) m.content = light ? "#e6ebec" : "#0b0b0c";
   }
   btn.addEventListener("click", function () {
     var next = now() === "light" ? "dark" : "light";
