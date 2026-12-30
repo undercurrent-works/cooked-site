@@ -18,6 +18,9 @@
 <meta name="twitter:image" content="https://cookedmeme.fyi/assets/kitchen-og.jpg?v=5">
 <meta name="theme-color" content="#0c0d10">
 <link rel="icon" href="/assets/kitchen-mini.svg?v=1" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="192x192" href="/assets/favicon-192.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Instrument+Sans:wght@400;500;600&family=Oleo+Script:wght@700&family=Barlow+Condensed:wght@500;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
 <script src="/assets/vendor/ethers-6.17.0.umd.min.js"></script>
@@ -295,7 +298,7 @@ body[data-view="base"] .view[data-view="fresh"]{margin-top:10px}
 :root[data-theme="light"] .appmenu{background:#fff;box-shadow:0 24px 50px -16px rgba(20,25,27,.3)}
 @media (max-width:760px){:root[data-theme="light"] .bottomnav{background:rgba(230,235,236,.95)}:root[data-theme="light"] .bottomnav a.on{}}
 </style>
-<link rel="stylesheet" href="/look.css?v=9">
+<link rel="stylesheet" href="/look.css?v=10">
 </head>
 <body>
 <header class="top"><div class="wrap bar">
@@ -310,6 +313,7 @@ body[data-view="base"] .view[data-view="fresh"]{margin-top:10px}
   </div>
   <nav class="vtabs" aria-label="Sections"><a data-v="cook" href="#cook">Cook</a><a data-v="fresh" href="#fresh">Fresh tokens</a><a data-v="base" href="#base">On Base</a><a data-v="how" href="#how">How it works</a></nav>
   <button class="themebtn" id="themeBtn" type="button" aria-label="Switch theme"></button>
+  <button class="topwallet" id="topWallet" type="button"><i aria-hidden="true"></i><span class="twl" id="twLong">Connect wallet</span><span class="tws" id="twShort" aria-hidden="true">Connect</span></button>
 </div></header>
 
 <main class="wrap">
@@ -632,6 +636,7 @@ const LOGO_API = "https://logos.reefdex.fyi"; // token logos for chain 1404 (ben
   function render() {
     const f = form();
     $("btnConnect").classList.toggle("hide", !!account);
+    topWallet();
     $("btnSwitch").classList.toggle("hide", !account || onChain);
     $("btnWho").classList.toggle("hide", !account); if (account) $("btnWho").textContent = `Connected: ${short(account)}`;
     $("btnCook").classList.toggle("hide", !account || !onChain);
@@ -640,9 +645,24 @@ const LOGO_API = "https://logos.reefdex.fyi"; // token logos for chain 1404 (ben
     $("btnCook").textContent = !CFG.factory ? "The Kitchen opens soon" : busy ? "Cooking…" : total ? `Cook and serve for ${total}` : "Cook and serve";
     $("btnCook").disabled = !CFG.factory || busy || !f.ok || !$("ack").checked || fee === null;
   }
-  async function connect() {
+  // The button in the top bar (30 Dec 2026): connect, fix the network, or see the wallet and disconnect.
+  function topWallet(note) {
+    const b = $("topWallet"), wrong = !!account && !onChain, a = account ? short(account) : "";
+    b.className = "topwallet" + (account ? (wrong ? " wrong" : " on") : "");
+    $("twLong").textContent = note || (wrong ? "Wrong network" : a || "Connect wallet");
+    $("twShort").textContent = note || (wrong ? "Switch" : account ? "…" + account.slice(-4) : "Connect");
+    b.setAttribute("aria-label", wrong ? `Switch to ${CFG.chainName}` : account ? `Your wallet, ${a}` : "Connect wallet");
+  }
+  async function topPress() {
+    if (account) return onChain ? WALLET.account() : switchNet();
+    await connect();
+    if (!account && $("msg").textContent && !/cancelled/i.test($("msg").textContent)) { topWallet("Try again"); setTimeout(() => topWallet(), 4000); }
+  }
+  // quiet: a returning visitor whose wallet still allows this site. Never opens a window.
+  async function connect(quiet) {
     try {
-      const accs = await WALLET.request({ method: "eth_requestAccounts" });
+      const accs = await WALLET.request({ method: quiet === true ? "eth_accounts" : "eth_requestAccounts" });
+      if (!accs || !accs.length) return;
       account = ethers.getAddress(accs[0]); wallet = new ethers.BrowserProvider(WALLET);
       if (!listening) {
         WALLET.on("accountsChanged", (a) => { account = a && a.length ? ethers.getAddress(a[0]) : null; checkNet(); });
@@ -650,7 +670,7 @@ const LOGO_API = "https://logos.reefdex.fyi"; // token logos for chain 1404 (ben
         listening = true;
       }
       await checkNet();
-    } catch (e) { msg(errText(e), "err"); }
+    } catch (e) { if (quiet !== true) msg(errText(e), "err"); }
   }
   async function checkNet() {
     onChain = false; signer = null;
@@ -808,7 +828,7 @@ const LOGO_API = "https://logos.reefdex.fyi"; // token logos for chain 1404 (ben
   $("fLiq").addEventListener("blur", () => { const s = $("fLiq").value.replace(/[,\s_]/g, ""); if (/^\d+$/.test(s)) { $("fLiq").value = fmtInt(BigInt(s)); render(); } });
   $("fSup").addEventListener("blur", () => { const [n] = parseSupply($("fSup").value); if (n !== null) { $("fSup").value = fmtInt(n); render(); } });
   $("ack").addEventListener("change", render);
-  $("btnConnect").onclick = connect; $("btnSwitch").onclick = switchNet; $("btnWho").onclick = () => WALLET.account(); $("btnCook").onclick = cook;
+  $("btnConnect").onclick = connect; $("topWallet").onclick = () => topPress().catch(() => {}); $("btnSwitch").onclick = switchNet; $("btnWho").onclick = () => WALLET.account(); $("btnCook").onclick = cook;
 
   // ---------- which chain to launch on ----------
   function useChain(key, remember) {
@@ -855,6 +875,7 @@ const LOGO_API = "https://logos.reefdex.fyi"; // token logos for chain 1404 (ben
   })();
   useChain(location.hash === "#base" ? "base" : "bdag", true);
   load(); setInterval(load, 30000);
+  connect(true);
 })();
 </script>
 <script>
