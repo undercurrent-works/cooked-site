@@ -82,7 +82,7 @@ div.ticket hr{border-top:2px dashed var(--line2)}
 div.ticket .total{color:#b5300f;font-weight:500}
 div.ticket .tk{display:block;margin:0;padding:0;background:none;border:0;border-radius:0;color:var(--ink);overflow:visible}
 div.ticket .tk::before{display:none}
-main h1,main h2,.card h2,.served h3,.hero h1{color:var(--title)}
+h1,h2,main h1,main h2,.wrap h1,.wrap h2,.card h2,.served h3,.hero h1{color:var(--title)}
 .hero h1 .glow{color:var(--pink)}
 .tok .tk,.basenote b,.tk .lead b{color:var(--head)}
 @media (max-width:520px){header.kh a.kcta{display:none}}
