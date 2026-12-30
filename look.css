@@ -17,9 +17,9 @@ body::before,body:has(#sign)::before{background:linear-gradient(180deg,rgba(13,9
 /* ---- the header, with the ticket rail under it ---- */
 header.kh,header.top{background:rgba(18,12,9,.92)!important;border-bottom:0!important}
 header.kh::before,header.top::before{display:none!important}
-header.kh::after,header.top::after{content:"";display:block;height:12px;background:var(--steel);box-shadow:0 6px 12px rgba(0,0,0,.5)}
+header.kh::after,header.top::after{content:"";display:block;height:4px;background:var(--steel);box-shadow:0 3px 8px rgba(0,0,0,.45)}
 :root[data-theme="light"] header.kh,:root[data-theme="light"] header.top{background:#14191b!important}
-:root[data-theme="light"] header.kh::after,:root[data-theme="light"] header.top::after{box-shadow:0 6px 10px rgba(28,40,44,.28)}
+:root[data-theme="light"] header.kh::after,:root[data-theme="light"] header.top::after{box-shadow:0 3px 7px rgba(28,40,44,.25)}
 header.kh .wrap,header.top .bar{max-width:1120px;padding-top:11px;padding-bottom:11px}
 /* the header stays dark by day too, so its text keeps the night colours */
 :root[data-theme="light"] :is(header.kh,header.top){--text:#fff;--muted:#c3cccf;--head:#fff;--line2:rgba(255,255,255,.24)}
@@ -54,8 +54,8 @@ a.kcta{border-radius:10px;padding:9px 15px;font-weight:600}
 .menu .ic{display:none}
 
 /* ---- order tickets ---- */
-.rail{height:16px;background:var(--steel);box-shadow:0 7px 12px rgba(0,0,0,.45);position:relative;z-index:1}
-:root[data-theme="light"] .rail{box-shadow:0 7px 12px rgba(28,40,44,.28)}
+.trail{height:7px;background:var(--steel);box-shadow:0 7px 12px rgba(0,0,0,.45);position:relative;z-index:1}
+:root[data-theme="light"] .trail{box-shadow:0 7px 12px rgba(28,40,44,.28)}
 .hang{filter:drop-shadow(0 10px 10px rgba(0,0,0,.42));transform-origin:50% 0;transition:transform .25s}
 :root[data-theme="light"] .hang{filter:drop-shadow(0 9px 9px rgba(28,40,44,.24))}
 .paper{--text:var(--ink);--muted:var(--ink2);--head:var(--ink);--line2:rgba(60,44,36,.4);display:block;background:var(--paper);color:var(--ink);font-family:"DM Mono",ui-monospace,monospace;
@@ -85,3 +85,6 @@ h2,.ticket h2,.card h2,.served h3,.hero h1{color:var(--head)}
 .hero h1 .glow{color:var(--pink)}
 .tok .tk,.basenote b,.tk .lead b{color:var(--head)}
 @media (max-width:520px){header.kh a.kcta{display:none}}
+/* .tk is the price scroller; inside a token card it's only the token's name */
+.tok .tk{display:block;margin:0;padding:0;background:none;border:0;border-radius:0;overflow:hidden;text-overflow:ellipsis}
+.tok .tk::before{display:none}

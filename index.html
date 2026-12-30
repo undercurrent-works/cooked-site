@@ -101,7 +101,7 @@ main.wrap{background:linear-gradient(180deg,transparent 640px,var(--bg) 860px);m
 @media (max-width:480px){.race a.row{grid-template-columns:28px 38px minmax(0,1fr) auto;gap:10px;padding:10px 12px}.race .rk{font-size:20px}.race img,.race .ph{width:38px;height:38px}.race .tk{font-size:17px}.race .sc b{font-size:19px}}
 /* fresh tickets on the rail */
 .hrow{display:flex;justify-content:space-between;align-items:baseline;gap:14px;flex-wrap:wrap}.hrow a{font-weight:600}
-#oven .rail{margin:0 calc(50% - 50vw)}
+#oven .trail{margin:0 calc(50% - 50vw)}
 .fresh{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 22px}
 .fresh .hang{display:block;margin:-6px 0 20px;text-decoration:none;min-width:0}
 .fresh .hang:hover{transform:rotate(0deg) translateY(4px)!important}
@@ -152,7 +152,7 @@ footer a{color:var(--muted)}
 .netline a{margin-left:6px;white-space:nowrap;color:var(--link);font-weight:600;text-decoration:none}
 </style>
 <link rel="stylesheet" href="/kit.css?v=4">
-<link rel="stylesheet" href="/look.css?v=1">
+<link rel="stylesheet" href="/look.css?v=2">
 </head>
 <body>
 <header class="kh"><div class="wrap">
@@ -194,7 +194,7 @@ footer a{color:var(--muted)}
   <section id="oven">
     <div class="hrow"><h2>Fresh out of the oven</h2><a href="/cook/#fresh">See all <span id="nCooked"></span></a></div>
     <p class="sub">The newest tokens from the Kitchen. Same name as another token? Always check the address.</p>
-    <div class="rail" aria-hidden="true"></div>
+    <div class="trail" aria-hidden="true"></div>
     <div class="fresh" id="freshList"><p class="empty">Loading…</p></div>
   </section>
 
