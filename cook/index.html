@@ -151,7 +151,7 @@ input[type=range]{width:100%;accent-color:var(--pink)}
 .total{font-weight:600;color:var(--mint)}
 .field{margin:0 0 14px}
 .hint{font-size:13px;color:var(--muted);margin-top:4px;min-height:1.2em}
-.hint.bad{color:var(--bad)} .hint.ok{color:var(--mint)} .hint.warn{color:#ffc46b}
+.hint.bad{color:var(--bad)} .hint.ok{color:var(--mint)} .hint.warn{color:#ffc46b} :root[data-theme="light"] .hint.warn{color:#8a4b00}
 /* Starting-share quick picks (Dec 2026): how much of the supply the creator keeps. */
 .keeps{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:8px;font-size:13px;color:var(--muted)}
 .keeps button{border:1px solid var(--line2);background:transparent;color:var(--text);border-radius:999px;padding:4px 11px;font:600 13px "Instrument Sans",sans-serif;cursor:pointer}
@@ -487,9 +487,10 @@ const LOGO_API = "https://logos.reefdex.fyi"; // token logos for chain 1404 (ben
   const $ = (id) => document.getElementById(id);
   const ABI = ["function cook(string,string,uint256,uint256) payable returns (address,address)", "function fee() view returns (uint256)", "function minLiquidity() view returns (uint256)",
     "function tokenCount() view returns (uint256)", "function latest(uint256,uint256) view returns (address[])", "function isReserved(string) view returns (bool)", "function pairOf(address) view returns (address)",
-    "event TokenServed(address indexed token, address indexed creator, address indexed pair, string name, string symbol, uint256 supply, uint256 poolTokens, uint256 poolBDAG)"];
+    "event TokenServed(address indexed token, address indexed creator, address indexed pair, string name, string symbol, uint256 supply, uint256 poolTokens, uint256 poolBDAG)",
+    ...["ReservedSymbol", "BadSymbol", "BadName", "BadSupply", "BadPoolShare", "NotEnoughBDAG", "NotEnoughETH", "TransferFailed"].map((x) => `error ${x}()`)]; // named, so the page can say which rule it was
   const TOKEN_ABI = ["function name() view returns (string)", "function symbol() view returns (string)", "function totalSupply() view returns (uint256)"];
-  let ro = null, wallet = null, signer = null, account = null, onChain = false, busy = false, fee = null, minLiq = 10000n * 10n ** 18n, listening = false, loadSeq = 0;
+  let ro = null, wallet = null, signer = null, account = null, onChain = false, busy = false, fee = null, minLiq = 10000n * 10n ** 18n, listening = false, loadSeq = 0, bal = null;
   const esc = (t) => String(t).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const short = (a) => a.slice(0, 6) + "…" + a.slice(-4);
   const fmtInt = (n) => BigInt(n).toLocaleString("en-US");
@@ -547,12 +548,14 @@ const LOGO_API = "https://logos.reefdex.fyi"; // token logos for chain 1404 (ben
   }
   const fmtNum = (x) => !isFinite(x) || x === 0 ? "–" : x >= 1 ? x.toLocaleString("en-US", { maximumFractionDigits: 2 }) : x.toLocaleString("en-US", { maximumSignificantDigits: 3, maximumFractionDigits: 20 });
   const coinAmt = (wei) => { const x = Number(ethers.formatEther(wei)); return x >= 1 ? x.toLocaleString("en-US", { maximumFractionDigits: 4 }) : String(x); };
+  const coins = (wei) => (wei > 0n ? fmtNum(Number(ethers.formatEther(wei))) : "0") + " " + CFG.coin;
   function form() {
     const name = $("fName").value, sym = $("fSym").value.trim();
     const [nOk, nMsg] = checkName(name), [sOk, sMsg] = checkSym(sym), [sup, supMsg] = parseSupply($("fSup").value);
     const pct = BigInt($("fPct").value), [liq, liqMsg] = parseBDAG($("fLiq").value);
     const hint = (id, ok, text) => { $(id).textContent = text; $(id).className = "hint " + (text ? (ok ? "ok" : "bad") : ""); };
     hint("hName", nOk, nMsg); hint("hSym", sOk, sMsg); hint("hSup", sup !== null, supMsg); hint("hLiq", liq !== null, liqMsg);
+    if (liq !== null && fee !== null && bal !== null && bal <= liq + fee) { $("hLiq").textContent = `Your wallet has ${coins(bal)}. This order needs ${coins(liq + fee)}, plus a little for gas.`; $("hLiq").className = "hint warn"; }
     const dup = nOk || sOk ? taken(sOk ? sym : "", nOk ? name : "") : null;
     if (dup) { const h = $(dup.by === "ticker" ? "hSym" : "hName"), a = String(dup.p.token);
       h.className = "hint warn"; h.textContent = `A token with this ${dup.by} already trades on Reef: ${dup.p.symbol} (${a.slice(0, 6)}…${a.slice(-4)}). Buyers may think yours is a copy, so a different ${dup.by} is safer.`; }
@@ -599,7 +602,7 @@ const LOGO_API = "https://logos.reefdex.fyi"; // token logos for chain 1404 (ben
       const list = n ? await f.latest(0, 12) : [];
       if (seq !== loadSeq) return;
       fee = fe; minLiq = ml;
-      setState("Open", "ok");
+      setState("Open", "ok"); readBal();
       renderFresh(list);
     } catch (e) { if (seq === loadSeq) setState("Can't read the Kitchen", "bad"); }
     render();
@@ -676,7 +679,7 @@ const LOGO_API = "https://logos.reefdex.fyi"; // token logos for chain 1404 (ben
     onChain = false; signer = null;
     if (account && wallet) { try { onChain = Number((await wallet.getNetwork()).chainId) === CFG.chainId; } catch (e) {} }
     if (onChain) signer = await wallet.getSigner(account);
-    render();
+    render(); readBal();
   }
   async function switchNet() {
     const hex = "0x" + CFG.chainId.toString(16);
@@ -691,22 +694,32 @@ const LOGO_API = "https://logos.reefdex.fyi"; // token logos for chain 1404 (ben
   function errText(e) {
     if (e && (e.code === "ACTION_REJECTED" || e.code === 4001)) return "Request cancelled in your wallet.";
     const m = (e && (e.reason || e.shortMessage || (e.info && e.info.error && e.info.error.message) || e.message)) || "Something went wrong.";
-    if (/insufficient funds/i.test(m)) return `Not enough ${CFG.coin} for the fee, the starting liquidity and gas.`;
+    // ethers turns "insufficient funds" on a test run into "missing revert data", and keeps the node's own words here:
+    const node = String((e && e.info && e.info.error && e.info.error.message) || "");
+    if (/insufficient (funds|balance)/i.test(m + node)) return `Not enough ${CFG.coin} for the fee, the starting liquidity and gas.`;
     const map = { ReservedSymbol: "That ticker is reserved.", BadSymbol: "That ticker isn't allowed.", BadName: "That name isn't allowed.", BadSupply: "That supply isn't allowed.", BadPoolShare: "The pool share must be 10% to 100%.", NotEnoughBDAG: "The fee or the minimum liquidity changed. Reload the page and try again.", NotEnoughETH: "The fee or the minimum liquidity changed. Reload the page and try again." };
     for (const k in map) if (m.includes(k)) return map[k];
+    if (/missing revert data|could not coalesce|unknown custom error/i.test(m)) return `${CFG.chainName} turned this down without giving a reason. Nothing was sent and nothing was charged. Wait a minute and try again, or try a smaller starting liquidity.`;
     return m.replace(/^execution reverted:?\s*/i, "");
+  }
+  // What this wallet holds, so the form can say "not enough" before anyone presses the button.
+  async function readBal() {
+    const who = account; if (!who || !ro) { bal = null; return null; }
+    try { const b = await ro.getBalance(who); if (who === account) { bal = b; render(); } return b; } catch (e) { return null; }
   }
   async function cook() {
     const f = form();
     if (!f.ok || busy) return;
-    busy = true; render();
+    busy = true; msg("Checking your order…"); render();
     try {
       const k = new ethers.Contract(CFG.factory, ABI, signer);
       if (Number((await wallet.getNetwork()).chainId) !== CFG.chainId) throw new Error(`Your wallet isn't on ${CFG.chainName}. Switch network and try again.`);
       if (await new ethers.Contract(CFG.factory, ABI, ro).isReserved(f.sym)) throw new Error("ReservedSymbol");
-      fee = await k.fee();
-      const value = fee + f.liq;
-      await k.cook.staticCall(f.name, f.sym, f.sup, f.pct, { value });
+      const kr = new ethers.Contract(CFG.factory, ABI, ro); // test it on our own connection first: wallets often hide the reason
+      fee = await kr.fee();
+      const value = fee + f.liq, have = await readBal();
+      if (have !== null && have <= value) throw new Error(`Your wallet has ${coins(have)}. This order needs ${coins(value)}, plus a little for gas. Lower the starting liquidity or add ${CFG.coin}. Nothing was sent.`);
+      await kr.cook.staticCall(f.name, f.sym, f.sup, f.pct, { value, from: account });
       msg(`Confirm in your wallet: ${fmtNum(Number(ethers.formatEther(value)))} ${CFG.coin} in total…`);
       const tx = await k.cook(f.name, f.sym, f.sup, f.pct, { value });
       msg(`Cooking… <a href="${CFG.explorer}/tx/${tx.hash}" target="_blank" rel="noopener">View transaction</a>`);
@@ -843,7 +856,7 @@ const LOGO_API = "https://logos.reefdex.fyi"; // token logos for chain 1404 (ben
     document.querySelectorAll(".c-coin").forEach((e) => (e.textContent = c.coin));
     document.querySelectorAll(".c-treasury").forEach((e) => (e.textContent = c.treasury));
     if (changed) {
-      ro = null; fee = null; minLiq = 0n;
+      ro = null; fee = null; bal = null; minLiq = 0n;
       $("fLiq").value = c.liqDefault;
       $("servedBox").classList.add("hide"); msg("");
       $("freshList").innerHTML = '<p class="empty">Loading…</p>';
