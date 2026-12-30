@@ -56,8 +56,8 @@ h2{font:700 clamp(30px,4.6vw,40px)/1.15 "Oleo Script",cursive;margin:0 0 6px;col
 .wrap{max-width:1120px}
 body:has(#order)::before{background:linear-gradient(90deg,rgba(13,9,8,.60),rgba(13,9,8,.30) 45%,rgba(13,9,8,.05) 70%),linear-gradient(180deg,rgba(13,9,8,.30),rgba(13,9,8,.20) 45%,rgba(13,9,8,.90) 84%,var(--bg)),url("/assets/night-wide.webp") center 38%/cover no-repeat!important}
 @media (max-width:760px),(max-aspect-ratio:4/5){body:has(#order)::before{background:linear-gradient(180deg,rgba(13,9,8,.60),rgba(13,9,8,.66) 50%,rgba(13,9,8,.93) 88%),url("/assets/night-tall.webp") 60% 20%/cover no-repeat!important}}
-main.wrap{background:linear-gradient(180deg,transparent 640px,var(--bg) 860px);max-width:none;padding:0 max(16px,calc((100% - 1088px)/2))}
-:root[data-theme="light"] main.wrap{background:none}
+body main.wrap{background:linear-gradient(180deg,transparent 640px,var(--bg) 860px);max-width:none;padding:0 max(16px,calc((100% - 1088px)/2))}
+:root[data-theme="light"] body main.wrap{background:none}
 :root[data-theme="light"] body:has(#order)::before{background:linear-gradient(#dbe2e3 2px,transparent 2px) 0 0/104px 52px,linear-gradient(90deg,#dbe2e3 2px,transparent 2px) 0 0/104px 52px,#e6ebec!important}
 .facts1{margin:16px 0 0}
 .hero{display:grid;grid-template-columns:minmax(0,1fr) 318px;gap:24px 48px;align-items:start}
@@ -104,10 +104,18 @@ main.wrap{background:linear-gradient(180deg,transparent 640px,var(--bg) 860px);m
 /* fresh tickets on the rail */
 .hrow{display:flex;justify-content:space-between;align-items:baseline;gap:14px;flex-wrap:wrap}.hrow a{font-weight:600}
 #oven .trail{margin:0 calc(50% - 50vw)}
-.fresh{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 22px}
-.fresh .hang{display:block;margin:-3.5px 0 18px;text-decoration:none;min-width:0}
+/* one row that slides along the rail: swipe it, or use the arrows with a mouse */
+.fresh{--edge:max(16px,calc((100vw - 1088px)/2));display:flex;gap:18px;margin:0 calc(50% - 50vw);padding:0 var(--edge) 22px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x proximity;scroll-padding:0 var(--edge);scrollbar-width:none}
+.fresh::-webkit-scrollbar{display:none}
+.fresh .hang{display:block;flex:0 0 212px;margin:-3.5px 0 0;text-decoration:none;min-width:0;scroll-snap-align:start}
+.fresh .empty{flex:1}
+.hrow .ends{display:flex;align-items:center;gap:16px}
+.slide{display:flex;gap:8px}.slide[hidden]{display:none}
+.slide button{width:38px;height:38px;padding:0;border:1px solid var(--line2);border-radius:50%;background:var(--raised);color:var(--head);font:600 18px/1 "Instrument Sans",sans-serif;cursor:pointer}
+.slide button:hover:not(:disabled){border-color:var(--title)}.slide button:disabled{opacity:.35;cursor:default}
+@media (hover:none){.slide{display:none}}
 .fresh .hang:hover{transform:rotate(0deg) translateY(4px)!important}
-.tkt{padding:26px 18px 30px;min-height:100%}
+.tkt{padding:24px 16px 26px;min-height:100%}
 .tkt .thead{font-size:13px;color:var(--ink2)}
 .tkt .th{display:flex;align-items:center;gap:11px;margin-top:12px}
 .tkt img,.tkt .ph{width:42px;height:42px;flex:none;border-radius:50%;object-fit:cover;background:#ecdfd5}
@@ -118,8 +126,7 @@ main.wrap{background:linear-gradient(180deg,transparent 640px,var(--bg) 860px);m
 .tkt .d{font:400 13.5px/1.45 "Instrument Sans",sans-serif;margin-top:10px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .tkt .ad{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 8px;margin-top:14px;padding-top:10px;border-top:1.5px dashed var(--line2);font-size:13.5px}
 .tkt .twin2{color:#9a3412;font-weight:500}
-@media (max-width:960px){.fresh{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 16px}}
-@media (max-width:400px){.tkt{padding:24px 13px 28px}.tkt .th{gap:8px}.tkt img,.tkt .ph{width:32px;height:32px}.tkt .who2 b{font-size:16px}}
+@media (max-width:760px){.fresh{gap:14px}.slide{display:none}.fresh .hang{flex-basis:222px}.tkt .th{gap:9px}.tkt img,.tkt .ph{width:36px;height:36px}.tkt .who2 b{font-size:17px}}
 .empty{color:var(--muted);padding-top:18px}
 /* menu: a menu, with prices */
 .menu a{display:grid;grid-template-columns:230px minmax(0,1fr) auto;gap:4px 22px;align-items:baseline;padding:15px 0;border-top:1px solid var(--line2);text-decoration:none;color:var(--text)}
@@ -192,7 +199,7 @@ footer a{color:var(--muted)}
   </div>
 
   <section id="oven">
-    <div class="hrow"><h2>Fresh out of the oven</h2><a href="/cook/#fresh">See all <span id="nCooked"></span></a></div>
+    <div class="hrow"><h2>Fresh out of the oven</h2><span class="ends"><span class="slide" id="slide" hidden><button type="button" aria-label="Newer tokens">&larr;</button><button type="button" aria-label="Older tokens">&rarr;</button></span><a href="/cook/#fresh">See all <span id="nCooked"></span></a></span></div>
     <p class="sub">The newest tokens from the Kitchen. Same name as another token? Always check the address.</p>
     <div class="trail" aria-hidden="true"></div>
     <div class="fresh" id="freshList"><p class="empty">Loading…</p></div>
@@ -333,6 +340,15 @@ footer a{color:var(--muted)}
       return `<a class="hang" href="/t/?a=${r.a}" style="transform:rotate(${tilt[i % 4]}deg)"><span class="paper tkt"><span class="thead"><span>No. ${cooked - i}</span><span>${t && t.state === "active" ? "takeover" : "served"}</span></span>
         <span class="th">${logo}<span class="who2"><b>${esc(r.s)}</b><span>${esc(r.n)}</span></span></span>${d}<span class="ad">${r.a.slice(0, 6)}…${r.a.slice(-4)}${twin(r) ? '<span class="twin2">name used twice</span>' : ""}</span></span></a>`;
     }).join("");
+    rail();
+  }
+  // The arrows show only when the tickets don't all fit, and go grey at each end.
+  function rail() {
+    const box = $("freshList"), nav = $("slide"), [back, on] = nav.children;
+    const look = () => { const max = box.scrollWidth - box.clientWidth; nav.hidden = max < 8; back.disabled = box.scrollLeft < 4; on.disabled = box.scrollLeft > max - 4; };
+    const go = (d) => box.scrollBy({ left: d * Math.max(230, box.clientWidth * 0.6), behavior: matchMedia("(prefers-reduced-motion:reduce)").matches ? "auto" : "smooth" });
+    back.onclick = () => go(-1); on.onclick = () => go(1);
+    box.addEventListener("scroll", look, { passive: true }); addEventListener("resize", look); look();
   }
   main();
 })();
