@@ -1,10 +1,11 @@
 /* The Kitchen's look (30 Dec 2026): one kitchen, by firelight at night and tiled by day. Loaded last on every page
    except the original COOKED page, which keeps its own mustard look. Colours are set in each page's :root. */
-:root{--paper:#fffaf5;--ink:#1d1410;--ink2:#5a4a41;--link:#ffab85;--script:"Oleo Script",cursive;--grot:"Bricolage Grotesque",sans-serif}
+:root{--paper:#f4f1ea;--ink:#1d1410;--ink2:#5a4a41;--link:#ffab85;--script:"Oleo Script",cursive;--grot:"Bricolage Grotesque",sans-serif}
 :root[data-theme="light"]{--title:#14191b;--bar:#fff;--panel:#fff;--paper:#ffffff;--ink:#14191b;--ink2:#445054;--link:#a8230f;
   --steel:linear-gradient(180deg,#f4f7f8 0%,#aeb9bc 22%,#dfe5e7 48%,#8f9b9f 82%,#6f7b7f 100%)}
-/* Cast iron and steel (30 Dec 2026). To try another colour, change only this block. */
-:root:not([data-theme="light"]){--title:#6cc3ff;--bg:#0b0b0c;--card:#19191b;--raised:#26262a;--panel:rgba(24,24,26,.96);--bar:rgba(14,14,15,.96);--line:rgba(255,255,255,.13);--line2:rgba(255,255,255,.26);--muted:#b3b3b6;--text:#eeeeef;--steel:linear-gradient(180deg,#d0d3d6 0%,#6d7175 24%,#a9adb1 48%,#474a4d 84%,#28292b 100%)}
+/* The Kitchen's own colours (30 Dec 2026): burnt vermilion #e84515, raw bone #f4f1ea, matte carbon #121418, tarnished
+   steel #8a929e, with gas-flame blue headings. To try another colour, change only this block. */
+:root:not([data-theme="light"]){--title:#6cc3ff;--pink:#e84515;--pink-ink:#160500;--link:#ff9a78;--head:#f4f1ea;--text:#e9e7e1;--muted:#adb3bc;--bg:#0c0d10;--card:#181b20;--raised:#242830;--panel:rgba(22,25,30,.96);--bar:rgba(14,16,19,.97);--line:rgba(200,210,224,.14);--line2:rgba(200,210,224,.27);--steel:linear-gradient(180deg,#c4cad2 0%,#69707b 24%,#8a929e 48%,#454b54 84%,#272b31 100%)}
 a{color:var(--link)}
 :focus-visible{outline:2px solid var(--pink);outline-offset:2px}
 h1,h2{letter-spacing:0;text-wrap:balance}
@@ -19,14 +20,16 @@ body::before,body:has(#sign)::before{background:linear-gradient(180deg,rgba(13,9
 header.kh,header.top{background:var(--bar)!important;border-bottom:0!important}
 header.kh::before,header.top::before{display:none!important}
 header.kh::after,header.top::after{content:"";display:block;height:4px;background:var(--steel);box-shadow:0 3px 8px rgba(0,0,0,.45)}
-:root[data-theme="light"] header.kh,:root[data-theme="light"] header.top{background:#19191b!important}
+:root[data-theme="light"] header.kh,:root[data-theme="light"] header.top{background:#121418!important}
 :root[data-theme="light"] header.kh::after,:root[data-theme="light"] header.top::after{box-shadow:0 3px 7px rgba(28,40,44,.25)}
 header.kh .wrap,header.top .bar{max-width:1120px;padding-top:11px;padding-bottom:11px}
 /* the header stays dark by day too, so its text keeps the night colours */
 :root[data-theme="light"] :is(header.kh,header.top){--text:#fff;--muted:#c3cccf;--head:#fff;--line2:rgba(255,255,255,.24)}
-.kbrand2 b,.logo b,:root[data-theme="light"] .kbrand2 b,:root[data-theme="light"] .logo b{display:block;font:800 27px/1 var(--grot);letter-spacing:-.8px;color:#fff4ea;white-space:nowrap}
-.kbrand2,.logo{gap:10px}
-.kbrand2 img,.logo .kmark{width:38px;height:38px;filter:none!important}
+.kbrand2 b,.logo b,:root[data-theme="light"] .kbrand2 b,:root[data-theme="light"] .logo b{display:block;font:700 28px/.95 "Barlow Condensed","Arial Narrow",sans-serif;letter-spacing:.3px;text-transform:uppercase;color:#f4f1ea;white-space:nowrap}
+.kbrand2 b i,.logo b i,:root[data-theme="light"] .logo b i{font:inherit;font-style:normal;color:#f0501f}
+.kbrand2 small,.logo small{display:block;font:500 12.5px/1 "Barlow Condensed","Arial Narrow",sans-serif!important;letter-spacing:.75px;text-transform:uppercase;color:#a3aab5;margin-top:4px;white-space:nowrap}
+.kbrand2,.logo{gap:11px}
+.kbrand2 img,.logo .kmark{width:46px;height:46px;filter:none!important}
 .logo>div{flex:none}
 .kbrand2 .kchev,button.logo .chev{background:rgba(255,255,255,.07)}
 header.kh nav a.kt.on{box-shadow:none;border-radius:9px;background:rgba(255,255,255,.12);color:#fff}
@@ -42,8 +45,8 @@ a.kcta{border-radius:10px;padding:9px 15px;font-weight:600}
 .bottomnav::before{display:none}
 .bottomnav a.on svg{filter:none}
 :root[data-theme="light"] :is(.kbottom,.bottomnav){background:rgba(255,255,255,.97)!important}
-@media (max-width:520px){.kbrand2 b,.logo b,:root[data-theme="light"] .kbrand2 b,:root[data-theme="light"] .logo b{font-size:23px;letter-spacing:-.6px}.kbrand2 img,.logo .kmark{width:32px;height:32px}.kbrand2,.logo{gap:7px}}
-@media (max-width:370px){.kbrand2 b,.logo b{font-size:20px!important}}
+@media (max-width:520px){.kbrand2 b,.logo b,:root[data-theme="light"] .kbrand2 b,:root[data-theme="light"] .logo b{font-size:25px}.kbrand2 img,.logo .kmark{width:40px;height:40px}.kbrand2,.logo{gap:9px}.kbrand2 small,.logo small{display:block!important;font-size:11px!important;letter-spacing:.6px}}
+@media (max-width:370px){.kbrand2 b,.logo b{display:block!important;font-size:22px!important}.kbrand2 small,.logo small{font-size:9.7px!important}.kbrand2 img,.logo .kmark{width:36px;height:36px}}
 
 /* ---- counters (cards) ---- */
 .card,.tok,.box,.tablewrap{background:var(--panel)!important;border:1px solid var(--line)!important;border-radius:14px;box-shadow:none!important}
@@ -51,7 +54,7 @@ a.kcta{border-radius:10px;padding:9px 15px;font-weight:600}
 .btn,.small-btn,.keeps button{box-shadow:none!important}
 .btn{border-radius:10px;font-weight:600}
 .promo{background:rgba(255,106,51,.12);box-shadow:none}
-.bar i{background:var(--pink)!important}
+.box .bar i{background:var(--pink)!important}
 .menu .ic{display:none}
 
 /* ---- order tickets ---- */
@@ -66,10 +69,10 @@ a.kcta{border-radius:10px;padding:9px 15px;font-weight:600}
 /* ---- cook page ---- */
 .hero .nots{font-weight:600;color:var(--head)}
 .sign{padding-top:0}.sign::before,.sign::after{display:none}
-.sign .board,:root[data-theme="light"] .sign .board,.sign.off .board,:root[data-theme="light"] .sign.off .board{background:#fffaf5;border:3px solid #c4371a;border-radius:12px;box-shadow:0 12px 18px rgba(0,0,0,.35);transform:rotate(-2.5deg);padding:12px 26px 14px}
+.sign .board,:root[data-theme="light"] .sign .board,.sign.off .board,:root[data-theme="light"] .sign.off .board{background:#f4f1ea;border:3px solid #cf3a0e;border-radius:12px;box-shadow:0 12px 18px rgba(0,0,0,.35);transform:rotate(-2.5deg);padding:12px 26px 14px}
 .sign .we,.sign .open{animation:none}
 .sign .we{font:600 15px/1.2 "Instrument Sans",sans-serif!important;color:#5a4a41!important}
-.sign .open{font:700 46px/1 var(--script)!important;letter-spacing:0;color:#c4371a!important;text-transform:lowercase}
+.sign .open{font:700 46px/1 var(--script)!important;letter-spacing:0;color:#cf3a0e!important;text-transform:lowercase}
 .sign .open::first-letter{text-transform:uppercase}
 .sign .sub{color:#5a4a41;font:500 13px/1.3 "Instrument Sans",sans-serif;letter-spacing:0;text-transform:none;margin-top:6px}
 .sign.off .board,:root[data-theme="light"] .sign.off .board{border-color:#8d7a6d}.sign.off .open{color:#6b5a50!important}

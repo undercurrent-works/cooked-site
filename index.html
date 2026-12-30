@@ -14,15 +14,15 @@
 <meta property="og:title" content="The Kitchen · Cook up your own token">
 <meta property="og:description" content="Name it, set the supply, press Cook. Your token and its Reef pool in one transaction, with the starting liquidity locked forever.">
 <meta property="og:url" content="https://cookedmeme.fyi/">
-<meta property="og:image" content="https://cookedmeme.fyi/assets/kitchen-og.jpg?v=4">
+<meta property="og:image" content="https://cookedmeme.fyi/assets/kitchen-og.jpg?v=5">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://cookedmeme.fyi/assets/kitchen-og.jpg?v=4">
-<meta name="theme-color" content="#0b0b0c">
+<meta name="twitter:image" content="https://cookedmeme.fyi/assets/kitchen-og.jpg?v=5">
+<meta name="theme-color" content="#0c0d10">
 <link rel="canonical" href="https://cookedmeme.fyi/">
-<link rel="icon" href="/assets/kitchen-mark.svg?v=3" type="image/svg+xml">
+<link rel="icon" href="/assets/kitchen-mini.svg?v=1" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Instrument+Sans:wght@400;500;600&family=Oleo+Script:wght@700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Instrument+Sans:wght@400;500;600&family=Oleo+Script:wght@700&family=Barlow+Condensed:wght@500;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
 <script src="/assets/vendor/ethers-6.17.0.umd.min.js"></script>
 <style>
 :root{--bg:#0d0908;--card:#1a120e;--raised:#261a14;--line:rgba(255,214,186,.14);--line2:rgba(255,214,186,.26);
@@ -72,10 +72,10 @@ main.wrap{background:linear-gradient(180deg,transparent 640px,var(--bg) 860px);m
 .order input{display:block;width:100%;height:46px;border:0;border-bottom:1.5px solid var(--ink);border-radius:0;background:transparent;color:var(--ink);font:500 20px "DM Mono",monospace;padding:0}
 .order input::placeholder{color:#806f64;opacity:1}
 :root[data-theme="light"] .order input::placeholder{color:#697478}
-.order input:focus{outline:0;border-bottom:3px solid #c4371a}
+.order input:focus{outline:0;border-bottom:3px solid #cf3a0e}
 .order .two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
 .order .lines{margin-top:22px;font-size:14.5px;display:grid;gap:7px}.order .lines div{display:flex;justify-content:space-between;gap:12px}
-.order .btn{width:100%;border:0;margin-top:22px;height:56px;padding:0;background:#c4371a;color:#fff;font:600 19px "Instrument Sans",sans-serif;cursor:pointer}
+.order .btn{width:100%;border:0;margin-top:22px;height:56px;padding:0;background:#cf3a0e;color:#fff;font:600 19px "Instrument Sans",sans-serif;cursor:pointer}
 .order .after{margin:12px 0 0;font:400 13.5px/1.45 "Instrument Sans",sans-serif;color:var(--ink2);max-width:none}
 .btn{display:inline-block;padding:14px 24px;font:600 18px "Instrument Sans",sans-serif;text-decoration:none;background:var(--pink);color:var(--pink-ink)}
 .btn:hover{filter:brightness(1.08)}
@@ -152,11 +152,11 @@ footer a{color:var(--muted)}
 .netline a{margin-left:6px;white-space:nowrap;color:var(--link);font-weight:600;text-decoration:none}
 </style>
 <link rel="stylesheet" href="/kit.css?v=4">
-<link rel="stylesheet" href="/look.css?v=7">
+<link rel="stylesheet" href="/look.css?v=8">
 </head>
 <body>
 <header class="kh"><div class="wrap">
-  <div class="kbox"><button type="button" class="kbrand2" id="brandBtn" aria-expanded="false" aria-haspopup="menu" aria-controls="appMenu" aria-label="The Kitchen: Cook up your own token. Menu"><img src="/assets/kitchen-mark.svg?v=3" alt="" width="46" height="46"><span><b>the kitchen</b></span><svg class="kchev" viewBox="0 0 24 24" aria-hidden="true"><path class="mopen" d="M4 7h16M4 12h16M4 17h16"/><path class="mshut" d="M6 6l12 12M18 6 6 18"/></svg></button>
+  <div class="kbox"><button type="button" class="kbrand2" id="brandBtn" aria-expanded="false" aria-haspopup="menu" aria-controls="appMenu" aria-label="The Kitchen: Cook up your own token. Menu"><img src="/assets/kitchen-mark.svg?v=4" alt="" width="46" height="46"><span><b><i>The</i> Kitchen</b><small>Token launcher // BlockDAG</small></span><svg class="kchev" viewBox="0 0 24 24" aria-hidden="true"><path class="mopen" d="M4 7h16M4 12h16M4 17h16"/><path class="mshut" d="M6 6l12 12M18 6 6 18"/></svg></button>
   <div class="kmenu" id="appMenu" role="menu" hidden>
     <div class="mgrp"><b>The Kitchen</b><a href="/">Home</a><a href="/cook/#cook">Cook a token</a><a href="/cook/#fresh">Fresh tokens</a><a href="/promo/">New Year promo: up to 30 REEF</a><a href="/cook/#how">How it works</a><a href="/cook/#base">Cook on Base (Uniswap, ETH)</a><a href="https://github.com/undercurrent-works/reef-dex-site/tree/main/contracts/contracts/kitchen" target="_blank" rel="noopener">Contract source</a></div>
     <div class="mgrp"><b>Tokens</b><a href="/cooked/">The original COOKED</a><a href="/profile/">Token profiles &amp; takeovers</a><a href="https://reefdex.fyi/token/" target="_blank" rel="noopener">Token safety reports</a><a href="https://reefdex.fyi/reefguard/" target="_blank" rel="noopener">ReefGuard: bug bounties in SHARK</a></div>
@@ -338,6 +338,6 @@ footer a{color:var(--muted)}
 })();
 </script>
 <nav class="kbottom" aria-label="Sections"><a class="on" aria-current="page" href="/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11 12 4l9 7M5 10v10h14V10"/></svg><span>Home</span></a><a href="/cook/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c2 5 7 7 7 13a7 7 0 0 1-14 0c0-3.5 2-5.5 3.5-7.5.5 2.5 1.5 3.5 3 4-1-4 0-7.5.5-9.5z"/></svg><span>Cook</span></a><a href="/#hot"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 20v-7M12 20V6M17 20v-10"/></svg><span>Hot</span></a><a href="/profile/"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.5" r="3.5"/><path d="M5 20c1-4 4-5.5 7-5.5s6 1.5 7 5.5"/></svg><span>Profiles</span></a><a href="/promo/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11h16v9H4zM4 7h16v4H4zM12 7v13M12 7C9 7 7.5 6 7.5 4.700S10 3 12 7c2-4 4.500-3.500 4.500-2.300S15 7 12 7z"/></svg><span>Promo</span></a></nav>
-<script src="/kit.js?v=6" defer></script>
+<script src="/kit.js?v=7" defer></script>
 </body>
 </html>
