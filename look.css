@@ -94,3 +94,19 @@ h1,h2,main h1,main h2,.wrap h1,.wrap h2,.card h2,.served h3,.hero h1{color:var(-
 .tok .tk::before{display:none}
 input[type=text],.card select,.logotool input[type=text],.logotool select,.find input{background:rgba(0,0,0,.3)!important}
 :root[data-theme="light"] :is(input[type=text],.card select,.find input){background:#fff!important}
+
+/* ---- one edge for every page (30 Dec 2026): the content starts under the logo and ends under the last button ---- */
+main.wrap,body>.wrap,footer .wrap,header.kh .wrap,header.top .bar{max-width:1120px}
+@media (min-width:900px){
+  /* token page: the token on the left, its numbers on the right */
+  #out:has(>.hero){display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);grid-template-rows:repeat(8,auto) 1fr;gap:0 20px}
+  #out:has(>.hero)>*{grid-column:2}
+  #out:has(>.hero)>.hero{grid-column:1;grid-row:1/span 9;align-self:start;margin-top:16px;position:sticky;top:92px}
+  /* profile page: the token on the left, the rules on the right */
+  main:has(>#view){display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);grid-template-rows:repeat(3,auto) 1fr;gap:0 20px;align-items:start}
+  main:has(>#view)>*{grid-column:1}
+  main:has(>#view)>h1,main:has(>#view)>.sub{grid-column:1/-1}
+  main:has(>#view)>.sub{max-width:760px}
+  main:has(>#view)>#view+.card{grid-column:2;grid-row:3/span 2}
+}
+.view .hero h1 .glow{display:block}
