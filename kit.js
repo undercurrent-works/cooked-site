@@ -82,10 +82,10 @@
   var NET = { chainId: "0x57c", chainName: "BlockDAG", nativeCurrency: { name: "BlockDAG", symbol: "BDAG", decimals: 18 }, rpcUrls: FALLBACK, blockExplorerUrls: ["https://explorer.east.bdag-us.org"] };
   function make(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; return e; }
   function open(e) {
-    e.preventDefault();
+    if (e) e.preventDefault();
     if (!box) {
       box = make("dialog", "rpcbox"); box.setAttribute("aria-labelledby", "rpcHead");
-      box.innerHTML = '<div class="rpctop"><h2 id="rpcHead">BlockDAG network</h2><button type="button" class="rpcx" aria-label="Close">&times;</button></div><p class="rpcsay" role="status"></p><div class="rpcadd" hidden><button type="button">Add BlockDAG to my wallet</button><span role="status"></span></div><ul class="rpcrows"></ul><p class="rpcfoot">The Kitchen picks a working one for you. Your wallet uses its own RPC, set in the wallet.</p>';
+      box.innerHTML = '<div class="rpctop"><h2 id="rpcHead">BlockDAG network</h2><button type="button" class="rpcx" aria-label="Close">&times;</button></div><p class="rpcsay" role="status"></p><div class="rpcadd" hidden><button type="button">Add BlockDAG to my wallet</button><a hidden>Add BlockDAG in MetaMask</a><span role="status"></span></div><ul class="rpcrows"></ul><p class="rpcfoot">The Kitchen picks a working one for you. Your wallet uses its own RPC, set in the wallet.</p>';
       document.body.appendChild(box);
       box.querySelector(".rpcx").onclick = function () { box.close(); };
       box.addEventListener("click", function (ev) { if (ev.target === box) box.close(); });
@@ -95,7 +95,10 @@
           function (er) { say.textContent = er && er.code === 4001 ? "Cancelled in your wallet." : "Your wallet couldn't add it. You can add it by hand with chain ID 1404."; });
       };
     }
-    box.querySelector(".rpcadd").hidden = !window.ethereum; box.querySelector(".rpcadd span").textContent = "";
+    var add = box.querySelector(".rpcadd"), go = add.querySelector("a"), app = !window.ethereum && /Android|iPhone|iPad|iPod/i.test(navigator.userAgent), u = new URL(location.href);
+    u.searchParams.set("rpcs", "1"); go.href = "https://link.metamask.io/dapp/" + u.host + u.pathname + u.search; // a phone browser has no wallet inside, so open this window in MetaMask's own browser
+    add.hidden = !window.ethereum && !app; go.hidden = !app; add.querySelector("button").hidden = app;
+    add.querySelector("span").textContent = app ? "Opens this page in the MetaMask app. Then press Add BlockDAG to my wallet." : "";
     box.querySelector(".rpcrows").textContent = ""; box.querySelector(".rpcsay").textContent = "Checking every public RPC…";
     if (!box.open) box.showModal();
     if (feed.length) return fill();
@@ -117,4 +120,5 @@
     tell();
   }
   document.querySelectorAll("[data-rpc]").forEach(function (a) { a.addEventListener("click", open); a.addEventListener("keydown", function (e) { if (e.key === " ") open(e); }); });
+  if (new URLSearchParams(location.search).get("rpcs") === "1") open();
 })();
