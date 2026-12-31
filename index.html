@@ -126,6 +126,10 @@ body main.wrap{background:linear-gradient(180deg,transparent 640px,var(--bg) 860
 .tkt .ad{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 8px;margin-top:14px;padding-top:10px;border-top:1.5px dashed var(--line2);font-size:13.5px}
 .tkt .twin2{color:#9a3412;font-weight:500}
 @media (max-width:760px){.fresh{gap:14px}.fresh .hang{flex-basis:222px}.tkt .th{gap:9px}.tkt img,.tkt .ph{width:36px;height:36px}.tkt .who2 b{font-size:17px}}
+/* on a computer the row stays inside the page and shows whole tickets only (31 Dec 2026); 8px on each side for their tilt */
+@media (min-width:761px){.tkt{padding:24px 14px 26px}.tkt .who2 b{font-size:19px}.fresh{--n:3;gap:14px;margin:0 -8px;padding:0 8px 24px;scroll-padding:0 8px;scroll-snap-type:x mandatory}.fresh .hang{flex-basis:calc((100% - (var(--n) - 1)*14px)/var(--n))}}
+@media (min-width:880px){.fresh{--n:4}}
+@media (min-width:1080px){.fresh{--n:5}}
 .empty{color:var(--muted);padding-top:18px}
 /* menu: a menu, with prices */
 .menu a{display:grid;grid-template-columns:230px minmax(0,1fr) auto;gap:4px 22px;align-items:baseline;padding:15px 0;border-top:1px solid var(--line2);text-decoration:none;color:var(--text)}
@@ -346,7 +350,7 @@ footer a{color:var(--muted)}
   function rail() {
     const box = $("freshList"), [back, on] = $("slide").querySelectorAll("button");
     const look = () => { const max = box.scrollWidth - box.clientWidth; back.hidden = on.hidden = max < 8; back.disabled = box.scrollLeft < 4; on.disabled = box.scrollLeft > max - 4; };
-    const go = (d) => box.scrollBy({ left: d * Math.max(230, box.clientWidth * 0.6), behavior: matchMedia("(prefers-reduced-motion:reduce)").matches ? "auto" : "smooth" });
+    const go = (d) => box.scrollBy({ left: d * (box.clientWidth > 700 ? box.clientWidth : 230), behavior: matchMedia("(prefers-reduced-motion:reduce)").matches ? "auto" : "smooth" });
     back.onclick = () => go(-1); on.onclick = () => go(1);
     box.addEventListener("scroll", look, { passive: true }); addEventListener("resize", look); look();
   }
