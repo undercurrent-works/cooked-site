@@ -1,6 +1,6 @@
 "use strict";
 /* Reef, Nodal and Handshake in Spanish, Portuguese and Chinese (31 Dec 2026). Shared with Reef, Nodal and Handshake; the phrases are in
-   /lang/*.json, made from lang/common.txt (Reef's list) and lang/strings.txt. Only NAMES_OF_TOKENS and the note's colours differ from Reef's copy.
+   /lang/*.json, made from lang/common.txt (Reef's list) and lang/strings.txt. Only NAMES_OF_TOKENS and the note's colours and the header's tabs differ from Reef's copy.
    The pages are written in English and stay that way. This swaps the text people see, phrase by phrase, as it appears.
    What isn't in the list stays in English. Only text is ever changed, never HTML, and never what goes to a wallet.
    Numbers keep the English style (1,234.56), the same as in wallets, so an amount can't be read two ways. */
@@ -94,7 +94,7 @@
   function start() {
     if (ready) return; ready = true; document.documentElement.lang = lang === "zh" ? "zh-Hans" : lang === "pt" ? "pt-BR" : lang;
     if (lang !== "zh") { // longer words: closer tabs, so the header still fits a small laptop
-      var css = document.createElement("style"); css.textContent = "@media(max-width:1260px){nav.tabs,.rh-tabs,.n-tabs{gap:1px!important;margin-left:0!important}nav.tabs a,.rh-tabs a,.n-tabs a{padding:8px 6px!important;font-size:13px!important}}"; document.head.appendChild(css);
+      var css = document.createElement("style"); css.textContent = "@media(max-width:1120px){header.kh nav{gap:0!important}header.kh nav a.kt{padding:8px 7px!important;font-size:13.5px!important}}@media(max-width:1260px){nav.tabs,.rh-tabs,.n-tabs{gap:1px!important;margin-left:0!important}nav.tabs a,.rh-tabs a,.n-tabs a{padding:8px 6px!important;font-size:13px!important}}"; document.head.appendChild(css);
     }
     walk(document.body);
     new MutationObserver(function (ms) {
