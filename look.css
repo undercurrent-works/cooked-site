@@ -39,6 +39,8 @@ nav.vtabs a.on{background:rgba(255,255,255,.12);color:#fff}
 a.kcta{border-radius:10px;padding:9px 15px;font-weight:600}
 :root[data-theme="light"] a.kcta{background:#d23c18;border-color:#d23c18}
 .kmenu,.appmenu{background:var(--card);border-radius:12px}
+/* On a phone the menu is two columns: the Kitchen on the left, the rest on the right. */
+@media (max-width:760px){:is(.kmenu,.appmenu):not([hidden]){display:grid;grid-template-columns:1fr 1fr;grid-template-rows:auto;gap:0 6px}:is(.kmenu,.appmenu) .mgrp{border-bottom:0}:is(.kmenu,.appmenu) .mgrp:has([href*="contracts/kitchen"]){grid-row:span 2}:is(.kmenu,.appmenu) :is(.lang-pick,.msoc){grid-column:1/-1}:is(.kmenu,.appmenu) .msoc{border-top:1px solid var(--line)}:is(.kmenu,.appmenu) .lang-pick{border-bottom:1px solid var(--line)}}
 /* On a computer the menu is three columns, so it all shows without scrolling (1 Jan 2027). */
 @media (min-width:761px){.kmenu:not([hidden]),.appmenu:not([hidden]){display:grid;grid-template-columns:repeat(3,auto);gap:0 14px;width:max-content;max-width:calc(100vw - 32px);padding:10px 14px}:is(.kmenu,.appmenu) .mgrp{border-bottom:0}:is(.kmenu,.appmenu) .mgrp a{white-space:nowrap}:is(.kmenu,.appmenu) :is(.lang-pick,.msoc){grid-column:1/-1}:is(.kmenu,.appmenu) .msoc{border-top:1px solid var(--line)}:is(.kmenu,.appmenu) .lang-pick{border-bottom:1px solid var(--line)}}
 :root[data-theme="light"] :is(.kmenu,.appmenu){--text:#14191b;--muted:#445054;--head:#14191b;--line:rgba(20,25,27,.14);--line2:rgba(20,25,27,.26);background:#fff}

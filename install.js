@@ -48,7 +48,7 @@
     var d = document.createElement("dialog"); d.className = "ins-dlg"; d.tabIndex = -1; d.setAttribute("aria-label", C.link);
     d.innerHTML = '<div class="ins-head">' + img + "<b>" + C.name + ' on your home screen</b></div><button type="button" class="ins-x" aria-label="Close">&times;</button>' + steps() +
       "<p><b>Your wallet stays in its own app.</b> When you connect, choose WalletConnect and approve there.</p>" +
-      '<p class="ins-note"><b>We\'re not in the App Store or on Google Play.</b> If you see a ' + C.name + " app there, it isn't ours: don't use it.</p>";
+      '<p class="ins-note"><b>We\'re not in the App Store or on Google Play.</b> If you see one there with our name, it isn\'t ours: don\'t use it.</p>';
     d.addEventListener("click", function (e) {
       if (e.target.closest("[data-go]") && ask) { var a = ask; ask = null; d.close(); a.prompt(); if (a.userChoice) a.userChoice.then(function (r) { if (r && r.outcome === "accepted") set(KEY, "done"); }); }
       else if (e.target === d || e.target.closest(".ins-x")) d.close();
