@@ -21,7 +21,7 @@
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="192x192" href="/assets/favicon-192.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="manifest" href="/manifest.webmanifest"><meta name="apple-mobile-web-app-title" content="The Kitchen"><script src="/install.js?v=1" defer></script>
+<link rel="manifest" href="/manifest.webmanifest"><meta name="apple-mobile-web-app-title" content="The Kitchen"><script src="/install.js?v=1" defer></script><script src="/lang.js?v=1" defer></script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Instrument+Sans:wght@400;500;600&family=Oleo+Script:wght@700&family=Barlow+Condensed:wght@500;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
 <script src="/assets/vendor/ethers-6.17.0.umd.min.js"></script><script src="/assets/steady-reads.js?v=1"></script>
@@ -495,7 +495,8 @@ const LOGO_API = "https://logos.reefdex.fyi"; // token logos for chain 1404 (ben
   const esc = (t) => String(t).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const short = (a) => a.slice(0, 6) + "…" + a.slice(-4);
   const fmtInt = (n) => BigInt(n).toLocaleString("en-US");
-  function msg(html, kind) { $("msg").className = "msg " + (kind || ""); $("msg").innerHTML = html || ""; }
+  let said = ""; // what the message says in English, whatever language the page shows
+  function msg(html, kind) { said = html || ""; $("msg").className = "msg " + (kind || ""); $("msg").innerHTML = html || ""; }
   function setState(t, k) {
     $("state").textContent = t; $("statePill").className = "pill " + (k || "");
     const open = k === "ok";
@@ -660,7 +661,7 @@ const LOGO_API = "https://logos.reefdex.fyi"; // token logos for chain 1404 (ben
   async function topPress() {
     if (account) return onChain ? WALLET.account() : switchNet();
     await connect();
-    if (!account && $("msg").textContent && !/cancelled/i.test($("msg").textContent)) { topWallet("Try again"); setTimeout(() => topWallet(), 4000); }
+    if (!account && said && !/cancelled/i.test(said)) { topWallet("Try again"); setTimeout(() => topWallet(), 4000); }
   }
   // quiet: a returning visitor whose wallet still allows this site. Never opens a window.
   async function connect(quiet) {

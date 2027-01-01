@@ -1,0 +1,439 @@
+# The Kitchen in other languages (1 Jan 2027). One line each: English | Spanish | Portuguese | Chinese.
+# common.txt is a copy of the list in Reef's repo (menus, wallet windows). A phrase here wins over the same one there.
+# {a}, {b}… stand for a number or a name. ∅ means "nothing here": the words were needed elsewhere in the sentence.
+# Anything that isn't listed stays in English. The promo's rules and every message a wallet signs are in English on purpose.
+## Menu, header and footer
+Cook a token | Cocinar un token | Cozinhar um token | 烹制代币
+Fresh tokens | Tokens recién hechos | Tokens recém-feitos | 新出炉代币
+New Year promo: up to 30 REEF | Promo de Año Nuevo: hasta 30 REEF | Promo de Ano Novo: até 30 REEF | 新年活动：最高 30 REEF
+How it works | Cómo funciona | Como funciona | 使用方法
+Cook on Base (Uniswap, ETH) | Cocinar en Base (Uniswap, ETH) | Cozinhar na Base (Uniswap, ETH) | 在 Base 上烹制（Uniswap、ETH）
+Contract source | Código del contrato | Código do contrato | 合约源代码
+Tokens | Tokens | Tokens | 代币
+The original COOKED | El COOKED original | O COOKED original | 最初的 COOKED
+Token profiles & takeovers | Perfiles y tomas de control | Perfis e tomadas de controle | 代币资料与社区接管
+Token safety reports | Informes de seguridad | Relatórios de segurança | 代币安全报告
+ReefGuard: bug bounties in SHARK | ReefGuard: recompensas en SHARK | ReefGuard: recompensas em SHARK | ReefGuard：SHARK 漏洞赏金
+Also on BlockDAG | También en BlockDAG | Também na BlockDAG | BlockDAG 上的其他应用
+The Kitchen on your phone | The Kitchen en tu teléfono | The Kitchen no seu celular | 在手机上使用 The Kitchen
+If you see one there with our name, it isn't ours: don't use it. | Si ves allí una con nuestro nombre, no es nuestra: no la uses. | Se você vir lá um com o nosso nome, não é nosso: não use. | 如果您在那里看到使用我们名称的应用，那不是我们的，请勿使用。
+Fresh | Recientes | Recentes | 新出炉
+Hot | Populares | Em alta | 热门
+Profiles | Perfiles | Perfis | 资料
+Promo | Promo | Promo | 活动
+Cook | Cocinar | Cozinhar | 烹制
+On Base | En Base | Na Base | 在 Base 上
+Connect | Conectar | Conectar | 连接
+Wrong network | Red equivocada | Rede errada | 网络错误
+Token launcher // BlockDAG | Lanzador de tokens // BlockDAG | Criador de tokens // BlockDAG | 代币发射台 // BlockDAG
+Sections | Secciones | Seções | 栏目
+Dark mode | Modo oscuro | Modo escuro | 深色模式
+Light mode | Modo claro | Modo claro | 浅色模式
+BlockDAG network status: tap to see every public RPC | Estado de la red BlockDAG: pulsa para ver todos los RPC públicos | Status da rede BlockDAG: toque para ver todos os RPCs públicos | BlockDAG 网络状态：点按查看所有公共 RPC
+See RPC status | Ver estado de los RPC | Ver status dos RPCs | 查看 RPC 状态
+Built by | Hecho por | Feito por | 开发：
+© 2026–2027 · tokens are served on | © 2026–2027 · los tokens se sirven en | © 2026–2027 · os tokens são servidos na | © 2026–2027 · 代币上线于
+Kitchen contract source | Código del contrato de la Kitchen | Código do contrato da Kitchen | Kitchen 合约源代码
+· also cooking on Base: | · también cocinamos en Base: | · também cozinhamos na Base: | · 也支持 Base：
+Kitchen on Base | Kitchen en Base | Kitchen na Base | Base 上的 Kitchen
+© 2026–2027. BlockDAG tokens are served on | © 2026–2027. Los tokens de BlockDAG se sirven en | © 2026–2027. Os tokens da BlockDAG são servidos na | © 2026–2027。BlockDAG 代币上线于
+; Base tokens on Uniswap. Home of | ; los de Base, en Uniswap. Hogar del | ; os da Base, na Uniswap. Casa do | ；Base 代币上线于 Uniswap。这里也是
+the original COOKED | COOKED original | COOKED original | 最初的 COOKED
+## The network window
+BlockDAG network | Red BlockDAG | Rede BlockDAG | BlockDAG 网络
+Add BlockDAG to my wallet | Añadir BlockDAG a mi billetera | Adicionar BlockDAG à minha carteira | 将 BlockDAG 添加到我的钱包
+Add BlockDAG in MetaMask | Añadir BlockDAG en MetaMask | Adicionar BlockDAG na MetaMask | 在 MetaMask 中添加 BlockDAG
+The Kitchen picks a working one for you. Your wallet uses its own RPC, set in the wallet. | La Kitchen elige por ti uno que funcione. Tu billetera usa su propio RPC, configurado en ella. | A Kitchen escolhe um que funcione para você. Sua carteira usa o próprio RPC, configurado nela. | Kitchen 会为您选择可用的节点。您的钱包使用其自身设置的 RPC。
+Your wallet couldn't add it. You can add it by hand with chain ID 1404. | Tu billetera no pudo añadirla. Puedes añadirla a mano con el chain ID 1404. | Sua carteira não conseguiu adicionar. Você pode adicionar à mão com o chain ID 1404. | 您的钱包无法添加。您可以使用链 ID 1404 手动添加。
+Opens this page in the MetaMask app. Then press Add BlockDAG to my wallet. | Abre esta página en la aplicación MetaMask. Luego pulsa Añadir BlockDAG a mi billetera. | Abre esta página no aplicativo MetaMask. Depois toque em Adicionar BlockDAG à minha carteira. | 在 MetaMask 应用中打开本页面，然后点按“将 BlockDAG 添加到我的钱包”。
+Checking every public RPC… | Comprobando todos los RPC públicos… | Verificando todos os RPCs públicos… | 正在检查所有公共 RPC…
+Checking… | Comprobando… | Verificando… | 检查中…
+Live, at block {a}. {b} of {c} public RPCs are answering. | Activa, en el bloque {a}. Responden {b} de {c} RPC públicos. | Ativa, no bloco {a}. {b} de {c} RPCs públicos estão respondendo. | 运行中，区块 {a}。{b}/{c} 个公共 RPC 有响应。
+Live, at block {a}. The full list didn't load, so these are the ones the Kitchen starts with. | Activa, en el bloque {a}. La lista completa no cargó: estos son los que usa la Kitchen al empezar. | Ativa, no bloco {a}. A lista completa não carregou: estes são os que a Kitchen usa ao começar. | 运行中，区块 {a}。完整列表未能加载，这些是 Kitchen 首选的节点。
+No RPC is answering this browser just now. Try again in a minute. | Ningún RPC responde a este navegador ahora. Prueba en un minuto. | Nenhum RPC está respondendo a este navegador agora. Tente em um minuto. | 目前没有 RPC 响应此浏览器。请一分钟后再试。
+BlockDAG RPCs aren't answering right now, so pages may be slow to load. | Los RPC de BlockDAG no responden ahora, así que las páginas pueden tardar. | Os RPCs da BlockDAG não estão respondendo agora, então as páginas podem demorar. | BlockDAG 的 RPC 目前没有响应，页面加载可能较慢。
+offline | sin conexión | fora do ar | 离线
+behind the chain | atrasado | atrasado | 落后于链
+closed to websites | cerrado a sitios web | fechado para sites | 不对网站开放
+not in use | sin usar | sem uso | 未使用
+no answer | sin respuesta | sem resposta | 无响应
+## Home
+Your token, | Tu token, | Seu token, | 您的代币，
+cooked to order | cocinado a tu gusto | feito sob medida | 现点现做
+Set your name, supply and liquidity. Live on Reef in one transaction, with the starting liquidity locked forever. | Elige nombre, suministro y liquidez. En Reef con una sola transacción, y con la liquidez inicial bloqueada para siempre. | Escolha nome, oferta e liquidez. Na Reef em uma só transação, com a liquidez inicial bloqueada para sempre. | 设置名称、供应量和流动性。一笔交易即可在 Reef 上线，初始流动性永久锁定。
+No owner. No tax. No mint. No code. | Sin dueño. Sin impuestos. Sin emisión extra. Sin código. | Sem dono. Sem taxa. Sem emissão extra. Sem código. | 无所有者。无交易税。不可增发。无需代码。
+Order your token | Pide tu token | Peça seu token | 下单您的代币
+TABLE 1404 | MESA 1404 | MESA 1404 | 1404 号桌
+NEW ORDER | PEDIDO NUEVO | NOVO PEDIDO | 新订单
+ORDER {a} | PEDIDO {a} | PEDIDO {a} | 订单 {a}
+Name | Nombre | Nome | 名称
+Ticker | Símbolo | Símbolo | 代号
+Supply | Suministro | Oferta | 供应量
+Cook fee | Tarifa | Taxa | 烹制费
+Reef pool | Pool en Reef | Pool na Reef | Reef 资金池
+from 10,000 BDAG | desde 10,000 BDAG | a partir de 10,000 BDAG | 10,000 BDAG 起
+Place order | Hacer el pedido | Fazer o pedido | 下单
+Nothing is sent until you confirm in your wallet. | No se envía nada hasta que confirmes en tu billetera. | Nada é enviado até você confirmar na sua carteira. | 在您于钱包中确认之前，不会发送任何内容。
+Fresh out of the oven | Recién salidos del horno | Saídos do forno | 新鲜出炉
+The newest tokens from the Kitchen. Same name as another token? Always check the address. | Los tokens más nuevos de la Kitchen. ¿Mismo nombre que otro token? Comprueba siempre la dirección. | Os tokens mais novos da Kitchen. Mesmo nome de outro token? Confira sempre o endereço. | Kitchen 的最新代币。与其他代币同名？请务必核对地址。
+Newer tokens | Tokens más nuevos | Tokens mais novos | 较新的代币
+Older tokens | Tokens más antiguos | Tokens mais antigos | 较早的代币
+See all | Ver los | Ver os | 查看全部
+tokens | tokens | tokens | 个代币
+No. {a} | N.º {a} | N.º {a} | 第 {a} 号
+served | servido | servido | 已上桌
+takeover | nueva gestión | nova gestão | 已接管
+name used twice | nombre repetido | nome repetido | 名称重复
+Hottest this week | Lo más popular de la semana | Os mais quentes da semana | 本周最热
+Kitchen tokens ranked by how many | Tokens de la Kitchen ordenados por cuántas | Tokens da Kitchen ordenados por quantas | Kitchen 代币排名，依据是本周在 Reef 上买入的
+different wallets | billeteras distintas | carteiras diferentes | 不同钱包
+bought them on Reef this week. Buying your own token again and again only counts once, and sells don't count. Resets every Monday at 07:00 Thai time (00:00 UTC). | los compraron en Reef esta semana. Comprar tu propio token una y otra vez cuenta una sola vez, y las ventas no cuentan. Se reinicia cada lunes a las 00:00 UTC. | os compraram na Reef esta semana. Comprar o próprio token várias vezes conta só uma vez, e vendas não contam. Reinicia toda segunda-feira às 00:00 UTC. | 数量。反复买入自己的代币只计一次，卖出不计。每周一 00:00（UTC）重置。
+wallet bought | billetera compró | carteira comprou | 个钱包买入
+wallets bought | billeteras compraron | carteiras compraram | 个钱包买入
+Last week's winner: | Ganador de la semana pasada: | Vencedor da semana passada: | 上周冠军：
+, bought by {a} different wallet. | , comprado por {a} billetera distinta. | , comprado por {a} carteira diferente. | ，由 {a} 个不同钱包买入。
+, bought by {a} different wallets. | , comprado por {a} billeteras distintas. | , comprado por {a} carteiras diferentes. | ，由 {a} 个不同钱包买入。
+See it | Verlo | Ver | 查看
+The race board is warming up. Check back soon. | La tabla se está calentando. Vuelve pronto. | O ranking está esquentando. Volte em breve. | 排行榜正在预热，请稍后再来。
+No Kitchen buys yet this week. The first buyer puts a token on the board. | Aún no hay compras esta semana. El primer comprador pone un token en la tabla. | Ainda não há compras nesta semana. O primeiro comprador coloca um token no ranking. | 本周还没有买入。第一位买家会让代币上榜。
+Couldn't reach BlockDAG just now. | No pudimos conectar con BlockDAG ahora. | Não foi possível acessar a BlockDAG agora. | 暂时无法连接 BlockDAG。
+Couldn't read the Kitchen just now. | No pudimos leer la Kitchen ahora. | Não foi possível ler a Kitchen agora. | 暂时无法读取 Kitchen。
+Try the full list | Prueba la lista completa | Veja a lista completa | 查看完整列表
+Nothing cooked yet. Yours could be first. | Aún no hay nada cocinado. El tuyo podría ser el primero. | Nada cozinhado ainda. O seu pode ser o primeiro. | 还没有代币出炉。您的可以是第一个。
+Today's menu | El menú de hoy | O menu de hoje | 今日菜单
+Signed messages are free. Only cooking a token is a transaction. | Firmar mensajes es gratis. Solo cocinar un token es una transacción. | Assinar mensagens é grátis. Só cozinhar um token é uma transação. | 签名消息免费。只有烹制代币才是一笔交易。
+Your token and its Reef pool in one go. Nobody can pull the starting liquidity. | Tu token y su pool en Reef de una vez. Nadie puede retirar la liquidez inicial. | Seu token e o pool na Reef de uma vez. Ninguém pode retirar a liquidez inicial. | 代币和 Reef 资金池一次完成。没有人能撤走初始流动性。
+5,000 BDAG + your liquidity | 5,000 BDAG + tu liquidez | 5,000 BDAG + sua liquidez | 5,000 BDAG + 您的流动性
+Add a logo | Añadir un logo | Adicionar um logo | 添加徽标
+Give your token a face on the Kitchen and Reef. Sign with the wallet that made it. | Dale imagen a tu token en la Kitchen y en Reef. Firma con la billetera que lo creó. | Dê um rosto ao seu token na Kitchen e na Reef. Assine com a carteira que o criou. | 让您的代币在 Kitchen 和 Reef 上有自己的形象。请用创建它的钱包签名。
+Free, no gas | Gratis, sin gas | Grátis, sem gás | 免费，无需 gas
+Profiles and takeovers | Perfiles y tomas de control | Perfis e tomadas de controle | 资料与社区接管
+Add a description and links. Creator quiet for 30 days? Holders with 2% can take the profile over. | Añade una descripción y enlaces. ¿El creador lleva 30 días sin aparecer? Quien tenga un 2% puede tomar el perfil. | Adicione descrição e links. Criador parado há 30 dias? Quem tiver 2% pode assumir o perfil. | 添加简介和链接。创建者沉寂 30 天？持有 2% 的持有者可接管资料。
+New Year promo | Promo de Año Nuevo | Promo de Ano Novo | 新年活动
+Cook by 31 January and earn up to 30 REEF back if people pick your token up. | Cocina antes del 31 de enero inclusive y recupera hasta 30 REEF si la gente adopta tu token. | Cozinhe até 31 de janeiro e receba até 30 REEF de volta se as pessoas adotarem seu token. | 1 月 31 日前烹制，如果有人使用您的代币，最高可获 30 REEF 返还。
+Until 31 January | Hasta el 31 de enero | Até 31 de janeiro | 截至 1 月 31 日
+Where it all started: a fair-launch meme on a bonding curve, served onto Reef with the LP burned. | Donde empezó todo: un meme de lanzamiento justo en una curva, servido en Reef con el LP quemado. | Onde tudo começou: um meme de lançamento justo em uma curva, servido na Reef com o LP queimado. | 一切的起点：在联合曲线上公平发射的 meme，上线 Reef 并销毁 LP。
+The house special | La especialidad de la casa | A especialidade da casa | 招牌菜
+Name it. Supply it. Cook it. | Nómbralo. Define la cantidad. Cocínalo. | Dê um nome. Defina a oferta. Cozinhe. | 命名。定量。烹制。
+One transaction, one contract, nothing hidden. | Una transacción, un contrato, nada oculto. | Uma transação, um contrato, nada escondido. | 一笔交易，一个合约，毫无隐藏。
+Order | Pedido | Pedido | 下单
+Serve | Servir | Servir | 上桌
+Pick a name, a ticker and a supply, and how much BDAG goes in the pool. That sets the starting price, shown before you confirm. | Elige nombre, símbolo y suministro, y cuánto BDAG va al pool. Eso fija el precio inicial, que ves antes de confirmar. | Escolha nome, símbolo e oferta, e quanto BDAG vai para o pool. Isso define o preço inicial, mostrado antes de confirmar. | 选择名称、代号和供应量，以及投入资金池的 BDAG 数量。这将决定初始价格，确认前会显示。
+One transaction makes your token, opens its Reef pool and burns the pool's LP. The rest of the supply lands in your wallet. | Una transacción crea tu token, abre su pool en Reef y quema el LP del pool. El resto del suministro llega a tu billetera. | Uma transação cria seu token, abre o pool na Reef e queima o LP do pool. O resto da oferta vai para a sua carteira. | 一笔交易即可创建代币、开设 Reef 资金池并销毁其 LP。其余供应量进入您的钱包。
+It's trading on Reef straight away, with a safety report anyone can check and a token page you can share. | Se negocia en Reef al instante, con un informe de seguridad que cualquiera puede ver y una página para compartir. | Já é negociado na Reef na hora, com um relatório de segurança que qualquer um pode ver e uma página para compartilhar. | 立即可在 Reef 上交易，附带任何人都能查看的安全报告和可分享的代币页面。
+A plain ERC-20 with verified code. The pool's LP is burned the moment it's made. | Un ERC-20 sencillo con código verificado. El LP del pool se quema en cuanto se crea. | Um ERC-20 simples com código verificado. O LP do pool é queimado assim que é criado. | 代码经过验证的标准 ERC-20。资金池的 LP 在创建时即被销毁。
+{a} pools are trading on Reef today. | Hoy hay {a} pools activos en Reef. | Hoje há {a} pools ativos na Reef. | 今天有 {a} 个资金池在 Reef 上交易。
+The rest of the Undercurrent Works line-up on chain 1404. | El resto de las aplicaciones de Undercurrent Works en la cadena 1404. | O restante dos aplicativos da Undercurrent Works na rede 1404. | Undercurrent Works 在 1404 链上的其他应用。
+Swap, pools and launchpad | Intercambio, pools y launchpad | Troca, pools e launchpad | 兑换、资金池和发射台
+Best price across DEXs | El mejor precio entre los DEX | O melhor preço entre as DEXs | 各 DEX 间的最优价格
+Peer-to-peer OTC | OTC entre particulares | OTC entre pessoas | 点对点 OTC
+Safety reports | Informes de seguridad | Relatórios de segurança | 安全报告
+Check any Reef token | Comprueba cualquier token de Reef | Verifique qualquer token da Reef | 检查任何 Reef 代币
+The oven's hot. | El horno está caliente. | O forno está quente. | 烤箱已热。
+Your token could be on Reef in the next minute. | Tu token podría estar en Reef en un minuto. | Seu token pode estar na Reef em um minuto. | 您的代币一分钟内就能在 Reef 上线。
+## Cook page
+Also cooking on Base | También cocinamos en Base | Também cozinhamos na Base | 也支持 Base
+Same Kitchen, on Base: your token's pool goes on Uniswap and you pay in ETH. For BlockDAG (chain 1404) and Reef, use the | La misma Kitchen, en Base: el pool de tu token va a Uniswap y pagas en ETH. Para BlockDAG (cadena 1404) y Reef, usa la pestaña | A mesma Kitchen, na Base: o pool do seu token fica na Uniswap e você paga em ETH. Para BlockDAG (rede 1404) e Reef, use a aba | 同一个 Kitchen，在 Base 上：代币的资金池位于 Uniswap，以 ETH 支付。如需 BlockDAG（1404 链）和 Reef，请使用
+tab. | . | . | 标签页。
+One transaction. | Una transacción. | Uma transação. | 一笔交易。
+Your token on | Tu token en | Seu token na | 您的代币上线
+Fill in the order and check the ticket. Your token and its own | Rellena el pedido y revisa el ticket. Tu token y su propio pool en | Preencha o pedido e confira o ticket. Seu token e o próprio pool na | 填写订单并核对小票。您的代币及其专属
+pool are made together, and the starting liquidity is locked forever. | se crean juntos, y la liquidez inicial queda bloqueada para siempre. | são criados juntos, e a liquidez inicial fica bloqueada para sempre. | 资金池会同时创建，初始流动性永久锁定。
+Sorry, | Perdón, | Desculpe, | 抱歉，
+We're | Está | Está | 我们
+CLOSED | CERRADO | FECHADO | 已打烊
+OPEN | ABIERTO | ABERTO | 营业中
+We're open | Está abierto | Está aberto | 营业中
+Sorry, we're closed: {a} | Está cerrado: {a} | Está fechado: {a} | 已打烊：{a}
+checking the kitchen… | mirando la cocina… | olhando a cozinha… | 正在查看厨房…
+Kitchen open 24/7 | Cocina abierta 24/7 | Cozinha aberta 24/7 | 厨房全天候开放
+opening soon | abrimos pronto | abre em breve | 即将开放
+back shortly | volvemos enseguida | já voltamos | 稍后回来
+coming soon | próximamente | em breve | 即将推出
+Cook a token by 31 Jan and earn | Cocina un token hasta el 31 de enero y recupera | Cozinhe um token até 31 de janeiro e receba | 1 月 31 日前烹制代币，可获返还
+up to 30 REEF | hasta 30 REEF | até 30 REEF | 最高 30 REEF
+back if people pick it up: 15 after a week, 15 more after two. The rules are easier now. | si la gente lo adopta: 15 tras una semana y 15 más tras dos. Las reglas ahora son más fáciles. | de volta se as pessoas adotarem: 15 após uma semana e mais 15 após duas. As regras agora são mais fáceis. | （需有人使用您的代币）：一周后 15，两周后再得 15。现在规则更宽松。
+REEF left in the pot · rules and live list → | REEF quedan en el bote · reglas y lista en vivo → | REEF restantes no pote · regras e lista ao vivo → | REEF 剩余奖池 · 规则和实时列表 →
+Launch on | Lanzar en | Lançar na | 发射到
+chain 1404 · pool on Reef | cadena 1404 · pool en Reef | rede 1404 · pool na Reef | 1404 链 · Reef 资金池
+pool on Uniswap | pool en Uniswap | pool na Uniswap | Uniswap 资金池
+One chain per launch: your token and its pool are made only on the chain you pick. | Una cadena por lanzamiento: tu token y su pool se crean solo en la cadena que elijas. | Uma rede por lançamento: seu token e o pool são criados só na rede que você escolher. | 每次只发射到一条链：代币及其资金池仅在您选择的链上创建。
+Your order | Tu pedido | Seu pedido | 您的订单
+Kitchen is open | La cocina está abierta | A cozinha está aberta | 厨房营业中
+Kitchen open | Cocina abierta | Cozinha aberta | 厨房营业中
+Opening soon | Abrimos pronto | Abre em breve | 即将开放
+Can't read the Kitchen | No se puede leer la Kitchen | Não foi possível ler a Kitchen | 无法读取 Kitchen
+(up to 32 characters) | (hasta 32 caracteres) | (até 32 caracteres) | （最多 32 个字符）
+(1 to 11 letters or numbers) | (de 1 a 11 letras o números) | (de 1 a 11 letras ou números) | （1 到 11 个字母或数字）
+(whole tokens, your choice: 1 million, 100 million and 1 billion are all common) | (tokens enteros, tú eliges: 1 millón, 100 millones y 1000 millones son habituales) | (tokens inteiros, você escolhe: 1 milhão, 100 milhões e 1 bilhão são comuns) | （整数枚，自行决定：100 万、1 亿和 10 亿都很常见）
+e.g. 21,000,000 | p. ej. 21,000,000 | ex.: 21,000,000 | 例如 21,000,000
+Logo | Logo | Logo | 徽标
+(optional · PNG, JPG, WebP or GIF · shown on Reef and here) | (opcional · PNG, JPG, WebP o GIF · se ve en Reef y aquí) | (opcional · PNG, JPG, WebP ou GIF · aparece na Reef e aqui) | （可选 · PNG、JPG、WebP 或 GIF · 显示在 Reef 和此处）
+Remove | Quitar | Remover | 移除
+Squared and shrunk to 256 x 256 in your browser. Added after cooking with a signed message (no gas). | Se recorta y reduce a 256 x 256 en tu navegador. Se añade después de cocinar con un mensaje firmado (sin gas). | Cortado e reduzido para 256 x 256 no seu navegador. Adicionado depois de cozinhar com uma mensagem assinada (sem gás). | 在您的浏览器中裁剪并缩小为 256 x 256。烹制完成后通过签名消息添加（无需 gas）。
+Into the | Al pool de | Para o pool na | 投入
+pool | ∅ | ∅ | 资金池
+(the rest comes to you) | (el resto es para ti) | (o resto vem para você) | （其余归您）
+Quick picks: how much you keep | Opciones rápidas: cuánto te quedas | Opções rápidas: quanto você fica | 快捷选择：您保留多少
+You keep: | Te quedas: | Você fica com: | 您保留：
+0% fair launch | 0% lanzamiento justo | 0% lançamento justo | 0% 公平发射
+Starting liquidity | Liquidez inicial | Liquidez inicial | 初始流动性
+paired with your tokens; at least | junto a tus tokens; mínimo | junto com seus tokens; no mínimo | 与您的代币配对；至少
+I understand the fee and the starting liquidity can't be taken back (the pool's LP is burned), the token is mine and nobody else's responsibility, and making a token doesn't give it any value. The contract is unaudited. | Entiendo que la tarifa y la liquidez inicial no se pueden recuperar (el LP del pool se quema), que el token es responsabilidad mía y de nadie más, y que crear un token no le da ningún valor. El contrato no está auditado. | Entendo que a taxa e a liquidez inicial não podem ser recuperadas (o LP do pool é queimado), que o token é responsabilidade minha e de mais ninguém, e que criar um token não dá nenhum valor a ele. O contrato não foi auditado. | 我理解费用和初始流动性无法收回（资金池的 LP 会被销毁），该代币由我本人负责，与他人无关，并且创建代币并不会赋予其任何价值。该合约未经审计。
+Switch to {a} (chain {b}) | Cambiar a {a} (cadena {b}) | Mudar para {a} (rede {b}) | 切换到 {a}（链 {b}）
+Switch to {a} | Cambiar a {a} | Mudar para {a} | 切换到 {a}
+Cook and serve | Cocinar y servir | Cozinhar e servir | 烹制并上桌
+Cook and serve for {a} | Cocinar y servir por {a} | Cozinhar e servir por {a} | 烹制并上桌（{a}）
+Cooking… | Cocinando… | Cozinhando… | 烹制中…
+The Kitchen opens soon | La Kitchen abre pronto | A Kitchen abre em breve | Kitchen 即将开放
+Order ticket | Ticket del pedido | Ticket do pedido | 订单小票
+TICKER | SÍMBOLO | SÍMBOLO | 代号
+Your token's name | El nombre de tu token | O nome do seu token | 您的代币名称
+To you | Para ti | Para você | 归您
+Starting price | Precio inicial | Preço inicial | 初始价格
+Starting value | Valor inicial | Valor inicial | 初始价值
+Kitchen fee | Tarifa de la Kitchen | Taxa da Kitchen | Kitchen 费用
+You pay | Pagas | Você paga | 您支付
+Trades on | Se negocia en | É negociado na | 创建后立即在
+the moment it's made | en cuanto se crea | assim que é criado | 上可交易
+Starting liquidity locked forever (LP burned) | Liquidez inicial bloqueada para siempre (LP quemado) | Liquidez inicial bloqueada para sempre (LP queimado) | 初始流动性永久锁定（LP 已销毁）
+No owner: nobody can mint more, ever | Sin dueño: nadie podrá emitir más, nunca | Sem dono: ninguém poderá emitir mais, nunca | 无所有者：任何人都永远无法增发
+No tax, no pause, no blocked wallets | Sin impuestos, sin pausa, sin billeteras bloqueadas | Sem taxa, sem pausa, sem carteiras bloqueadas | 无交易税、不可暂停、不封锁钱包
+Shows clean on Reef's safety report | Sale limpio en el informe de seguridad de Reef | Aparece limpo no relatório de segurança da Reef | 在 Reef 安全报告中显示无异常
+Looks good. | Todo bien. | Tudo certo. | 没问题。
+Looks good. You'll sign for it after cooking (no gas). | Todo bien. Lo firmarás después de cocinar (sin gas). | Tudo certo. Você assina depois de cozinhar (sem gás). | 没问题。烹制完成后需要您签名（无需 gas）。
+Too long: {a} of 32 bytes (emoji and accents count as more than one). | Demasiado largo: {a} de 32 bytes (los emojis y acentos cuentan más de uno). | Longo demais: {a} de 32 bytes (emojis e acentos contam mais de um). | 太长：{a}/32 字节（中文、表情和重音字符占多个字节）。
+No spaces at the start or end. | Sin espacios al principio ni al final. | Sem espaços no começo ou no fim. | 开头和结尾不能有空格。
+No hidden or control characters. | Sin caracteres ocultos ni de control. | Sem caracteres ocultos ou de controle. | 不能包含隐藏字符或控制字符。
+Letters A to Z and numbers only, up to 11. No spaces or symbols. | Solo letras de la A a la Z y números, hasta 11. Sin espacios ni símbolos. | Só letras de A a Z e números, até 11. Sem espaços nem símbolos. | 仅限 A 到 Z 字母和数字，最多 11 个。不能有空格或符号。
+{a} is reserved, so nobody can copy it here. | {a} está reservado, para que nadie lo copie aquí. | {a} está reservado, para que ninguém o copie aqui. | {a} 已保留，此处任何人都无法仿冒。
+Whole numbers only. | Solo números enteros. | Só números inteiros. | 仅限整数。
+At least 1. | Al menos 1. | Pelo menos 1. | 至少为 1。
+At most 1,000,000,000,000,000 (one quadrillion). | Como máximo 1,000,000,000,000,000 (mil billones). | No máximo 1,000,000,000,000,000 (um quatrilhão). | 最多 1,000,000,000,000,000（一千万亿）。
+A number of {a}, like {b}. | Una cantidad de {a}, como {b}. | Uma quantidade de {a}, como {b}. | 输入 {a} 数量，例如 {b}。
+At least {a}. | Al menos {a}. | Pelo menos {a}. | 至少 {a}。
+Paired with your tokens in the pool, and locked there for good. | Va al pool junto a tus tokens y queda bloqueado allí para siempre. | Vai para o pool com seus tokens e fica bloqueado lá para sempre. | 与您的代币在资金池中配对，并永久锁定。
+Your wallet has {a}. This order needs {b}, plus a little for gas. | Tu billetera tiene {a}. Este pedido necesita {b}, más un poco para gas. | Sua carteira tem {a}. Este pedido precisa de {b}, mais um pouco para o gás. | 您的钱包有 {a}。此订单需要 {b}，另加少量 gas。
+Your wallet has {a}. This order needs {b}, plus a little for gas. Lower the starting liquidity or add {c}. Nothing was sent. | Tu billetera tiene {a}. Este pedido necesita {b}, más un poco para gas. Baja la liquidez inicial o añade {c}. No se envió nada. | Sua carteira tem {a}. Este pedido precisa de {b}, mais um pouco para o gás. Diminua a liquidez inicial ou adicione {c}. Nada foi enviado. | 您的钱包有 {a}。此订单需要 {b}，另加少量 gas。请降低初始流动性或补充 {c}。未发送任何内容。
+A token with this name already trades on Reef: {a} ({b}). Buyers may think yours is a copy, so a different name is safer. | Ya hay un token con este nombre en Reef: {a} ({b}). Los compradores pueden pensar que el tuyo es una copia: mejor otro nombre. | Já existe um token com este nome na Reef: {a} ({b}). Compradores podem achar que o seu é uma cópia: melhor outro nome. | Reef 上已有同名代币：{a}（{b}）。买家可能会认为您的是仿冒品，换一个名称更稳妥。
+A token with this ticker already trades on Reef: {a} ({b}). Buyers may think yours is a copy, so a different ticker is safer. | Ya hay un token con este símbolo en Reef: {a} ({b}). Los compradores pueden pensar que el tuyo es una copia: mejor otro símbolo. | Já existe um token com este símbolo na Reef: {a} ({b}). Compradores podem achar que o seu é uma cópia: melhor outro símbolo. | Reef 上已有相同代号的代币：{a}（{b}）。买家可能会认为您的是仿冒品，换一个代号更稳妥。
+You keep {a}% of the supply. That's a lot: buyers often see a big creator share as a risk that you sell on them. Most launches keep 10% or less. | Te quedas con el {a}% del suministro. Es mucho: los compradores suelen ver como un riesgo que el creador tenga tanto y pueda vender. La mayoría se queda con un 10% o menos. | Você fica com {a}% da oferta. É muito: compradores costumam ver uma parte grande do criador como risco de venda. A maioria fica com 10% ou menos. | 您保留 {a}% 的供应量。这很多：买家常把创建者的大份额视为抛售风险。大多数发射保留 10% 或更少。
+All of it into the pool: a pure fair launch, you keep none. | Todo va al pool: un lanzamiento justo puro, no te quedas nada. | Tudo vai para o pool: um lançamento justo puro, você não fica com nada. | 全部投入资金池：纯公平发射，您不保留任何份额。
+You keep {a}% of the supply. | Te quedas con el {a}% del suministro. | Você fica com {a}% da oferta. | 您保留 {a}% 的供应量。
+Checking your order… | Revisando tu pedido… | Conferindo seu pedido… | 正在核对您的订单…
+Confirm in your wallet: {a} in total… | Confirma en tu billetera: {a} en total… | Confirme na sua carteira: {a} no total… | 请在钱包中确认：共 {a}…
+Request cancelled in your wallet. | Solicitud cancelada en tu billetera. | Pedido cancelado na sua carteira. | 已在钱包中取消请求。
+The transaction failed on-chain. | La transacción falló en la cadena. | A transação falhou na rede. | 交易在链上失败。
+Not enough {a} for the fee, the starting liquidity and gas. | No hay suficiente {a} para la tarifa, la liquidez inicial y el gas. | {a} insuficiente para a taxa, a liquidez inicial e o gás. | {a} 不足以支付费用、初始流动性和 gas。
+That ticker is reserved. | Ese símbolo está reservado. | Esse símbolo está reservado. | 该代号已保留。
+That ticker isn't allowed. | Ese símbolo no está permitido. | Esse símbolo não é permitido. | 不允许使用该代号。
+That name isn't allowed. | Ese nombre no está permitido. | Esse nome não é permitido. | 不允许使用该名称。
+That supply isn't allowed. | Ese suministro no está permitido. | Essa oferta não é permitida. | 不允许该供应量。
+The pool share must be 10% to 100%. | La parte del pool debe ser del 10% al 100%. | A parte do pool deve ser de 10% a 100%. | 资金池份额必须为 10% 到 100%。
+The fee or the minimum liquidity changed. Reload the page and try again. | La tarifa o la liquidez mínima cambió. Recarga la página y prueba otra vez. | A taxa ou a liquidez mínima mudou. Recarregue a página e tente de novo. | 费用或最低流动性已变更。请刷新页面后重试。
+{a} turned this down without giving a reason. Nothing was sent and nothing was charged. Wait a minute and try again, or try a smaller starting liquidity. | {a} lo rechazó sin dar un motivo. No se envió ni se cobró nada. Espera un minuto y prueba otra vez, o usa menos liquidez inicial. | {a} recusou sem dar um motivo. Nada foi enviado nem cobrado. Espere um minuto e tente de novo, ou use menos liquidez inicial. | {a} 拒绝了此请求且未说明原因。未发送任何内容，也未收取费用。请等待一分钟后重试，或降低初始流动性。
+Your wallet isn't on {a}. Switch network and try again. | Tu billetera no está en {a}. Cambia de red y prueba otra vez. | Sua carteira não está na {a}. Mude de rede e tente de novo. | 您的钱包不在 {a} 网络。请切换网络后重试。
+Done. | Listo. | Pronto. | 完成。
+Order up! | ¡Pedido listo! | Pedido pronto! | 出餐啦！
+({a}) is live on {b} ({c}) with {d} tokens and {e} in its pool. | ({a}) ya está en {b} ({c}) con {d} tokens y {e} en su pool. | ({a}) já está na {b} ({c}) com {d} tokens e {e} no pool. | （{a}）已在 {b}（{c}）上线，资金池中有 {d} 枚代币和 {e}。
+({a}) is live on {b} ({c}) with {d} tokens and {e} in its pool, and {f} tokens are in your wallet. | ({a}) ya está en {b} ({c}) con {d} tokens y {e} en su pool, y {f} tokens están en tu billetera. | ({a}) já está na {b} ({c}) com {d} tokens e {e} no pool, e {f} tokens estão na sua carteira. | （{a}）已在 {b}（{c}）上线，资金池中有 {d} 枚代币和 {e}，另有 {f} 枚代币在您的钱包中。
+It's live on | Ya está en | Já está na | 已上线
+Your pool is open for trading now. | Tu pool ya está abierto. | Seu pool já está aberto. | 您的资金池现已开放交易。
+Trade it on | Opera en | Negocie na | 前往交易：
+see the pool | ver el pool | ver o pool | 查看资金池
+Add your logo | Añade tu logo | Adicione seu logo | 添加您的徽标
+Sign a short message in your wallet (no gas) to show your logo on | Firma un mensaje corto en tu billetera (sin gas) para mostrar tu logo en | Assine uma mensagem curta na sua carteira (sem gás) para mostrar seu logo na | 在钱包中签署一条短消息（无需 gas），即可将徽标显示在
+and in Fresh tokens. | y en Tokens recién hechos. | e em Tokens recém-feitos. | 和“新出炉代币”中。
+Sign and add logo | Firmar y añadir logo | Assinar e adicionar logo | 签名并添加徽标
+Logo added ✓ | Logo añadido ✓ | Logo adicionado ✓ | 徽标已添加 ✓
+Logo added ✓ It shows on Reef within a minute. | Logo añadido ✓ Aparece en Reef en un minuto. | Logo adicionado ✓ Aparece na Reef em um minuto. | 徽标已添加 ✓ 一分钟内会显示在 Reef 上。
+Liquidity locked forever | Liquidez bloqueada para siempre | Liquidez bloqueada para sempre | 流动性永久锁定
+The pool's LP tokens went to the dead address in the same transaction, so nobody, including you, can pull that liquidity. | Los tokens LP del pool fueron a la dirección muerta en la misma transacción: nadie, ni tú, puede retirar esa liquidez. | Os tokens LP do pool foram para o endereço morto na mesma transação: ninguém, nem você, pode retirar essa liquidez. | 资金池的 LP 代币已在同一笔交易中转入死地址，因此包括您在内的任何人都无法撤走这部分流动性。
+Share your safety report | Comparte tu informe de seguridad | Compartilhe seu relatório de segurança | 分享您的安全报告
+Proof it's a clean Kitchen token with locked liquidity. | La prueba de que es un token limpio de la Kitchen con liquidez bloqueada. | A prova de que é um token limpo da Kitchen com liquidez bloqueada. | 证明这是流动性已锁定的正规 Kitchen 代币。
+See the report | Ver el informe | Ver o relatório | 查看报告
+Show the proof | Muestra la prueba | Mostre a prova | 出示证明
+The token's code and the burned LP are public for anyone to check. | El código del token y el LP quemado son públicos: cualquiera puede comprobarlos. | O código do token e o LP queimado são públicos: qualquer um pode conferir. | 代币代码和已销毁的 LP 均公开，任何人都可查验。
+See it on Basescan | Verlo en Basescan | Ver no Basescan | 在 Basescan 上查看
+Cooking on Reef | En el fuego en Reef | No fogo na Reef | Reef 热炒中
+All pools → | Todos los pools → | Todos os pools → | 所有资金池 →
+NEW | NUEVO | NOVO | 新
+Trade {a} on Reef | Negocia {a} en Reef | Negocie {a} na Reef | 在 Reef 上交易 {a}
+Add or change a logo | Añadir o cambiar un logo | Adicionar ou trocar um logo | 添加或更换徽标
+For tokens you made in the Kitchen, or any BlockDAG token you deployed or own (pick "Another token" and paste its address). Connect that wallet and sign a short message (no gas). Logos must be yours to use; copied or offensive ones are removed. | Para tokens que hiciste en la Kitchen, o cualquier token de BlockDAG que desplegaste o del que eres dueño (elige "Otro token" y pega su dirección). Conecta esa billetera y firma un mensaje corto (sin gas). Debes tener derecho a usar el logo; los copiados u ofensivos se eliminan. | Para tokens que você fez na Kitchen, ou qualquer token da BlockDAG que você implantou ou possui (escolha "Outro token" e cole o endereço). Conecte essa carteira e assine uma mensagem curta (sem gás). Você precisa ter direito de usar o logo; copiados ou ofensivos são removidos. | 适用于您在 Kitchen 创建的代币，或您部署或拥有的任何 BlockDAG 代币（选择“其他代币”并粘贴地址）。连接该钱包并签署一条短消息（无需 gas）。徽标必须是您有权使用的；仿冒或冒犯性的徽标会被移除。
+Your token | Tu token | Seu token | 您的代币
+Connect your wallet to see your tokens | Conecta tu billetera para ver tus tokens | Conecte sua carteira para ver seus tokens | 连接钱包以查看您的代币
+Looking up your tokens… | Buscando tus tokens… | Buscando seus tokens… | 正在查找您的代币…
+This wallet hasn't made a token in the Kitchen | Esta billetera no ha creado ningún token en la Kitchen | Esta carteira não criou nenhum token na Kitchen | 此钱包尚未在 Kitchen 创建代币
+Another token I deployed or own (paste its address) | Otro token que desplegué o del que soy dueño (pega su dirección) | Outro token que implantei ou possuo (cole o endereço) | 我部署或拥有的其他代币（粘贴其地址）
+Token address (0x…) | Dirección del token (0x…) | Endereço do token (0x…) | 代币地址 (0x…)
+Logo image | Imagen del logo | Imagem do logo | 徽标图片
+Add a description and links too, or take over a token whose creator has gone quiet: | Añade también una descripción y enlaces, o toma el control de un token cuyo creador ya no aparece: | Adicione também descrição e links, ou assuma um token cujo criador sumiu: | 还可以添加简介和链接，或接管创建者已沉寂的代币：
+Token profiles and community takeovers → | Perfiles de tokens y tomas de control → | Perfis de tokens e tomadas de controle → | 代币资料与社区接管 →
+Pick a PNG, JPG, WebP or GIF image. | Elige una imagen PNG, JPG, WebP o GIF. | Escolha uma imagem PNG, JPG, WebP ou GIF. | 请选择 PNG、JPG、WebP 或 GIF 图片。
+That image is over 10 MB. | Esa imagen pesa más de 10 MB. | Essa imagem tem mais de 10 MB. | 该图片超过 10 MB。
+That image couldn't be opened. | No se pudo abrir esa imagen. | Não foi possível abrir essa imagem. | 无法打开该图片。
+Couldn't make that image small enough. Try a simpler one. | No se pudo reducir lo suficiente esa imagen. Prueba otra más sencilla. | Não foi possível reduzir essa imagem o bastante. Tente uma mais simples. | 无法将该图片缩小到足够小。请换一张更简单的。
+Connect your wallet first. | Conecta primero tu billetera. | Conecte sua carteira primeiro. | 请先连接钱包。
+The logo service didn't accept it. Try again in a minute. | El servicio de logos no lo aceptó. Prueba en un minuto. | O serviço de logos não aceitou. Tente em um minuto. | 徽标服务未接受。请一分钟后重试。
+Paste the token's 0x address. | Pega la dirección 0x del token. | Cole o endereço 0x do token. | 请粘贴代币的 0x 地址。
+Pick one of your tokens. | Elige uno de tus tokens. | Escolha um dos seus tokens. | 请选择您的一个代币。
+Choose an image first. | Elige primero una imagen. | Escolha uma imagem primeiro. | 请先选择图片。
+The newest tokens made here, all trading on | Los tokens más nuevos hechos aquí, todos en | Os tokens mais novos feitos aqui, todos na | 在此创建的最新代币，全部可交易于
+. Same name or ticker as another token? Always check the address. | . ¿Mismo nombre o símbolo que otro token? Comprueba siempre la dirección. | . Mesmo nome ou símbolo de outro token? Confira sempre o endereço. | 。与其他代币的名称或代号相同？请务必核对地址。
+The first tokens show up here once the Kitchen opens. | Los primeros tokens saldrán aquí cuando abra la Kitchen. | Os primeiros tokens aparecem aqui quando a Kitchen abrir. | Kitchen 开放后，首批代币会显示在此处。
+Community takeover | Gestión de la comunidad | Gestão da comunidade | 社区接管
+Trade on {a} | Negociar en {a} | Negociar na {a} | 在 {a} 上交易
+Safety report | Informe de seguridad | Relatório de segurança | 安全报告
+Token page | Página del token | Página do token | 代币页面
+1. Order | 1. Pedido | 1. Pedido | 1. 下单
+2. Cook | 2. Cocinar | 2. Cozinhar | 2. 烹制
+3. Serve | 3. Servir | 3. Servir | 3. 上桌
+Pick a name, a ticker and a supply, how much goes into the pool and how much | Elige nombre, símbolo y suministro, cuánto va al pool y con cuánto | Escolha nome, símbolo e oferta, quanto vai para o pool e com quanto | 选择名称、代号和供应量、投入资金池的数量，以及与之配对的
+to pair it with. That sets the starting price, shown before you confirm. | se empareja. Eso fija el precio inicial, que ves antes de confirmar. | será pareado. Isso define o preço inicial, mostrado antes de confirmar. | 数量。这将决定初始价格，确认前会显示。
+One transaction makes your token, opens its TOKEN/ | Una transacción crea tu token, abre su pool TOKEN/ | Uma transação cria seu token, abre o pool TOKEN/ | 一笔交易即可创建代币，开设 TOKEN/
+pool on | en | na | 资金池于
+and burns the pool's LP. The rest of the supply comes to you; the | y quema el LP del pool. El resto del suministro es para ti; la tarifa de | e queima o LP do pool. O resto da oferta vem para você; a taxa de | ，并销毁其 LP。其余供应量归您；费用
+fee goes to | va a | vai para | 归
+Reef's treasury | la tesorería de Reef | a tesouraria da Reef | Reef 金库
+the Kitchen's treasury | la tesorería de la Kitchen | a tesouraria da Kitchen | Kitchen 金库
+It's trading on | Se negocia en | É negociado na | 立即在
+straight away, with liquidity nobody can pull. | al instante, con liquidez que nadie puede retirar. | na hora, com liquidez que ninguém pode retirar. | 上交易，流动性无人能撤走。
+Share the safety report. | Comparte el informe de seguridad. | Compartilhe o relatório de segurança. | 分享安全报告。
+You're free to list it anywhere else later too. | Después también puedes listarlo donde quieras. | Depois você também pode listá-lo onde quiser. | 之后您也可以在其他任何地方上架。
+Unaudited. | Sin auditar. | Não auditado. | 未经审计。
+The Kitchen contract has tests and an internal review, but no independent audit. Source on | El contrato de la Kitchen tiene pruebas y una revisión interna, pero ninguna auditoría independiente. Código en | O contrato da Kitchen tem testes e uma revisão interna, mas nenhuma auditoria independente. Código no | Kitchen 合约有测试和内部审查，但没有独立审计。源代码见
+Your token, your responsibility. | Tu token, tu responsabilidad. | Seu token, sua responsabilidade. | 您的代币，您负责。
+The Kitchen makes the token and its first | La Kitchen crea el token y su primer pool en | A Kitchen cria o token e o primeiro pool na | Kitchen 仅创建代币及其首个
+pool, nothing more. It doesn't promote or vouch for anything made here, and a creator can still sell the part of the supply they kept. | , nada más. No promociona ni avala nada de lo que se hace aquí, y un creador puede vender la parte del suministro que se quedó. | , nada mais. Ela não promove nem garante nada do que é feito aqui, e um criador ainda pode vender a parte da oferta que guardou. | 资金池，仅此而已。它不推广或担保此处创建的任何代币，创建者仍可出售其保留的供应量。
+Not advice. | No es asesoramiento. | Não é aconselhamento. | 非建议。
+Nothing here is financial, legal or tax advice. Check what applies to you where you live before launching a token. | Nada de esto es asesoramiento financiero, legal ni fiscal. Comprueba qué normas se aplican donde vives antes de lanzar un token. | Nada aqui é aconselhamento financeiro, jurídico ou tributário. Verifique o que se aplica onde você mora antes de lançar um token. | 此处内容均不构成财务、法律或税务建议。发射代币前，请了解您所在地的适用规定。
+## Token page
+Token address | Dirección del token | Endereço do token | 代币地址
+Paste a token address to open its page. | Pega la dirección de un token para abrir su página. | Cole o endereço de um token para abrir a página. | 粘贴代币地址以打开其页面。
+Profile text is written by the token's creator or, after a community takeover, its holders. It isn't checked by the Kitchen. Prices come from the token's Reef pool. Not financial advice. Built by | El texto del perfil lo escribe el creador del token o, tras una toma de control, sus holders. La Kitchen no lo verifica. Los precios vienen del pool del token en Reef. No es asesoramiento financiero. Hecho por | O texto do perfil é escrito pelo criador do token ou, após uma tomada de controle, pelos holders. A Kitchen não o verifica. Os preços vêm do pool do token na Reef. Não é aconselhamento financeiro. Feito por | 资料文字由代币创建者撰写，或在社区接管后由持有者撰写，Kitchen 未作核实。价格来自该代币的 Reef 资金池。非财务建议。开发：
+That isn't a token address. | Eso no es la dirección de un token. | Isso não é um endereço de token. | 这不是代币地址。
+Reading the chain… | Leyendo la cadena… | Lendo a rede… | 正在读取链上数据…
+That address isn't a token on BlockDAG (chain 1404). | Esa dirección no es un token en BlockDAG (cadena 1404). | Esse endereço não é um token na BlockDAG (rede 1404). | 该地址不是 BlockDAG（1404 链）上的代币。
+Couldn't reach BlockDAG just now. Try again in a minute. | No pudimos conectar con BlockDAG ahora. Prueba en un minuto. | Não foi possível acessar a BlockDAG agora. Tente em um minuto. | 暂时无法连接 BlockDAG。请一分钟后重试。
+Cooked in the Kitchen | Cocinado en la Kitchen | Cozinhado na Kitchen | Kitchen 出品
+No owner · no tax · no mint | Sin dueño · sin impuestos · sin emisión | Sem dono · sem taxa · sem emissão | 无所有者 · 无税 · 不可增发
+Community takeover · {a} | Gestión de la comunidad · {a} | Gestão da comunidade · {a} | 社区接管 · {a}
+Takeover pending | Toma de control pendiente | Tomada de controle pendente | 接管待生效
+No description yet. | Aún no hay descripción. | Ainda sem descrição. | 暂无简介。
+Another token has this name | Otro token tiene este nombre | Outro token tem este nome | 另一个代币使用了此名称
+This one: | Este: | Este: | 当前代币：
+The other: | El otro: | O outro: | 另一个：
+Open it | Abrirlo | Abrir | 打开
+Anyone can pick any name. Check with the project which address is theirs before you buy. | Cualquiera puede elegir cualquier nombre. Confirma con el proyecto cuál es su dirección antes de comprar. | Qualquer pessoa pode escolher qualquer nome. Confirme com o projeto qual é o endereço dele antes de comprar. | 任何人都可以使用任何名称。买入前请向项目方确认其地址。
+price in BDAG | precio en BDAG | preço em BDAG | BDAG 价格
+24 hours | 24 horas | 24 horas | 24 小时
+liquidity (BDAG) | liquidez (BDAG) | liquidez (BDAG) | 流动性 (BDAG)
+24h volume (BDAG) | volumen 24 h (BDAG) | volume 24h (BDAG) | 24 小时成交量 (BDAG)
+No Reef pool data for this token yet. | Aún no hay datos de un pool en Reef para este token. | Ainda não há dados de pool na Reef para este token. | 该代币暂无 Reef 资金池数据。
+Know what you buy | Conoce lo que compras | Saiba o que você compra | 买入前先了解
+Made in | Hecho en | Feito em | 创建于
+the Kitchen | la Kitchen | a Kitchen | Kitchen
+outside the Kitchen | fuera de la Kitchen | fora da Kitchen | Kitchen 之外
+Contract | Contrato | Contrato | 合约
+no owner, no tax, no mint | sin dueño, sin impuestos, sin emisión | sem dono, sem taxa, sem emissão | 无所有者、无税、不可增发
+not a Kitchen contract: check the safety report | no es un contrato de la Kitchen: mira el informe de seguridad | não é um contrato da Kitchen: veja o relatório de segurança | 非 Kitchen 合约：请查看安全报告
+Reef pool since | Pool en Reef desde | Pool na Reef desde | Reef 资金池始于
+no Reef pool yet | aún sin pool en Reef | ainda sem pool na Reef | 暂无 Reef 资金池
+Pool liquidity locked or burned | Liquidez del pool bloqueada o quemada | Liquidez do pool bloqueada ou queimada | 已锁定或销毁的资金池流动性
+Different buyers this week | Compradores distintos esta semana | Compradores diferentes nesta semana | 本周不同买家数
+{a} wallet | {a} billetera | {a} carteira | {a} 个钱包
+{a} wallets | {a} billeteras | {a} carteiras | {a} 个钱包
+none yet | ninguno aún | nenhum ainda | 暂无
+Last trade | Última operación | Última negociação | 最近成交
+Who runs the profile | Quién gestiona el perfil | Quem gerencia o perfil | 资料管理者
+the community | la comunidad | a comunidade | 社区
+the creator | el creador | o criador | 创建者
+First buyers (first 5 seconds) | Primeros compradores (primeros 5 segundos) | Primeiros compradores (primeiros 5 segundos) | 首批买家（前 5 秒）
+checking… | comprobando… | verificando… | 检查中…
+nobody: a slow, open start | nadie: un inicio tranquilo y abierto | ninguém: um início calmo e aberto | 无人：平稳公开的开局
+{a} wallet, {b} of supply | {a} billetera, {b} del suministro | {a} carteira, {b} da oferta | {a} 个钱包，占供应量 {b}
+{a} wallets, {b} of supply | {a} billeteras, {b} del suministro | {a} carteiras, {b} da oferta | {a} 个钱包，占供应量 {b}
+{a} wallet ({b} in the launch block), {c} of supply | {a} billetera ({b} en el bloque de lanzamiento), {c} del suministro | {a} carteira ({b} no bloco de lançamento), {c} da oferta | {a} 个钱包（{b} 个在发射区块），占供应量 {c}
+{a} wallets ({b} in the launch block), {c} of supply | {a} billeteras ({b} en el bloque de lanzamiento), {c} del suministro | {a} carteiras ({b} no bloco de lançamento), {c} da oferta | {a} 个钱包（{b} 个在发射区块），占供应量 {c}
+Who bought first | Quién compró primero | Quem comprou primeiro | 谁最先买入
+· launch block · {a} of supply for {b} BDAG | · bloque de lanzamiento · {a} del suministro por {b} BDAG | · bloco de lançamento · {a} da oferta por {b} BDAG | · 发射区块 · 以 {b} BDAG 买入供应量的 {a}
+· block +{a} · {b} of supply for {c} BDAG | · bloque +{a} · {b} del suministro por {c} BDAG | · bloco +{a} · {b} da oferta por {c} BDAG | · 区块 +{a} · 以 {c} BDAG 买入供应量的 {b}
+Block 0 is the block the pool was made in: a buy there was bundled with the launch or made by a bot. Big early buys can be sold later. | El bloque 0 es en el que se creó el pool: una compra allí iba junto con el lanzamiento o la hizo un bot. Las compras grandes del inicio pueden venderse después. | O bloco 0 é aquele em que o pool foi criado: uma compra nele veio junto com o lançamento ou foi feita por um bot. Compras grandes do início podem ser vendidas depois. | 区块 0 是创建资金池的区块：该区块内的买入与发射捆绑，或由机器人完成。早期的大额买入之后可能会被卖出。
+Tip the cook | Propina para el cocinero | Gorjeta para o cozinheiro | 打赏厨师
+Like {a}? Send its creator a few BDAG. It goes straight from your wallet to theirs. The Kitchen takes nothing. | ¿Te gusta {a}? Envía unos BDAG a su creador. Van directos de tu billetera a la suya. La Kitchen no se queda nada. | Gosta de {a}? Envie alguns BDAG ao criador. Vai direto da sua carteira para a dele. A Kitchen não fica com nada. | 喜欢 {a}？给创建者送一些 BDAG。直接从您的钱包转到对方钱包，Kitchen 不收取任何费用。
+Tip amount in BDAG | Propina en BDAG | Gorjeta em BDAG | 打赏金额 (BDAG)
+Send tip | Enviar propina | Enviar gorjeta | 发送打赏
+Creator: | Creador: | Criador: | 创建者：
+(from the token's profile, not checked) | (del perfil del token, sin verificar) | (do perfil do token, não verificado) | （来自代币资料，未核实）
+A tip is a gift: it doesn't buy tokens or anything else, and it can't be undone. | Una propina es un regalo: no compra tokens ni nada más, y no se puede deshacer. | Uma gorjeta é um presente: não compra tokens nem nada mais, e não pode ser desfeita. | 打赏属于赠予：不会购买代币或任何其他东西，且无法撤销。
+Enter how many BDAG to send. | Escribe cuántos BDAG enviar. | Digite quantos BDAG enviar. | 请输入要发送的 BDAG 数量。
+That's your own token, so there's no tip to send. | Es tu propio token, así que no hay propina que enviar. | É o seu próprio token, então não há gorjeta para enviar. | 这是您自己的代币，无需打赏。
+Confirm the tip in your wallet… | Confirma la propina en tu billetera… | Confirme a gorjeta na sua carteira… | 请在钱包中确认打赏…
+Sending… | Enviando… | Enviando… | 发送中…
+Thanks! {a} BDAG sent to the creator. | ¡Gracias! {a} BDAG enviados al creador. | Obrigado! {a} BDAG enviados ao criador. | 谢谢！已向创建者发送 {a} BDAG。
+Tip cancelled. | Propina cancelada. | Gorjeta cancelada. | 打赏已取消。
+Not enough BDAG in this wallet for the tip and gas. | No hay suficiente BDAG en esta billetera para la propina y el gas. | BDAG insuficiente nesta carteira para a gorjeta e o gás. | 此钱包中的 BDAG 不足以支付打赏和 gas。
+The tip didn't go through. Try again in a minute. | La propina no salió. Prueba en un minuto. | A gorjeta não foi enviada. Tente em um minuto. | 打赏未成功。请一分钟后重试。
+Copy this page's link | Copiar el enlace de esta página | Copiar o link desta página | 复制本页链接
+Link copied ✓ | Enlace copiado ✓ | Link copiado ✓ | 链接已复制 ✓
+Copy failed | No se pudo copiar | Não foi possível copiar | 复制失败
+Share on X | Compartir en X | Compartilhar no X | 分享到 X
+Explorer | Explorador | Explorador | 浏览器
+Edit profile or community takeover | Editar perfil o toma de control | Editar perfil ou tomada de controle | 编辑资料或社区接管
+## Profiles
+Token profile | Perfil del token | Perfil do token | 代币资料
+The description, links and logo people see for a token on the Kitchen and Reef. The token's creator manages it, and if they go quiet, holders can take it over. Every change is a signed message: no gas, no transaction. | La descripción, los enlaces y el logo que la gente ve de un token en la Kitchen y en Reef. Lo gestiona el creador del token y, si deja de aparecer, los holders pueden tomar el control. Cada cambio es un mensaje firmado: sin gas ni transacción. | A descrição, os links e o logo que as pessoas veem de um token na Kitchen e na Reef. O criador do token gerencia e, se ele sumir, os holders podem assumir. Cada mudança é uma mensagem assinada: sem gás nem transação. | 人们在 Kitchen 和 Reef 上看到的代币简介、链接和徽标。由代币创建者管理；若创建者沉寂，持有者可以接管。每次更改都是一条签名消息：无需 gas，也无需交易。
+(BlockDAG, chain 1404) | (BlockDAG, cadena 1404) | (BlockDAG, rede 1404) | （BlockDAG，1404 链）
+Look up | Buscar | Buscar | 查找
+Token | Token | Token | 代币
+Claim this token | Reclamar este token | Assumir este token | 申请接管此代币
+Cancel takeover | Cancelar la toma de control | Cancelar a tomada de controle | 取消接管
+Cancel claim | Cancelar la solicitud | Cancelar o pedido | 取消申请
+End takeover (creator or admin) | Terminar la toma de control (creador o admin) | Encerrar a tomada de controle (criador ou admin) | 结束接管（创建者或管理员）
+Edit the profile | Editar el perfil | Editar o perfil | 编辑资料
+For the wallet that made the token in the Kitchen or deployed it, the token's owner, or the holder managing it after a takeover. Works for any token on BlockDAG, not just Kitchen ones. A change by the creator ends any takeover. | Para la billetera que creó el token en la Kitchen o lo desplegó, el dueño del token, o el holder que lo gestiona tras una toma de control. Sirve para cualquier token de BlockDAG, no solo los de la Kitchen. Un cambio del creador termina cualquier toma de control. | Para a carteira que criou o token na Kitchen ou o implantou, o dono do token, ou o holder que o gerencia após uma tomada de controle. Funciona para qualquer token da BlockDAG, não só os da Kitchen. Uma mudança do criador encerra qualquer tomada de controle. | 适用于在 Kitchen 创建或部署该代币的钱包、代币所有者，或接管后管理它的持有者。适用于 BlockDAG 上的任何代币，不限于 Kitchen 代币。创建者的任何更改都会结束接管。
+Description | Descripción | Descrição | 简介
+(up to 280 characters) | (hasta 280 caracteres) | (até 280 caracteres) | （最多 280 个字符）
+Website | Sitio web | Site | 网站
+(https:// only) | (solo https://) | (só https://) | （仅限 https://）
+(handle) | (usuario) | (usuário) | （用户名）
+(public username or group) | (usuario o grupo público) | (usuário ou grupo público) | （公开用户名或群组）
+@handle | @usuario | @usuario | @用户名
+@group | @grupo | @grupo | @群组
+Sign and save | Firmar y guardar | Assinar e salvar | 签名并保存
+To change the logo, use | Para cambiar el logo, usa | Para trocar o logo, use | 如需更换徽标，请使用
+on the Kitchen's front page with the same wallet. | en la Kitchen con la misma billetera. | na Kitchen com a mesma carteira. | （在 Kitchen 中，使用同一钱包）。
+Recent changes | Cambios recientes | Mudanças recentes | 最近更改
+How a community takeover works | Cómo funciona una toma de control de la comunidad | Como funciona uma tomada de controle pela comunidade | 社区接管如何运作
+For Kitchen tokens with a Reef pool | Para tokens de la Kitchen con pool en Reef | Para tokens da Kitchen com pool na Reef | 适用于拥有 Reef 资金池的 Kitchen 代币
+whose creator hasn't changed the logo or profile for | cuyo creador no ha cambiado el logo ni el perfil en | cujo criador não mudou o logo nem o perfil por | ，且其创建者未更改徽标或资料已达
+30 days | 30 días | 30 dias | 30 天
+(if never, counted from when the pool opened). | (si nunca lo hizo, se cuenta desde que abrió el pool). | (se nunca mudou, conta desde a abertura do pool). | （若从未更改，则从资金池开设时算起）。
+The claiming wallet holds at least 2% | La billetera que lo reclama tiene al menos el 2% | A carteira que pede tem pelo menos 2% | 申请钱包至少持有 2%
+of the supply. The Reef pool and burned tokens don't count towards the supply. | del suministro. El pool de Reef y los tokens quemados no cuentan en el suministro. | da oferta. O pool da Reef e os tokens queimados não contam na oferta. | 的供应量。Reef 资金池和已销毁的代币不计入供应量。
+7 days' notice. | Aviso de 7 días. | Aviso de 7 dias. | 7 天公示期。
+The token's page shows "Takeover pending", and the creator or an admin can cancel it. | La página del token muestra "Toma de control pendiente", y el creador o un admin puede cancelarla. | A página do token mostra "Tomada de controle pendente", e o criador ou um admin pode cancelar. | 代币页面会显示“接管待生效”，创建者或管理员可以取消。
+Then the claimant manages the profile and logo | Después, quien lo reclamó gestiona el perfil y el logo | Depois, quem pediu gerencia o perfil e o logo | 之后由申请者管理资料和徽标
+, if they still hold 2%. The page shows a "Community takeover" badge with the date. | , si sigue teniendo el 2%. La página muestra "Gestión de la comunidad" con la fecha. | , se ainda tiver 2%. A página mostra "Gestão da comunidade" com a data. | ，前提是仍持有 2%。页面会显示带日期的“社区接管”标记。
+The creator can take it back at any time | El creador puede recuperarlo en cualquier momento | O criador pode retomar a qualquer momento | 创建者可随时收回
+by signing. Admins remove anything misleading, such as copied logos or scam links. | firmando. Los admins eliminan todo lo engañoso, como logos copiados o enlaces de estafas. | assinando. Os admins removem tudo que for enganoso, como logos copiados ou links de golpe. | ，只需签名。管理员会移除任何误导性内容，例如仿冒徽标或诈骗链接。
+A takeover only changes what people see about a token. It can't change the token itself: Kitchen tokens have no owner, no tax and no mint. | Una toma de control solo cambia lo que la gente ve sobre un token. No puede cambiar el token en sí: los de la Kitchen no tienen dueño, impuestos ni emisión. | Uma tomada de controle só muda o que as pessoas veem sobre um token. Não pode mudar o token em si: os da Kitchen não têm dono, taxa nem emissão. | 接管只会改变人们看到的代币信息，无法改变代币本身：Kitchen 代币没有所有者、没有税，也不可增发。
+© 2026–2027. Profiles are stored by the same service as token logos and shown on | © 2026–2027. Los perfiles se guardan en el mismo servicio que los logos y se muestran en | © 2026–2027. Os perfis ficam no mesmo serviço que os logos e aparecem na | © 2026–2027。资料与代币徽标存储于同一服务，并显示在
+The description is over 280 characters. | La descripción supera los 280 caracteres. | A descrição passa de 280 caracteres. | 简介超过 280 个字符。
+Website must be a full https:// link. | El sitio web debe ser un enlace https:// completo. | O site deve ser um link https:// completo. | 网站必须是完整的 https:// 链接。
+Website must be a plain https:// link of up to 120 characters. | El sitio web debe ser un enlace https:// simple de hasta 120 caracteres. | O site deve ser um link https:// simples de até 120 caracteres. | 网站必须是不超过 120 个字符的普通 https:// 链接。
+X handle should be letters, numbers or _ (up to 15). | El usuario de X debe tener letras, números o _ (hasta 15). | O usuário do X deve ter letras, números ou _ (até 15). | X 用户名应为字母、数字或 _（最多 15 个）。
+Telegram should be a public username or group name (5 to 32 letters, numbers or _). | Telegram debe ser un usuario o grupo público (de 5 a 32 letras, números o _). | O Telegram deve ser um usuário ou grupo público (de 5 a 32 letras, números ou _). | Telegram 应为公开用户名或群组名（5 到 32 个字母、数字或 _）。
+Connected: {a} | Conectada: {a} | Conectada: {a} | 已连接：{a}
+The profile service didn't accept it. Try again in a minute. | El servicio de perfiles no lo aceptó. Prueba en un minuto. | O serviço de perfis não aceitou. Tente em um minuto. | 资料服务未接受。请一分钟后重试。
+Couldn't load that token right now. Try again shortly. | No se pudo cargar ese token ahora. Prueba en un momento. | Não foi possível carregar esse token agora. Tente em instantes. | 暂时无法加载该代币。请稍后重试。
+Managed by holder | Gestionado por el holder | Gerenciado pelo holder | 由持有者管理：
+since {a} after a community takeover. Community-run, not verified by the Kitchen. The creator can take it back at any time. | desde el {a} tras una toma de control. Lo lleva la comunidad, sin verificar por la Kitchen. El creador puede recuperarlo en cualquier momento. | desde {a} após uma tomada de controle. Gerenciado pela comunidade, não verificado pela Kitchen. O criador pode retomar a qualquer momento. | ，自 {a} 社区接管后开始。由社区运营，未经 Kitchen 核实。创建者可随时收回。
+Takeover claimed by | Toma de control solicitada por | Tomada de controle pedida por | 接管申请者：
+on {a}. It takes effect on {b} if they still hold 2%, unless the creator or an admin cancels it. | el {a}. Empieza el {b} si sigue teniendo el 2%, salvo que el creador o un admin la cancele. | em {a}. Começa em {b} se ainda tiver 2%, a menos que o criador ou um admin cancele. | ，申请日期 {a}。若其仍持有 2%，将于 {b} 生效，除非创建者或管理员取消。
+This token can't be claimed: community takeovers are for Kitchen tokens with a Reef pool. | Este token no se puede reclamar: las tomas de control son para tokens de la Kitchen con pool en Reef. | Este token não pode ser assumido: as tomadas de controle são para tokens da Kitchen com pool na Reef. | 此代币无法申请接管：社区接管仅适用于拥有 Reef 资金池的 Kitchen 代币。
+The creator has been active recently. Holders can claim it from {a} if the creator stays quiet. | El creador ha estado activo hace poco. Los holders pueden reclamarlo desde el {a} si el creador no aparece. | O criador esteve ativo recentemente. Os holders podem assumir a partir de {a} se o criador continuar parado. | 创建者近期有活动。若创建者保持沉寂，持有者可从 {a} 起申请接管。
+The creator has been quiet for 30 days or more. A wallet holding at least 2% of the supply can claim it. | El creador lleva 30 días o más sin aparecer. Una billetera con al menos el 2% del suministro puede reclamarlo. | O criador está parado há 30 dias ou mais. Uma carteira com pelo menos 2% da oferta pode assumir. | 创建者已沉寂 30 天或更久。持有至少 2% 供应量的钱包可以申请接管。
+Saved. It shows on Reef within a minute. | Guardado. Aparece en Reef en un minuto. | Salvo. Aparece na Reef em um minuto. | 已保存。一分钟内会显示在 Reef 上。
+Claimed. It takes effect on {a} if you still hold 2%. | Solicitado. Empieza el {a} si sigues teniendo el 2%. | Pedido feito. Começa em {a} se você ainda tiver 2%. | 已申请。若您仍持有 2%，将于 {a} 生效。

@@ -14,7 +14,7 @@
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="192x192" href="/assets/favicon-192.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="manifest" href="/manifest.webmanifest"><meta name="apple-mobile-web-app-title" content="The Kitchen"><script src="/install.js?v=1" defer></script>
+<link rel="manifest" href="/manifest.webmanifest"><meta name="apple-mobile-web-app-title" content="The Kitchen"><script src="/install.js?v=1" defer></script><script src="/lang.js?v=1" defer></script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Instrument+Sans:wght@400;500;600&family=Oleo+Script:wght@700&family=Barlow+Condensed:wght@500;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
 <script src="/assets/vendor/ethers-6.17.0.umd.min.js"></script><script src="/assets/steady-reads.js?v=1"></script>
@@ -133,7 +133,7 @@ footer{color:var(--muted);font-size:13px;padding:24px 0 40px}
         <label class="f" for="fTg">Telegram <span>(public username or group)</span></label>
         <input type="text" id="fTg" placeholder="@group" autocomplete="off">
         <div class="acts"><button class="btn" id="save" type="button">Sign and save</button></div>
-        <div class="signbox" id="sPrev" hidden></div>
+        <div class="signbox" id="sPrev" data-no-lang hidden></div>
         <div class="msg" id="sMsg" role="status"></div>
         <p class="sub" style="margin:12px 0 0;font-size:13px">To change the logo, use <a href="/cook/#logoTool">Add or change a logo</a> on the Kitchen's front page with the same wallet.</p>
       </details>
