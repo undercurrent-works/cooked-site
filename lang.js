@@ -1,6 +1,6 @@
 "use strict";
 /* Reef, Nodal and Handshake in Spanish, Portuguese and Chinese (31 Dec 2026). Shared with Reef, Nodal and Handshake; the phrases are in
-   /lang/*.json, made from lang/common.txt (Reef's list) and lang/strings.txt. Only NAMES_OF_TOKENS differs from Reef's copy.
+   /lang/*.json, made from lang/common.txt (Reef's list) and lang/strings.txt. Only NAMES_OF_TOKENS and the note's colours differ from Reef's copy.
    The pages are written in English and stay that way. This swaps the text people see, phrase by phrase, as it appears.
    What isn't in the list stays in English. Only text is ever changed, never HTML, and never what goes to a wallet.
    Numbers keep the English style (1,234.56), the same as in wallets, so an amount can't be read two ways. */
@@ -109,8 +109,8 @@
   }
   function hello() { // once: which language this is, and a way back
     var h = HELLO[lang], d = document.createElement("div"); d.setAttribute("data-no-lang", ""); d.setAttribute("role", "status");
-    d.style.cssText = "position:fixed;z-index:46;left:12px;right:12px;bottom:calc(84px + env(safe-area-inset-bottom,0px));max-width:460px;margin:0 auto;display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:14px;background:#12262c;color:#e7f3f5;border:1px solid #34535c;box-shadow:0 12px 32px rgba(0,0,0,.35);font:400 14px/1.4 'Instrument Sans',system-ui,sans-serif";
-    d.innerHTML = '<span style="flex:1"><b style="display:block;font-weight:600"></b><small style="font-size:13px;color:#a6c4ca"></small></span><button type="button" style="flex:none;min-height:40px;margin:0;padding:0 12px;border:1px solid #5f858d;border-radius:10px;background:none;color:inherit;font:600 14px/1 system-ui;cursor:pointer">English</button><button type="button" aria-label="OK" style="flex:none;width:36px;height:40px;min-height:0;margin:0;padding:0;border:0;background:none;color:#a6c4ca;font:400 22px/1 system-ui;cursor:pointer">&times;</button>';
+    d.style.cssText = "position:fixed;z-index:46;left:12px;right:12px;bottom:calc(84px + env(safe-area-inset-bottom,0px));max-width:460px;margin:0 auto;display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:14px;background:#181b20;color:#f4f1ea;border:1px solid #454b54;box-shadow:0 12px 32px rgba(0,0,0,.35);font:400 14px/1.4 'Instrument Sans',system-ui,sans-serif";
+    d.innerHTML = '<span style="flex:1"><b style="display:block;font-weight:600"></b><small style="font-size:13px;color:#adb3bc"></small></span><button type="button" style="flex:none;min-height:40px;margin:0;padding:0 12px;border:1px solid #8a929e;border-radius:10px;background:none;color:inherit;font:600 14px/1 system-ui;cursor:pointer">English</button><button type="button" aria-label="OK" style="flex:none;width:36px;height:40px;min-height:0;margin:0;padding:0;border:0;background:none;color:#adb3bc;font:400 22px/1 system-ui;cursor:pointer">&times;</button>';
     d.querySelector("b").textContent = h[0]; d.querySelector("small").textContent = h[1]; var b = d.querySelectorAll("button");
     b[0].onclick = function () { choose("en"); }; b[1].onclick = function () { d.remove(); };
     setTimeout(function () { document.addEventListener("click", function off(e) { if (!d.contains(e.target)) { d.remove(); document.removeEventListener("click", off, true); } }, true); }, 0);

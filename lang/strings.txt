@@ -68,7 +68,7 @@ NEW ORDER | PEDIDO NUEVO | NOVO PEDIDO | 新订单
 ORDER {a} | PEDIDO {a} | PEDIDO {a} | 订单 {a}
 Name | Nombre | Nome | 名称
 Ticker | Símbolo | Símbolo | 代号
-Supply | Suministro | Oferta | 供应量
+Supply | Cantidad | Oferta | 供应量
 Cook fee | Tarifa | Taxa | 烹制费
 Reef pool | Pool en Reef | Pool na Reef | Reef 资金池
 from 10,000 BDAG | desde 10,000 BDAG | a partir de 10,000 BDAG | 10,000 BDAG 起
@@ -159,8 +159,8 @@ chain 1404 · pool on Reef | cadena 1404 · pool en Reef | rede 1404 · pool na 
 pool on Uniswap | pool en Uniswap | pool na Uniswap | Uniswap 资金池
 One chain per launch: your token and its pool are made only on the chain you pick. | Una cadena por lanzamiento: tu token y su pool se crean solo en la cadena que elijas. | Uma rede por lançamento: seu token e o pool são criados só na rede que você escolher. | 每次只发射到一条链：代币及其资金池仅在您选择的链上创建。
 Your order | Tu pedido | Seu pedido | 您的订单
-Kitchen is open | La cocina está abierta | A cozinha está aberta | 厨房营业中
-Kitchen open | Cocina abierta | Cozinha aberta | 厨房营业中
+Open now | Abierto | Aberto | 营业中
+Can't reach {a} | No responde {a} | {a} não responde | 无法连接 {a}
 Opening soon | Abrimos pronto | Abre em breve | 即将开放
 Can't read the Kitchen | No se puede leer la Kitchen | Não foi possível ler a Kitchen | 无法读取 Kitchen
 (up to 32 characters) | (hasta 32 caracteres) | (até 32 caracteres) | （最多 32 个字符）
