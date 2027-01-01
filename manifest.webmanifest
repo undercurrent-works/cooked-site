@@ -1,0 +1,42 @@
+{
+  "id": "/",
+  "name": "The Kitchen",
+  "short_name": "The Kitchen",
+  "description": "Cook a token on BlockDAG chain 1404.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#0c0d10",
+  "theme_color": "#0c0d10",
+  "categories": [
+    "finance"
+  ],
+  "icons": [
+    {
+      "src": "/assets/app-icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/assets/app-icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "/assets/app-icon-full-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Cook a token",
+      "url": "/cook/"
+    },
+    {
+      "name": "Fresh tokens",
+      "url": "/cook/#fresh"
+    }
+  ]
+}
