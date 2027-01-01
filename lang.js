@@ -5,7 +5,7 @@
    What isn't in the list stays in English. Only text is ever changed, never HTML, and never what goes to a wallet.
    Numbers keep the English style (1,234.56), the same as in wallets, so an amount can't be read two ways. */
 (function () {
-  var NAMES = { en: "English", es: "Español", pt: "Português", zh: "简体中文" }, KEY = "lang", V = "1";
+  var NAMES = { en: "English", es: "Español", pt: "Português", zh: "简体中文" }, KEY = "lang", V = "2";
   var get = function (k) { try { return localStorage.getItem(k); } catch (e) { return null; } }, set = function (k, v) { try { localStorage.setItem(k, v); } catch (e) {} };
   var asked = (new URLSearchParams(location.search).get("lang") || new URL(((performance.getEntriesByType("navigation") || [])[0] || location).name || location.href).searchParams.get("lang") || "").slice(0, 2).toLowerCase(), saved = get(KEY), base = (navigator.language || "en").slice(0, 2).toLowerCase();
   // (the token pages tidy their address before this runs, so ?lang= is read from the address the page was opened with)
