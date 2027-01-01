@@ -437,3 +437,18 @@ The creator has been active recently. Holders can claim it from {a} if the creat
 The creator has been quiet for 30 days or more. A wallet holding at least 2% of the supply can claim it. | El creador lleva 30 días o más sin aparecer. Una billetera con al menos el 2% del suministro puede reclamarlo. | O criador está parado há 30 dias ou mais. Uma carteira com pelo menos 2% da oferta pode assumir. | 创建者已沉寂 30 天或更久。持有至少 2% 供应量的钱包可以申请接管。
 Saved. It shows on Reef within a minute. | Guardado. Aparece en Reef en un minuto. | Salvo. Aparece na Reef em um minuto. | 已保存。一分钟内会显示在 Reef 上。
 Claimed. It takes effect on {a} if you still hold 2%. | Solicitado. Empieza el {a} si sigues teniendo el 2%. | Pedido feito. Começa em {a} se você ainda tiver 2%. | 已申请。若您仍持有 2%，将于 {a} 生效。
+# The menu's short lines (1 Jan 2027)
+What's new in the Kitchen | Novedades de la Kitchen | Novidades da Kitchen | Kitchen 最新动态
+Launch your own, no code needed | Lanza el tuyo, sin programar | Lance o seu, sem programar | 无需编程即可发行
+The newest launches | Los lanzamientos más recientes | Os lançamentos mais recentes | 最新发行的代币
+For launches in January | Para lanzamientos de enero | Para lançamentos de janeiro | 适用于一月发行的代币
+Step by step, with the costs | Paso a paso, con los costes | Passo a passo, com os custos | 分步说明及费用
+The same launcher on Base | El mismo lanzador en Base | O mesmo lançador na Base | Base 上的同款发行工具
+Read the code yourself | Lee el código tú mismo | Leia o código você mesmo | 自行查看代码
+The token that started the Kitchen | El token que dio origen a la Kitchen | O token que deu origem à Kitchen | Kitchen 由此代币起步
+Add a logo and links to a token | Añade logo y enlaces a un token | Adicione logo e links a um token | 为代币添加徽标和链接
+Check a token before you buy | Revisa un token antes de comprar | Verifique um token antes de comprar | 购买前检查代币
+Find a bug, earn SHARK | Encuentra un error y gana SHARK | Encontre um erro e ganhe SHARK | 发现漏洞，赢取 SHARK
+Swap and add liquidity | Intercambia y aporta liquidez | Troque e adicione liquidez | 兑换并提供流动性
+Finds the best price across DEXs | Busca el mejor precio entre los DEX | Busca o melhor preço entre as DEXs | 在多个 DEX 中寻找最优价格
+Trade with one person at a set price | Opera con una persona a un precio fijo | Negocie com uma pessoa a um preço fixo | 与一个人按固定价格交易
