@@ -5,7 +5,7 @@
   --steel:linear-gradient(180deg,#f4f7f8 0%,#aeb9bc 22%,#dfe5e7 48%,#8f9b9f 82%,#6f7b7f 100%)}
 /* The Kitchen's own colours (1 Jan 2027): brushed steel for the structure, burnished copper for what's worth money or
    attention, a burner's orange for what's on now. The metal itself is in "steel and copper" at the end of this file. */
-:root:not([data-theme="light"]){--title:#e8edf3;--pink:#ea580c;--pink-ink:#160500;--link:#f2a873;--copper:#f2a05c;--copper-hi:#ffc793;--head:#f1f5f9;--text:#d1d5db;--muted:#a3abb7;--bg:#0b0d10;--card:#181c22;--raised:#232932;--panel:linear-gradient(145deg,rgba(30,35,42,.94),rgba(16,19,24,.97));--bar:rgba(11,13,16,.97);--line:#2e343d;--line2:#414955;--steel:linear-gradient(180deg,#d7dee6 0%,#7b8695 24%,#a3aebc 48%,#4a525e 84%,#272b31 100%)}
+:root:not([data-theme="light"]){--title:#eaecef;--pink:#ea580c;--pink-ink:#160500;--link:#f2a873;--copper:#f2a05c;--copper-hi:#ffc793;--head:#f1f5f9;--text:#d1d5db;--muted:#a3abb7;--bg:#0b0d10;--card:#181c22;--raised:#232932;--panel:linear-gradient(145deg,rgba(30,35,42,.94),rgba(16,19,24,.97));--bar:rgba(11,13,16,.97);--line:#2e343d;--line2:#414955;--steel:linear-gradient(180deg,#dcdfe3 0%,#858b94 24%,#abb0b8 48%,#4d525a 84%,#272b31 100%)}
 :root[data-theme="light"]{--copper:#a8430f;--copper-hi:#8a3408}
 a{color:var(--link)}
 :focus-visible{outline:2px solid var(--pink);outline-offset:2px}
@@ -147,7 +147,7 @@ main.wrap,body>.wrap,footer .wrap,header.kh .wrap,header.top .bar{max-width:1120
 html[lang="zh-Hans"] .sign .open{line-height:1.2}html[lang="zh-Hans"] .sign .we{display:block;margin-bottom:4px}
 
 /* ---- steel and copper (1 Jan 2027) ---- */
-:root{--chrome:linear-gradient(180deg,#f8fafc 0%,#cbd5e1 48%,#98a5b7 52%,#e2e8f0 100%);--burnish:linear-gradient(180deg,#ffc08a 0%,#ee8f47 47%,#d9742c 53%,#f0a061 100%)}
+:root{--chrome:linear-gradient(180deg,#fbfbfc 0%,#d3d6da 48%,#a3a8af 52%,#e6e8eb 100%);--burnish:linear-gradient(180deg,#ffc08a 0%,#ee8f47 47%,#d9742c 53%,#f0a061 100%)}
 .kbrand2 b i,.logo b i,:root[data-theme="light"] .logo b i{color:inherit}
 header.kh::after,header.top::after{height:3px}
 /* the wallet button and its neighbour on the other pages: a polished steel plate */
@@ -158,13 +158,14 @@ header.kh::after,header.top::after{height:3px}
 :root:not([data-theme="light"]) :is(.card,.tok,.box,.tablewrap){border-color:var(--line)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 8px 20px rgba(0,0,0,.38)!important}
 :root:not([data-theme="light"]) :is(input[type=text],textarea,.card select,.logotool select,.find input){background:#12151a!important;border-color:#39414d!important}
 /* the promo: a brushed plate with a copper edge */
+.promo{margin-top:14px}
 .promo .pt,.promo .pl,.promo .pl b{color:var(--copper)}.promo .pb b{color:var(--copper-hi)}
 :root:not([data-theme="light"]) .promo{border:2px solid transparent;border-radius:16px;box-shadow:0 8px 20px rgba(0,0,0,.42);
   background:linear-gradient(118deg,transparent 30%,rgba(255,255,255,.075) 46%,transparent 62%) padding-box,repeating-linear-gradient(90deg,rgba(255,255,255,.016) 0 1px,transparent 1px 3px) padding-box,linear-gradient(160deg,#2b3037,#171a1f 60%,#22262c) padding-box,linear-gradient(135deg,#f3ab72,#9a4b1d 28%,#f0a061 52%,#8a3f16 76%,#e8935a) border-box}
 /* metal headings. Each line gets its own shine (1lh), and a browser without lh keeps the plain colours above. Token names stay plain: they can hold emoji. */
 :root:not([data-theme="light"]) .hero h1 .glow,:root:not([data-theme="light"]) h1 em{color:var(--copper)}
 @supports (height:1lh) and ((-webkit-background-clip:text) or (background-clip:text)){
-  :root:not([data-theme="light"]) :is(.hero:not(.card) h1,main h1,main h2,.wrap h1,.wrap h2):not(.card.hero h1,.paper *,.ticket *){background:linear-gradient(180deg,#fff 0%,#e2e8f0 44%,#94a3b8 56%,#e6ebf1 100%) 0 0/100% 1lh;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;padding-bottom:.12em;margin-bottom:calc(var(--h-gap,8px) - .12em);filter:drop-shadow(0 2px 4px rgba(0,0,0,.6))}
+  :root:not([data-theme="light"]) :is(.hero:not(.card) h1,main h1,main h2,.wrap h1,.wrap h2):not(.card.hero h1,.paper *,.ticket *){background:linear-gradient(180deg,#fff 0%,#e6e8eb 44%,#9da3ab 56%,#eceef0 100%) 0 0/100% 1lh;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;padding-bottom:.12em;margin-bottom:calc(var(--h-gap,8px) - .12em);filter:drop-shadow(0 2px 4px rgba(0,0,0,.6))}
   :root:not([data-theme="light"]) .hero:not(.card) h1 .glow,:root:not([data-theme="light"]) h1 em{background:linear-gradient(180deg,#ffd5ad 0%,#f2944a 44%,#bb561e 56%,#f6b17c 100%) 0 0/100% 1lh;-webkit-background-clip:text;background-clip:text}
   :root:not([data-theme="light"]) :is(h1,h2) :is(button,a,small,.pill,.state,img,svg){-webkit-text-fill-color:currentColor}
 }
