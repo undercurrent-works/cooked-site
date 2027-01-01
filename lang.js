@@ -7,7 +7,8 @@
 (function () {
   var NAMES = { en: "English", es: "Español", pt: "Português", zh: "简体中文" }, KEY = "lang", V = "1";
   var get = function (k) { try { return localStorage.getItem(k); } catch (e) { return null; } }, set = function (k, v) { try { localStorage.setItem(k, v); } catch (e) {} };
-  var asked = (new URLSearchParams(location.search).get("lang") || "").slice(0, 2).toLowerCase(), saved = get(KEY), base = (navigator.language || "en").slice(0, 2).toLowerCase();
+  var asked = (new URLSearchParams(location.search).get("lang") || new URL(((performance.getEntriesByType("navigation") || [])[0] || location).name || location.href).searchParams.get("lang") || "").slice(0, 2).toLowerCase(), saved = get(KEY), base = (navigator.language || "en").slice(0, 2).toLowerCase();
+  // (the token pages tidy their address before this runs, so ?lang= is read from the address the page was opened with)
   if (NAMES[asked]) { set(KEY, asked); saved = asked; }
   var lang = NAMES[saved] ? saved : NAMES[base] ? base : "en";
   var app = (document.querySelector('meta[name="apple-mobile-web-app-title"]') || {}).content || "Reef";

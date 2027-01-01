@@ -140,7 +140,7 @@ Your token on | Tu token en | Seu token na | 您的代币上线
 Fill in the order and check the ticket. Your token and its own | Rellena el pedido y revisa el ticket. Tu token y su propio pool en | Preencha o pedido e confira o ticket. Seu token e o próprio pool na | 填写订单并核对小票。您的代币及其专属
 pool are made together, and the starting liquidity is locked forever. | se crean juntos, y la liquidez inicial queda bloqueada para siempre. | são criados juntos, e a liquidez inicial fica bloqueada para sempre. | 资金池会同时创建，初始流动性永久锁定。
 Sorry, | Perdón, | Desculpe, | 抱歉，
-We're | Está | Está | 我们
+We're | Está | Está | 欢迎光临
 CLOSED | CERRADO | FECHADO | 已打烊
 OPEN | ABIERTO | ABERTO | 营业中
 We're open | Está abierto | Está aberto | 营业中
