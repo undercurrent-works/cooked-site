@@ -14,15 +14,17 @@ liquidity. Beta: reviewed in-house, not independently audited.
 Pages: `index.html` (front page), `cook/` (the maker, with both chains in `CHAINS`), `t/` (token pages, `/t/?a=0x…`),
 `profile/` (profiles and community takeovers), `promo/` (New Year promo: launches until 31 Jan 2027, checks until 14 Feb, then it switches itself off).
 Wallets: `wallet.js` (shared by the Undercurrent Works apps) offers a browser wallet, a wallet app's own browser, or
-WalletConnect, on both chains; the settings for this site are at its top. `/cooked/` still uses browser wallets only.
+WalletConnect, on both chains; the settings for this site are at its top.
 Static files, no build step; Cloudflare Pages publishes `main`. Local testing: `?factory=0x…&rpc=http://127.0.0.1:8545`
 (localhost only).
 
 ## The original COOKED (`/cooked/`)
 
-COOKED was the Kitchen's first token: a fair-launch meme token on BlockDAG (chain 1404), sold from one bonding curve
-("the oven") with no presale, no team allocation and no owner. The sale is over. COOKED trades on Reef, and the
-starting liquidity's LP tokens were burned. It's a meme: it can go to zero. The page (`cooked/index.html`) keeps the
-record of the sale.
+COOKED started the Kitchen: a meme token on BlockDAG (chain 1404), sold from one bonding curve ("the oven") with no
+presale and no owner. The sale is over and can't reopen. All four orders came from the Kitchen's own wallet, which then
+put all 800 million COOKED into the Reef pool and burned those pool tokens. COOKED trades on Reef, and it can go to zero.
+
+The sale can't change any more, so the page (`cooked/index.html`) has its record written in, with a link to each
+transaction. Only the Reef pool is read live. The page never connects to a wallet.
 
 Built by Undercurrent Works.

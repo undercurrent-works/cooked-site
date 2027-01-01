@@ -1,5 +1,5 @@
-/* The Kitchen's look (30 Dec 2026): one kitchen, by firelight at night and tiled by day. Loaded last on every page
-   except the original COOKED page, which keeps its own mustard look. Colours are set in each page's :root. */
+/* The Kitchen's look (30 Dec 2026): one kitchen, by firelight at night and tiled by day. Loaded last on every page.
+   Colours are set in each page's :root. */
 :root{--paper:#f4f1ea;--ink:#1d1410;--ink2:#5a4a41;--link:#ffab85;--script:"Oleo Script",cursive;--grot:"Bricolage Grotesque",sans-serif}
 :root[data-theme="light"]{--title:#14191b;--bar:#fff;--panel:#fff;--paper:#ffffff;--ink:#14191b;--ink2:#445054;--link:#a8230f;
   --steel:linear-gradient(180deg,#f4f7f8 0%,#aeb9bc 22%,#dfe5e7 48%,#8f9b9f 82%,#6f7b7f 100%)}

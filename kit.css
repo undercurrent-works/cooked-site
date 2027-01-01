@@ -1,5 +1,5 @@
 /* The Kitchen's header, menu, phone tabs, backdrop and light mode, shared by every page except the cook form
-   (which has its own) and the original COOKED page (22 Dec 2026). Loaded after each page's own styles. */
+   (which has its own) (22 Dec 2026). Loaded after each page's own styles. */
 header.kh{position:sticky;top:0;z-index:20;background:rgba(13,9,8,.86);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
 header.kh::before{content:"";display:block;height:3px;background:linear-gradient(90deg,transparent,var(--pink) 25%,var(--violet) 55%,var(--mint) 80%,transparent)}
 header.kh .wrap{display:flex;align-items:center;gap:10px;max-width:1040px;padding:10px 16px}
